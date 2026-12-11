@@ -1,0 +1,2418 @@
+{
+ "bpm": 90,
+ "bars": 16,
+ "sample_rate": 48000,
+ "samples": 2048000,
+ "fps": 60,
+ "frames": 2560,
+ "samples_per_frame": 800,
+ "duration_seconds": 42.666666666666664,
+ "frames_per_bar": 160,
+ "frames_per_beat": 40,
+ "prime_power_steps": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  8,
+  9,
+  11,
+  13,
+  16,
+  17,
+  19,
+  23,
+  25,
+  27,
+  29,
+  31,
+  32,
+  37,
+  41,
+  43,
+  47
+ ],
+ "prime_power_frames": [
+  1290,
+  1300,
+  1310,
+  1320,
+  1340,
+  1350,
+  1360,
+  1380,
+  1400,
+  1430,
+  1440,
+  1460,
+  1500,
+  1520,
+  1540,
+  1560,
+  1580,
+  1590,
+  1640,
+  1680,
+  1700,
+  1740
+ ],
+ "gen_counts": {
+  "1": 1,
+  "2": 2,
+  "3": 5,
+  "4": 12,
+  "5": 24,
+  "6": 48,
+  "7": 96,
+  "8": 192
+ },
+ "measured": {
+  "integrated_lufs": -16.0,
+  "true_peak_dbtp": -1.3,
+  "clipped_samples": 0,
+  "seam_abs_diff_LR": [
+   94,
+   671
+  ]
+ },
+ "event_counts": {
+  "piano": 6,
+  "ambience": 7,
+  "cut": 33,
+  "chord_change": 28,
+  "chord_lock": 4,
+  "duck": 4,
+  "lock": 4,
+  "glass": 8,
+  "arp": 56,
+  "shuffle_tick": 16,
+  "pin_tumbler": 12,
+  "overtones": 1,
+  "third_rise": 1,
+  "waltz_accent": 16,
+  "foley": 23,
+  "prime_arp": 22,
+  "species_flip": 3,
+  "reversed_lock": 1,
+  "third_fall": 1,
+  "reversed_swell_cut": 3,
+  "ice_tick": 9,
+  "bell": 1
+ },
+ "events": [
+  {
+   "type": "piano",
+   "frame": 0,
+   "seconds": 0.0,
+   "sample": 0,
+   "note": "D2",
+   "role": "trunk root"
+  },
+  {
+   "type": "ambience",
+   "frame": 10,
+   "seconds": 0.166667,
+   "sample": 8000,
+   "kind": "graphite_scratch",
+   "end_frame": 59
+  },
+  {
+   "type": "ambience",
+   "frame": 60,
+   "seconds": 1.0,
+   "sample": 48000,
+   "kind": "ruler_tick"
+  },
+  {
+   "type": "cut",
+   "frame": 80,
+   "seconds": 1.333333,
+   "sample": 64000,
+   "hz": 880.99,
+   "roulette": "trunk",
+   "candidate": "T4",
+   "note": "A"
+  },
+  {
+   "type": "cut",
+   "frame": 85,
+   "seconds": 1.416667,
+   "sample": 68000,
+   "hz": 939.73,
+   "roulette": "trunk",
+   "candidate": "T1",
+   "note": "Bb"
+  },
+  {
+   "type": "cut",
+   "frame": 90,
+   "seconds": 1.5,
+   "sample": 72000,
+   "hz": 660.75,
+   "roulette": "trunk",
+   "candidate": "T2",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 95,
+   "seconds": 1.583333,
+   "sample": 76000,
+   "hz": 783.11,
+   "roulette": "trunk",
+   "candidate": "T3",
+   "note": "G"
+  },
+  {
+   "type": "cut",
+   "frame": 100,
+   "seconds": 1.666667,
+   "sample": 80000,
+   "hz": 880.99,
+   "roulette": "trunk",
+   "candidate": "T4",
+   "note": "A"
+  },
+  {
+   "type": "cut",
+   "frame": 110,
+   "seconds": 1.833333,
+   "sample": 88000,
+   "hz": 939.73,
+   "roulette": "trunk",
+   "candidate": "T1",
+   "note": "Bb"
+  },
+  {
+   "type": "cut",
+   "frame": 120,
+   "seconds": 2.0,
+   "sample": 96000,
+   "hz": 660.75,
+   "roulette": "trunk",
+   "candidate": "T2",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 140,
+   "seconds": 2.333333,
+   "sample": 112000,
+   "hz": 783.11,
+   "roulette": "trunk",
+   "candidate": "T3",
+   "note": "G"
+  },
+  {
+   "type": "chord_change",
+   "frame": 160,
+   "seconds": 2.666667,
+   "sample": 128000,
+   "chord": "open5",
+   "tones": [
+    "D",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "type": "chord_lock",
+   "frame": 160,
+   "seconds": 2.666667,
+   "sample": 128000,
+   "lock": 1,
+   "chord": "D-A open fifth"
+  },
+  {
+   "type": "duck",
+   "frame": 160,
+   "seconds": 2.666667,
+   "sample": 128000,
+   "ms": 250
+  },
+  {
+   "type": "lock",
+   "frame": 160,
+   "seconds": 2.666667,
+   "sample": 128000,
+   "lock": 1,
+   "parts": "latch + D1 sub + 200ms reversed-reverb swell + 250ms duck"
+  },
+  {
+   "type": "piano",
+   "frame": 160,
+   "seconds": 2.666667,
+   "sample": 128000,
+   "note": "G2",
+   "role": "branch stroke"
+  },
+  {
+   "type": "piano",
+   "frame": 200,
+   "seconds": 3.333333,
+   "sample": 160000,
+   "note": "G3",
+   "role": "branch stroke"
+  },
+  {
+   "type": "chord_change",
+   "frame": 240,
+   "seconds": 4.0,
+   "sample": 192000,
+   "chord": "Bbmaj7#11",
+   "tones": [
+    "Bb",
+    "Bb",
+    "D",
+    "F",
+    "A",
+    "E"
+   ]
+  },
+  {
+   "type": "piano",
+   "frame": 240,
+   "seconds": 4.0,
+   "sample": 192000,
+   "note": "G4",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 260,
+   "seconds": 4.333333,
+   "sample": 208000,
+   "note": "G5",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 280,
+   "seconds": 4.666667,
+   "sample": 224000,
+   "note": "G6",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 290,
+   "seconds": 4.833333,
+   "sample": 232000,
+   "note": "G7",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 300,
+   "seconds": 5.0,
+   "sample": 240000,
+   "note": "G8",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 304,
+   "seconds": 5.066667,
+   "sample": 243200,
+   "note": "G8",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 308,
+   "seconds": 5.133333,
+   "sample": 246400,
+   "note": "G8",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 312,
+   "seconds": 5.2,
+   "sample": 249600,
+   "note": "G8",
+   "role": "branch stroke"
+  },
+  {
+   "type": "glass",
+   "frame": 316,
+   "seconds": 5.266667,
+   "sample": 252800,
+   "note": "G8",
+   "role": "branch stroke"
+  },
+  {
+   "type": "chord_change",
+   "frame": 320,
+   "seconds": 5.333333,
+   "sample": 256000,
+   "chord": "Asus4",
+   "tones": [
+    "A",
+    "A",
+    "D",
+    "E"
+   ]
+  },
+  {
+   "type": "cut",
+   "frame": 320,
+   "seconds": 5.333333,
+   "sample": 256000,
+   "hz": 704.8,
+   "roulette": "branch",
+   "candidate": "B3",
+   "note": "F"
+  },
+  {
+   "type": "cut",
+   "frame": 325,
+   "seconds": 5.416667,
+   "sample": 260000,
+   "hz": 660.75,
+   "roulette": "branch",
+   "candidate": "B1",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 330,
+   "seconds": 5.5,
+   "sample": 264000,
+   "hz": 783.11,
+   "roulette": "branch",
+   "candidate": "B2",
+   "note": "G"
+  },
+  {
+   "type": "cut",
+   "frame": 335,
+   "seconds": 5.583333,
+   "sample": 268000,
+   "hz": 704.8,
+   "roulette": "branch",
+   "candidate": "B3",
+   "note": "F"
+  },
+  {
+   "type": "cut",
+   "frame": 340,
+   "seconds": 5.666667,
+   "sample": 272000,
+   "hz": 660.75,
+   "roulette": "branch",
+   "candidate": "B1",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 345,
+   "seconds": 5.75,
+   "sample": 276000,
+   "hz": 783.11,
+   "roulette": "branch",
+   "candidate": "B2",
+   "note": "G"
+  },
+  {
+   "type": "cut",
+   "frame": 350,
+   "seconds": 5.833333,
+   "sample": 280000,
+   "hz": 704.8,
+   "roulette": "branch",
+   "candidate": "B3",
+   "note": "F"
+  },
+  {
+   "type": "cut",
+   "frame": 355,
+   "seconds": 5.916667,
+   "sample": 284000,
+   "hz": 660.75,
+   "roulette": "branch",
+   "candidate": "B1",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 360,
+   "seconds": 6.0,
+   "sample": 288000,
+   "hz": 783.11,
+   "roulette": "branch",
+   "candidate": "B2",
+   "note": "G"
+  },
+  {
+   "type": "cut",
+   "frame": 370,
+   "seconds": 6.166667,
+   "sample": 296000,
+   "hz": 704.8,
+   "roulette": "branch",
+   "candidate": "B3",
+   "note": "F"
+  },
+  {
+   "type": "cut",
+   "frame": 380,
+   "seconds": 6.333333,
+   "sample": 304000,
+   "hz": 660.75,
+   "roulette": "branch",
+   "candidate": "B1",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 390,
+   "seconds": 6.5,
+   "sample": 312000,
+   "hz": 783.11,
+   "roulette": "branch",
+   "candidate": "B2",
+   "note": "G"
+  },
+  {
+   "type": "chord_change",
+   "frame": 400,
+   "seconds": 6.666667,
+   "sample": 320000,
+   "chord": "A7b9",
+   "tones": [
+    "A",
+    "A",
+    "C#",
+    "E",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "type": "cut",
+   "frame": 400,
+   "seconds": 6.666667,
+   "sample": 320000,
+   "hz": 704.8,
+   "roulette": "branch",
+   "candidate": "B3",
+   "note": "F"
+  },
+  {
+   "type": "cut",
+   "frame": 420,
+   "seconds": 7.0,
+   "sample": 336000,
+   "hz": 660.75,
+   "roulette": "branch",
+   "candidate": "B1",
+   "note": "E"
+  },
+  {
+   "type": "cut",
+   "frame": 440,
+   "seconds": 7.333333,
+   "sample": 352000,
+   "hz": 783.11,
+   "roulette": "branch",
+   "candidate": "B2",
+   "note": "G"
+  },
+  {
+   "type": "arp",
+   "frame": 480,
+   "seconds": 8.0,
+   "sample": 384000,
+   "hz": 293.66,
+   "chord": "Dm"
+  },
+  {
+   "type": "chord_change",
+   "frame": 480,
+   "seconds": 8.0,
+   "sample": 384000,
+   "chord": "Dm",
+   "tones": [
+    "D",
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "type": "chord_lock",
+   "frame": 480,
+   "seconds": 8.0,
+   "sample": 384000,
+   "lock": 2,
+   "chord": "D minor triad"
+  },
+  {
+   "type": "duck",
+   "frame": 480,
+   "seconds": 8.0,
+   "sample": 384000,
+   "ms": 250
+  },
+  {
+   "type": "lock",
+   "frame": 480,
+   "seconds": 8.0,
+   "sample": 384000,
+   "lock": 2,
+   "parts": "latch + D1 sub + 200ms reversed-reverb swell + 250ms duck"
+  },
+  {
+   "type": "arp",
+   "frame": 490,
+   "seconds": 8.166667,
+   "sample": 392000,
+   "hz": 352.4,
+   "chord": "Dm"
+  },
+  {
+   "type": "arp",
+   "frame": 500,
+   "seconds": 8.333333,
+   "sample": 400000,
+   "hz": 440.5,
+   "chord": "Dm"
+  },
+  {
+   "type": "arp",
+   "frame": 510,
+   "seconds": 8.5,
+   "sample": 408000,
+   "hz": 587.33,
+   "chord": "Dm"
+  },
+  {
+   "type": "arp",
+   "frame": 520,
+   "seconds": 8.666667,
+   "sample": 416000,
+   "hz": 660.75,
+   "chord": "Dm9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 520,
+   "seconds": 8.666667,
+   "sample": 416000,
+   "chord": "Dm9",
+   "tones": [
+    "D",
+    "D",
+    "F",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "type": "arp",
+   "frame": 530,
+   "seconds": 8.833333,
+   "sample": 424000,
+   "hz": 704.8,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 540,
+   "seconds": 9.0,
+   "sample": 432000,
+   "hz": 880.99,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 550,
+   "seconds": 9.166667,
+   "sample": 440000,
+   "hz": 1057.19,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 560,
+   "seconds": 9.333333,
+   "sample": 448000,
+   "hz": 293.66,
+   "chord": "Gm9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 560,
+   "seconds": 9.333333,
+   "sample": 448000,
+   "chord": "Gm9",
+   "tones": [
+    "G",
+    "G",
+    "Bb",
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "type": "arp",
+   "frame": 570,
+   "seconds": 9.5,
+   "sample": 456000,
+   "hz": 352.4,
+   "chord": "Gm9"
+  },
+  {
+   "type": "arp",
+   "frame": 580,
+   "seconds": 9.666667,
+   "sample": 464000,
+   "hz": 391.55,
+   "chord": "Gm9"
+  },
+  {
+   "type": "arp",
+   "frame": 590,
+   "seconds": 9.833333,
+   "sample": 472000,
+   "hz": 440.5,
+   "chord": "Gm9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 640,
+   "seconds": 10.666667,
+   "sample": 512000,
+   "chord": "Bbmaj9",
+   "tones": [
+    "Bb",
+    "Bb",
+    "D",
+    "F",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 640,
+   "seconds": 10.666667,
+   "sample": 512000,
+   "unlocked": 12
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 650,
+   "seconds": 10.833333,
+   "sample": 520000,
+   "unlocked": 12
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 660,
+   "seconds": 11.0,
+   "sample": 528000,
+   "index": 1,
+   "hz": 587.33,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 660,
+   "seconds": 11.0,
+   "sample": 528000,
+   "unlocked": 11
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 665,
+   "seconds": 11.083333,
+   "sample": 532000,
+   "index": 2,
+   "hz": 660.75,
+   "apex": false
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 670,
+   "seconds": 11.166667,
+   "sample": 536000,
+   "index": 3,
+   "hz": 704.8,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 670,
+   "seconds": 11.166667,
+   "sample": 536000,
+   "unlocked": 9
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 675,
+   "seconds": 11.25,
+   "sample": 540000,
+   "index": 4,
+   "hz": 783.11,
+   "apex": false
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 680,
+   "seconds": 11.333333,
+   "sample": 544000,
+   "index": 5,
+   "hz": 880.99,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 680,
+   "seconds": 11.333333,
+   "sample": 544000,
+   "unlocked": 7
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 690,
+   "seconds": 11.5,
+   "sample": 552000,
+   "index": 6,
+   "hz": 939.73,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 690,
+   "seconds": 11.5,
+   "sample": 552000,
+   "unlocked": 6
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 700,
+   "seconds": 11.666667,
+   "sample": 560000,
+   "index": 7,
+   "hz": 1057.19,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 700,
+   "seconds": 11.666667,
+   "sample": 560000,
+   "unlocked": 5
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 710,
+   "seconds": 11.833333,
+   "sample": 568000,
+   "index": 8,
+   "hz": 1174.66,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 710,
+   "seconds": 11.833333,
+   "sample": 568000,
+   "unlocked": 4
+  },
+  {
+   "type": "chord_change",
+   "frame": 720,
+   "seconds": 12.0,
+   "sample": 576000,
+   "chord": "C9sus4",
+   "tones": [
+    "C",
+    "C",
+    "F",
+    "G",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 720,
+   "seconds": 12.0,
+   "sample": 576000,
+   "index": 9,
+   "hz": 1321.49,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 720,
+   "seconds": 12.0,
+   "sample": 576000,
+   "unlocked": 3
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 730,
+   "seconds": 12.166667,
+   "sample": 584000,
+   "unlocked": 3
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 740,
+   "seconds": 12.333333,
+   "sample": 592000,
+   "index": 10,
+   "hz": 1409.59,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 740,
+   "seconds": 12.333333,
+   "sample": 592000,
+   "unlocked": 2
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 750,
+   "seconds": 12.5,
+   "sample": 600000,
+   "unlocked": 2
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 760,
+   "seconds": 12.666667,
+   "sample": 608000,
+   "index": 11,
+   "hz": 1566.21,
+   "apex": false
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 760,
+   "seconds": 12.666667,
+   "sample": 608000,
+   "unlocked": 1
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 770,
+   "seconds": 12.833333,
+   "sample": 616000,
+   "unlocked": 1
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 780,
+   "seconds": 13.0,
+   "sample": 624000,
+   "unlocked": 1
+  },
+  {
+   "type": "shuffle_tick",
+   "frame": 790,
+   "seconds": 13.166667,
+   "sample": 632000,
+   "unlocked": 1
+  },
+  {
+   "type": "ambience",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "kind": "leaf_rustle",
+   "end_frame": 1919,
+   "peak_frame": 1200
+  },
+  {
+   "type": "arp",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "hz": 293.66,
+   "chord": "Dm9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "chord": "Dm9",
+   "tones": [
+    "D",
+    "D",
+    "F",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "type": "chord_lock",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "lock": 3,
+   "chord": "Dm9"
+  },
+  {
+   "type": "duck",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "ms": 250
+  },
+  {
+   "type": "lock",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "lock": 3,
+   "parts": "latch + D1 sub + 200ms reversed-reverb swell + 250ms duck"
+  },
+  {
+   "type": "pin_tumbler",
+   "frame": 800,
+   "seconds": 13.333333,
+   "sample": 640000,
+   "index": 12,
+   "hz": 1761.99,
+   "apex": true
+  },
+  {
+   "type": "arp",
+   "frame": 810,
+   "seconds": 13.5,
+   "sample": 648000,
+   "hz": 330.37,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 820,
+   "seconds": 13.666667,
+   "sample": 656000,
+   "hz": 352.4,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 830,
+   "seconds": 13.833333,
+   "sample": 664000,
+   "hz": 440.5,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 840,
+   "seconds": 14.0,
+   "sample": 672000,
+   "hz": 528.6,
+   "chord": "Fmaj7/C"
+  },
+  {
+   "type": "chord_change",
+   "frame": 840,
+   "seconds": 14.0,
+   "sample": 672000,
+   "chord": "Fmaj7/C",
+   "tones": [
+    "C",
+    "F",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "type": "arp",
+   "frame": 850,
+   "seconds": 14.166667,
+   "sample": 680000,
+   "hz": 660.75,
+   "chord": "Fmaj7/C"
+  },
+  {
+   "type": "arp",
+   "frame": 860,
+   "seconds": 14.333333,
+   "sample": 688000,
+   "hz": 704.8,
+   "chord": "Fmaj7/C"
+  },
+  {
+   "type": "arp",
+   "frame": 870,
+   "seconds": 14.5,
+   "sample": 696000,
+   "hz": 880.99,
+   "chord": "Fmaj7/C"
+  },
+  {
+   "type": "arp",
+   "frame": 880,
+   "seconds": 14.666667,
+   "sample": 704000,
+   "hz": 1057.19,
+   "chord": "Fmaj7/C"
+  },
+  {
+   "type": "arp",
+   "frame": 890,
+   "seconds": 14.833333,
+   "sample": 712000,
+   "hz": 1321.49,
+   "chord": "Fmaj7/C"
+  },
+  {
+   "type": "arp",
+   "frame": 900,
+   "seconds": 15.0,
+   "sample": 720000,
+   "hz": 1409.59,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 900,
+   "seconds": 15.0,
+   "sample": 720000,
+   "chord": "Bbmaj9",
+   "tones": [
+    "Bb",
+    "Bb",
+    "D",
+    "F",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "type": "arp",
+   "frame": 910,
+   "seconds": 15.166667,
+   "sample": 728000,
+   "hz": 1761.99,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 920,
+   "seconds": 15.333333,
+   "sample": 736000,
+   "hz": 1879.45,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 930,
+   "seconds": 15.5,
+   "sample": 744000,
+   "hz": 2114.39,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 940,
+   "seconds": 15.666667,
+   "sample": 752000,
+   "hz": 293.66,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 950,
+   "seconds": 15.833333,
+   "sample": 760000,
+   "hz": 352.4,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 960,
+   "seconds": 16.0,
+   "sample": 768000,
+   "chord": "Gm11",
+   "tones": [
+    "G",
+    "G",
+    "Bb",
+    "D",
+    "F",
+    "C"
+   ]
+  },
+  {
+   "type": "cut",
+   "frame": 960,
+   "seconds": 16.0,
+   "sample": 768000,
+   "hz": 626.48,
+   "roulette": "flower",
+   "candidate": "F2",
+   "note": "Eb"
+  },
+  {
+   "type": "cut",
+   "frame": 970,
+   "seconds": 16.166667,
+   "sample": 776000,
+   "hz": 704.8,
+   "roulette": "flower",
+   "candidate": "F3",
+   "note": "F"
+  },
+  {
+   "type": "cut",
+   "frame": 980,
+   "seconds": 16.333333,
+   "sample": 784000,
+   "hz": 734.16,
+   "roulette": "flower",
+   "candidate": "F4",
+   "note": "F#"
+  },
+  {
+   "type": "cut",
+   "frame": 990,
+   "seconds": 16.5,
+   "sample": 792000,
+   "hz": 783.11,
+   "roulette": "flower",
+   "candidate": "F1",
+   "note": "G"
+  },
+  {
+   "type": "cut",
+   "frame": 1000,
+   "seconds": 16.666667,
+   "sample": 800000,
+   "hz": 626.48,
+   "roulette": "flower",
+   "candidate": "F2",
+   "note": "Eb"
+  },
+  {
+   "type": "cut",
+   "frame": 1010,
+   "seconds": 16.833333,
+   "sample": 808000,
+   "hz": 704.8,
+   "roulette": "flower",
+   "candidate": "F3",
+   "note": "F"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1020,
+   "seconds": 17.0,
+   "sample": 816000,
+   "chord": "C9sus4",
+   "tones": [
+    "C",
+    "C",
+    "F",
+    "G",
+    "Bb",
+    "D"
+   ]
+  },
+  {
+   "type": "cut",
+   "frame": 1020,
+   "seconds": 17.0,
+   "sample": 816000,
+   "hz": 734.16,
+   "roulette": "flower",
+   "candidate": "F4",
+   "note": "F#"
+  },
+  {
+   "type": "cut",
+   "frame": 1030,
+   "seconds": 17.166667,
+   "sample": 824000,
+   "hz": 783.11,
+   "roulette": "flower",
+   "candidate": "F1",
+   "note": "G"
+  },
+  {
+   "type": "cut",
+   "frame": 1040,
+   "seconds": 17.333333,
+   "sample": 832000,
+   "hz": 626.48,
+   "roulette": "flower",
+   "candidate": "F2",
+   "note": "Eb"
+  },
+  {
+   "type": "cut",
+   "frame": 1060,
+   "seconds": 17.666667,
+   "sample": 848000,
+   "hz": 704.8,
+   "roulette": "flower",
+   "candidate": "F3",
+   "note": "F"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1080,
+   "seconds": 18.0,
+   "sample": 864000,
+   "chord": "SILENCE",
+   "tones": [],
+   "note": "bar 7 beat 4 held breath f1080-1119"
+  },
+  {
+   "type": "ambience",
+   "frame": 1120,
+   "seconds": 18.666667,
+   "sample": 896000,
+   "kind": "wind",
+   "end_frame": 2100,
+   "note": "zero from f2100 through bars 15-16"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1120,
+   "seconds": 18.666667,
+   "sample": 896000,
+   "chord": "Dmaj9",
+   "tones": [
+    "D",
+    "D",
+    "F#",
+    "A",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "type": "chord_lock",
+   "frame": 1120,
+   "seconds": 18.666667,
+   "sample": 896000,
+   "lock": 4,
+   "chord": "Dmaj9",
+   "loudest": true
+  },
+  {
+   "type": "duck",
+   "frame": 1120,
+   "seconds": 18.666667,
+   "sample": 896000,
+   "ms": 250
+  },
+  {
+   "type": "lock",
+   "frame": 1120,
+   "seconds": 18.666667,
+   "sample": 896000,
+   "lock": 4,
+   "parts": "latch + D1 sub + 200ms reversed-reverb swell + 250ms duck"
+  },
+  {
+   "type": "overtones",
+   "frame": 1120,
+   "seconds": 18.666667,
+   "sample": 896000,
+   "notes": "D6 A6 F#6 C#7"
+  },
+  {
+   "type": "third_rise",
+   "frame": 1160,
+   "seconds": 19.333333,
+   "sample": 928000,
+   "note": "F -> F#",
+   "ratio": "25/24"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1280,
+   "seconds": 21.333333,
+   "sample": 1024000,
+   "chord": "Dmaj9",
+   "tones": [
+    "D",
+    "D",
+    "F#",
+    "A",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1280,
+   "seconds": 21.333333,
+   "sample": 1024000,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1290,
+   "seconds": 21.5,
+   "sample": 1032000,
+   "kind": "paper_crinkle",
+   "step": 2
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1290,
+   "seconds": 21.5,
+   "sample": 1032000,
+   "step": 2,
+   "fall": "I",
+   "hz": 1174.66,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1300,
+   "seconds": 21.666667,
+   "sample": 1040000,
+   "kind": "paper_crinkle",
+   "step": 3
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1300,
+   "seconds": 21.666667,
+   "sample": 1040000,
+   "step": 3,
+   "fall": "I",
+   "hz": 330.37,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1310,
+   "seconds": 21.833333,
+   "sample": 1048000,
+   "kind": "paper_crinkle",
+   "step": 4
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1310,
+   "seconds": 21.833333,
+   "sample": 1048000,
+   "step": 4,
+   "fall": "I",
+   "hz": 734.16,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1310,
+   "seconds": 21.833333,
+   "sample": 1048000,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1320,
+   "seconds": 22.0,
+   "sample": 1056000,
+   "kind": "paper_crinkle",
+   "step": 5
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1320,
+   "seconds": 22.0,
+   "sample": 1056000,
+   "step": 5,
+   "fall": "I",
+   "hz": 1761.99,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1340,
+   "seconds": 22.333333,
+   "sample": 1072000,
+   "kind": "paper_crinkle",
+   "step": 7
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1340,
+   "seconds": 22.333333,
+   "sample": 1072000,
+   "step": 7,
+   "fall": "I",
+   "hz": 1101.24,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1340,
+   "seconds": 22.333333,
+   "sample": 1072000,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1350,
+   "seconds": 22.5,
+   "sample": 1080000,
+   "kind": "paper_crinkle",
+   "step": 8
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1350,
+   "seconds": 22.5,
+   "sample": 1080000,
+   "step": 8,
+   "fall": "I",
+   "hz": 293.66,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1360,
+   "seconds": 22.666667,
+   "sample": 1088000,
+   "kind": "paper_crinkle",
+   "step": 9
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1360,
+   "seconds": 22.666667,
+   "sample": 1088000,
+   "step": 9,
+   "fall": "I",
+   "hz": 660.75,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1370,
+   "seconds": 22.833333,
+   "sample": 1096000,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1380,
+   "seconds": 23.0,
+   "sample": 1104000,
+   "kind": "paper_crinkle",
+   "step": 11
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1380,
+   "seconds": 23.0,
+   "sample": 1104000,
+   "step": 11,
+   "fall": "I",
+   "hz": 367.08,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1400,
+   "seconds": 23.333333,
+   "sample": 1120000,
+   "chord": "Gadd9/D",
+   "tones": [
+    "D",
+    "G",
+    "B",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "type": "foley",
+   "frame": 1400,
+   "seconds": 23.333333,
+   "sample": 1120000,
+   "kind": "airy_whisper",
+   "step": 13
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1400,
+   "seconds": 23.333333,
+   "sample": 1120000,
+   "step": 13,
+   "fall": "II",
+   "hz": 783.11,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "species_flip",
+   "frame": 1400,
+   "seconds": 23.333333,
+   "sample": 1120000,
+   "hz": 783.11,
+   "note": "G"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1400,
+   "seconds": 23.333333,
+   "sample": 1120000,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "foley",
+   "frame": 1430,
+   "seconds": 23.833333,
+   "sample": 1144000,
+   "kind": "airy_whisper",
+   "step": 16
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1430,
+   "seconds": 23.833333,
+   "sample": 1144000,
+   "step": 16,
+   "fall": "II",
+   "hz": 783.11,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1430,
+   "seconds": 23.833333,
+   "sample": 1144000,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "foley",
+   "frame": 1440,
+   "seconds": 24.0,
+   "sample": 1152000,
+   "kind": "airy_whisper",
+   "step": 17
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1440,
+   "seconds": 24.0,
+   "sample": 1152000,
+   "step": 17,
+   "fall": "II",
+   "hz": 1957.77,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "foley",
+   "frame": 1460,
+   "seconds": 24.333333,
+   "sample": 1168000,
+   "kind": "airy_whisper",
+   "step": 19
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1460,
+   "seconds": 24.333333,
+   "sample": 1168000,
+   "step": 19,
+   "fall": "II",
+   "hz": 880.99,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1460,
+   "seconds": 24.333333,
+   "sample": 1168000,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1490,
+   "seconds": 24.833333,
+   "sample": 1192000,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "foley",
+   "frame": 1500,
+   "seconds": 25.0,
+   "sample": 1200000,
+   "kind": "airy_whisper",
+   "step": 23
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1500,
+   "seconds": 25.0,
+   "sample": 1200000,
+   "step": 23,
+   "fall": "II",
+   "hz": 1957.77,
+   "chord": "Gadd9/D"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1520,
+   "seconds": 25.333333,
+   "sample": 1216000,
+   "chord": "Ebmaj7#11",
+   "tones": [
+    "Eb",
+    "Eb",
+    "G",
+    "Bb",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "type": "foley",
+   "frame": 1520,
+   "seconds": 25.333333,
+   "sample": 1216000,
+   "kind": "whirr_3Hz",
+   "step": 25
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1520,
+   "seconds": 25.333333,
+   "sample": 1216000,
+   "step": 25,
+   "fall": "III",
+   "hz": 1174.66,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "species_flip",
+   "frame": 1520,
+   "seconds": 25.333333,
+   "sample": 1216000,
+   "hz": 626.48,
+   "note": "Eb"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1520,
+   "seconds": 25.333333,
+   "sample": 1216000,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "foley",
+   "frame": 1540,
+   "seconds": 25.666667,
+   "sample": 1232000,
+   "kind": "whirr_3Hz",
+   "step": 27
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1540,
+   "seconds": 25.666667,
+   "sample": 1232000,
+   "step": 27,
+   "fall": "III",
+   "hz": 1252.97,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1550,
+   "seconds": 25.833333,
+   "sample": 1240000,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "foley",
+   "frame": 1560,
+   "seconds": 26.0,
+   "sample": 1248000,
+   "kind": "whirr_3Hz",
+   "step": 29
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1560,
+   "seconds": 26.0,
+   "sample": 1248000,
+   "step": 29,
+   "fall": "III",
+   "hz": 1566.21,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "foley",
+   "frame": 1580,
+   "seconds": 26.333333,
+   "sample": 1264000,
+   "kind": "whirr_3Hz",
+   "step": 31
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1580,
+   "seconds": 26.333333,
+   "sample": 1264000,
+   "step": 31,
+   "fall": "III",
+   "hz": 1761.99,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1580,
+   "seconds": 26.333333,
+   "sample": 1264000,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "foley",
+   "frame": 1590,
+   "seconds": 26.5,
+   "sample": 1272000,
+   "kind": "whirr_3Hz",
+   "step": 32
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1590,
+   "seconds": 26.5,
+   "sample": 1272000,
+   "step": 32,
+   "fall": "III",
+   "hz": 939.73,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1610,
+   "seconds": 26.833333,
+   "sample": 1288000,
+   "chord": "Ebmaj7#11"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1640,
+   "seconds": 27.333333,
+   "sample": 1312000,
+   "chord": "Dm9/F",
+   "tones": [
+    "F",
+    "D",
+    "F",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1640,
+   "seconds": 27.333333,
+   "sample": 1312000,
+   "step": 37,
+   "fall": "IV",
+   "hz": 587.33,
+   "chord": "Dm9/F"
+  },
+  {
+   "type": "species_flip",
+   "frame": 1640,
+   "seconds": 27.333333,
+   "sample": 1312000,
+   "hz": 704.8,
+   "note": "F"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1640,
+   "seconds": 27.333333,
+   "sample": 1312000,
+   "chord": "Dm9/F"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1670,
+   "seconds": 27.833333,
+   "sample": 1336000,
+   "chord": "Dm9/F"
+  },
+  {
+   "type": "foley",
+   "frame": 1680,
+   "seconds": 28.0,
+   "sample": 1344000,
+   "kind": "thud_90Hz_leaf_slap",
+   "step": 37,
+   "release_frame": 1640
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1680,
+   "seconds": 28.0,
+   "sample": 1344000,
+   "step": 41,
+   "fall": "IV",
+   "hz": 660.75,
+   "chord": "Dm9/F"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1700,
+   "seconds": 28.333333,
+   "sample": 1360000,
+   "chord": "A7b9",
+   "tones": [
+    "A",
+    "A",
+    "C#",
+    "E",
+    "G",
+    "Bb"
+   ]
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1700,
+   "seconds": 28.333333,
+   "sample": 1360000,
+   "step": 43,
+   "fall": "IV",
+   "hz": 880.99,
+   "chord": "A7b9"
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1700,
+   "seconds": 28.333333,
+   "sample": 1360000,
+   "chord": "A7b9"
+  },
+  {
+   "type": "foley",
+   "frame": 1720,
+   "seconds": 28.666667,
+   "sample": 1376000,
+   "kind": "thud_90Hz_leaf_slap",
+   "step": 41,
+   "release_frame": 1680
+  },
+  {
+   "type": "waltz_accent",
+   "frame": 1730,
+   "seconds": 28.833333,
+   "sample": 1384000,
+   "chord": "A7b9"
+  },
+  {
+   "type": "foley",
+   "frame": 1740,
+   "seconds": 29.0,
+   "sample": 1392000,
+   "kind": "thud_90Hz_leaf_slap",
+   "step": 43,
+   "release_frame": 1700
+  },
+  {
+   "type": "prime_arp",
+   "frame": 1740,
+   "seconds": 29.0,
+   "sample": 1392000,
+   "step": 47,
+   "fall": "IV",
+   "hz": 939.73,
+   "chord": "A7b9"
+  },
+  {
+   "type": "arp",
+   "frame": 1760,
+   "seconds": 29.333333,
+   "sample": 1408000,
+   "hz": 1101.24,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1760,
+   "seconds": 29.333333,
+   "sample": 1408000,
+   "chord": "Dmaj9",
+   "tones": [
+    "D",
+    "D",
+    "F#",
+    "A",
+    "C#",
+    "E"
+   ]
+  },
+  {
+   "type": "foley",
+   "frame": 1760,
+   "seconds": 29.333333,
+   "sample": 1408000,
+   "kind": "gust_left_to_right",
+   "end_frame": 1880
+  },
+  {
+   "type": "piano",
+   "frame": 1760,
+   "seconds": 29.333333,
+   "sample": 1408000,
+   "note": "F#3",
+   "role": "third (high)"
+  },
+  {
+   "type": "reversed_lock",
+   "frame": 1760,
+   "seconds": 29.333333,
+   "sample": 1408000,
+   "note": "lock envelope played backwards, ends on bar-12 downbeat"
+  },
+  {
+   "type": "arp",
+   "frame": 1770,
+   "seconds": 29.5,
+   "sample": 1416000,
+   "hz": 880.99,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1780,
+   "seconds": 29.666667,
+   "sample": 1424000,
+   "hz": 734.16,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "foley",
+   "frame": 1780,
+   "seconds": 29.666667,
+   "sample": 1424000,
+   "kind": "thud_90Hz_leaf_slap",
+   "step": 47,
+   "release_frame": 1740
+  },
+  {
+   "type": "arp",
+   "frame": 1790,
+   "seconds": 29.833333,
+   "sample": 1432000,
+   "hz": 660.75,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1800,
+   "seconds": 30.0,
+   "sample": 1440000,
+   "hz": 587.33,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1810,
+   "seconds": 30.166667,
+   "sample": 1448000,
+   "hz": 550.62,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1820,
+   "seconds": 30.333333,
+   "sample": 1456000,
+   "hz": 440.5,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1830,
+   "seconds": 30.5,
+   "sample": 1464000,
+   "hz": 367.08,
+   "chord": "Dmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1840,
+   "seconds": 30.666667,
+   "sample": 1472000,
+   "hz": 352.4,
+   "chord": "Dm9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1840,
+   "seconds": 30.666667,
+   "sample": 1472000,
+   "chord": "Dm9",
+   "tones": [
+    "D",
+    "D",
+    "F",
+    "A",
+    "C",
+    "E"
+   ]
+  },
+  {
+   "type": "third_fall",
+   "frame": 1840,
+   "seconds": 30.666667,
+   "sample": 1472000,
+   "note": "F# -> F",
+   "beat": 3
+  },
+  {
+   "type": "arp",
+   "frame": 1850,
+   "seconds": 30.833333,
+   "sample": 1480000,
+   "hz": 330.37,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1860,
+   "seconds": 31.0,
+   "sample": 1488000,
+   "hz": 293.66,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1870,
+   "seconds": 31.166667,
+   "sample": 1496000,
+   "hz": 2114.39,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1880,
+   "seconds": 31.333333,
+   "sample": 1504000,
+   "hz": 1761.99,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1890,
+   "seconds": 31.5,
+   "sample": 1512000,
+   "hz": 1409.59,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1900,
+   "seconds": 31.666667,
+   "sample": 1520000,
+   "hz": 1321.49,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1910,
+   "seconds": 31.833333,
+   "sample": 1528000,
+   "hz": 1174.66,
+   "chord": "Dm9"
+  },
+  {
+   "type": "arp",
+   "frame": 1920,
+   "seconds": 32.0,
+   "sample": 1536000,
+   "hz": 1057.19,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 1920,
+   "seconds": 32.0,
+   "sample": 1536000,
+   "chord": "Bbmaj9",
+   "tones": [
+    "Bb",
+    "Bb",
+    "D",
+    "F",
+    "A",
+    "C"
+   ]
+  },
+  {
+   "type": "arp",
+   "frame": 1940,
+   "seconds": 32.333333,
+   "sample": 1552000,
+   "hz": 939.73,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "ambience",
+   "frame": 1960,
+   "seconds": 32.666667,
+   "sample": 1568000,
+   "kind": "autumn_scrape",
+   "end_frame": 2059
+  },
+  {
+   "type": "arp",
+   "frame": 1960,
+   "seconds": 32.666667,
+   "sample": 1568000,
+   "hz": 880.99,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 1980,
+   "seconds": 33.0,
+   "sample": 1584000,
+   "hz": 704.8,
+   "chord": "Bbmaj9"
+  },
+  {
+   "type": "arp",
+   "frame": 2000,
+   "seconds": 33.333333,
+   "sample": 1600000,
+   "hz": 587.33,
+   "chord": "Gm9"
+  },
+  {
+   "type": "chord_change",
+   "frame": 2000,
+   "seconds": 33.333333,
+   "sample": 1600000,
+   "chord": "Gm9",
+   "tones": [
+    "G",
+    "G",
+    "Bb",
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "type": "reversed_swell_cut",
+   "frame": 2000,
+   "seconds": 33.333333,
+   "sample": 1600000,
+   "note": "E (removed tone)"
+  },
+  {
+   "type": "arp",
+   "frame": 2020,
+   "seconds": 33.666667,
+   "sample": 1616000,
+   "hz": 469.86,
+   "chord": "Gm9"
+  },
+  {
+   "type": "arp",
+   "frame": 2040,
+   "seconds": 34.0,
+   "sample": 1632000,
+   "hz": 440.5,
+   "chord": "Gm9"
+  },
+  {
+   "type": "arp",
+   "frame": 2060,
+   "seconds": 34.333333,
+   "sample": 1648000,
+   "hz": 391.55,
+   "chord": "Gm9"
+  },
+  {
+   "type": "reversed_swell_cut",
+   "frame": 2060,
+   "seconds": 34.333333,
+   "sample": 1648000,
+   "note": "C (removed tone)"
+  },
+  {
+   "type": "arp",
+   "frame": 2080,
+   "seconds": 34.666667,
+   "sample": 1664000,
+   "hz": 880.99,
+   "chord": "Dm"
+  },
+  {
+   "type": "chord_change",
+   "frame": 2080,
+   "seconds": 34.666667,
+   "sample": 1664000,
+   "chord": "Dm",
+   "tones": [
+    "D",
+    "D",
+    "F",
+    "A"
+   ]
+  },
+  {
+   "type": "arp",
+   "frame": 2120,
+   "seconds": 35.333333,
+   "sample": 1696000,
+   "hz": 704.8,
+   "chord": "Dm"
+  },
+  {
+   "type": "arp",
+   "frame": 2160,
+   "seconds": 36.0,
+   "sample": 1728000,
+   "hz": 587.33,
+   "chord": "Dm"
+  },
+  {
+   "type": "arp",
+   "frame": 2200,
+   "seconds": 36.666667,
+   "sample": 1760000,
+   "hz": 440.5,
+   "chord": "open5"
+  },
+  {
+   "type": "chord_change",
+   "frame": 2200,
+   "seconds": 36.666667,
+   "sample": 1760000,
+   "chord": "open5",
+   "tones": [
+    "D",
+    "D",
+    "A"
+   ]
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2200,
+   "seconds": 36.666667,
+   "sample": 1760000
+  },
+  {
+   "type": "reversed_swell_cut",
+   "frame": 2200,
+   "seconds": 36.666667,
+   "sample": 1760000,
+   "note": "F (removed tone)"
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2204,
+   "seconds": 36.733333,
+   "sample": 1763200
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2209,
+   "seconds": 36.816667,
+   "sample": 1767200
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2214,
+   "seconds": 36.9,
+   "sample": 1771200
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2219,
+   "seconds": 36.983333,
+   "sample": 1775200
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2223,
+   "seconds": 37.05,
+   "sample": 1778400
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2228,
+   "seconds": 37.133333,
+   "sample": 1782400
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2233,
+   "seconds": 37.216667,
+   "sample": 1786400
+  },
+  {
+   "type": "ice_tick",
+   "frame": 2238,
+   "seconds": 37.3,
+   "sample": 1790400
+  },
+  {
+   "type": "ambience",
+   "frame": 2240,
+   "seconds": 37.333333,
+   "sample": 1792000,
+   "kind": "room_tone",
+   "end_frame": 2559
+  },
+  {
+   "type": "bell",
+   "frame": 2280,
+   "seconds": 38.0,
+   "sample": 1824000,
+   "note": "A6",
+   "role": "last coral petal detaches"
+  },
+  {
+   "type": "chord_change",
+   "frame": 2400,
+   "seconds": 40.0,
+   "sample": 1920000,
+   "chord": "D alone",
+   "tones": [
+    "D"
+   ],
+   "note": "A releases ~f2440-2480"
+  },
+  {
+   "type": "piano",
+   "frame": 2400,
+   "seconds": 40.0,
+   "sample": 1920000,
+   "note": "D4",
+   "role": "petal lands on root"
+  },
+  {
+   "type": "ambience",
+   "frame": 2480,
+   "seconds": 41.333333,
+   "sample": 1984000,
+   "kind": "graphite_scratch_reversed",
+   "end_frame": 2559
+  }
+ ]
+}

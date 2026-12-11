@@ -1,0 +1,29 @@
+{
+  "hashes": {
+    "crape_myrtle_3d": {
+      "54": "c698a81dcb1ab808ac609d6b31720ee1",
+      "107": "fcd5e0cf8335415af253b1d69a011221"
+    },
+    "crape_myrtle_3d_full_b2": {
+      "33": "aaae31d139235863dd77d7a7772c881d"
+    },
+    "crape_myrtle_multistem": {
+      "5": "990f27871985c3ba0ea90c6deb40952b"
+    },
+    "jacaranda": {
+      "8": "4da619bfae240235a51f45f7d37a09ec"
+    },
+    "japanese_maple": {
+      "1": "eb624910d15f7036ac9b3bc87438a5b3"
+    },
+    "lombardy_poplar": {
+      "1": "6304011deca8a001a31b46fd2badc8ac"
+    },
+    "weeping_willow": {
+      "1": "82a2291a5f346ead1d820e166805e687"
+    },
+    "yoshino_cherry": {
+      "1": "da8641cc5c28701e471f901f4c7b8f33"
+    }
+  }
+}

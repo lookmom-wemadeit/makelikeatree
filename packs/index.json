@@ -1,0 +1,282 @@
+{
+ "packs": [
+  {
+   "id": "demo3d",
+   "title": "Crape myrtle",
+   "thumb": "demo3d/thumb.png",
+   "form": "vase",
+   "kind_of_lsystem": "vase",
+   "species": {
+    "wood": "crape_myrtle",
+    "leaves": "crape_leaves",
+    "flowers": "crape_flowers"
+   },
+   "binomial": "Lagerstroemia indica x fauriei",
+   "sizes": {
+    "pack": 293804,
+    "views": 7454836,
+    "views_s": 2348864,
+    "glb": 7305842,
+    "total": 17403346
+   },
+   "size": 17403346,
+   "wood": "crape_myrtle",
+   "kind": "full3d",
+   "preset": "crape_myrtle_3d",
+   "seed": 54,
+   "offered": true
+  },
+  {
+   "id": "vase_full_crape",
+   "title": "Crape myrtle, full crown",
+   "thumb": "vase_full_crape/thumb.png",
+   "form": "vase",
+   "kind_of_lsystem": "vase",
+   "species": {
+    "wood": "crape_myrtle",
+    "leaves": "crape_leaves",
+    "flowers": "crape_flowers"
+   },
+   "binomial": "Lagerstroemia indica x fauriei",
+   "sizes": {
+    "pack": 385489,
+    "views": 8637586,
+    "views_s": 2630378,
+    "glb": 8029470,
+    "total": 19682923
+   },
+   "size": 19682923,
+   "wood": "crape_myrtle",
+   "kind": "full3d",
+   "preset": "crape_myrtle_3d_full_b2",
+   "seed": 33,
+   "offered": true
+  },
+  {
+   "id": "vase_full_white",
+   "title": "White crape myrtle",
+   "thumb": "vase_full_white/thumb.png",
+   "form": "vase",
+   "kind_of_lsystem": "vase",
+   "species": {
+    "wood": "crape_myrtle",
+    "leaves": "crape_leaves",
+    "flowers": "white_crape_flowers"
+   },
+   "binomial": "Lagerstroemia indica 'Natchez'",
+   "sizes": {
+    "pack": 284286,
+    "views": 6893146,
+    "views_s": 2175552,
+    "glb": 6660606,
+    "total": 16013590
+   },
+   "size": 16013590,
+   "wood": "crape_myrtle",
+   "kind": "full3d",
+   "preset": "crape_myrtle_3d",
+   "seed": 107,
+   "offered": true
+  },
+  {
+   "id": "weeping_willow",
+   "title": "Weeping willow",
+   "thumb": "weeping_willow/thumb.png",
+   "form": "weeping",
+   "kind_of_lsystem": "weeping",
+   "species": {
+    "wood": "willow",
+    "leaves": "willow_leaves",
+    "flowers": "willow_catkins"
+   },
+   "binomial": "Salix babylonica",
+   "sizes": {
+    "pack": 735646,
+    "views": 2985142,
+    "views_s": 1003756,
+    "glb": 2606026,
+    "total": 7330570
+   },
+   "size": 7330570,
+   "wood": "willow",
+   "kind": "full3d",
+   "preset": "weeping_willow",
+   "seed": 1,
+   "offered": true,
+   "species_id": "weeping_willow",
+   "height_m": 14.0
+  },
+  {
+   "id": "vase_multistem_crape",
+   "title": "Crape myrtle, several stems",
+   "thumb": "vase_multistem_crape/thumb.png",
+   "form": "vase",
+   "kind_of_lsystem": "vase",
+   "species": {
+    "wood": "crape_myrtle",
+    "leaves": "crape_leaves",
+    "flowers": "crape_flowers"
+   },
+   "binomial": "Lagerstroemia indica",
+   "sizes": {
+    "pack": 1480034,
+    "views": 8851894,
+    "views_s": 2788592,
+    "glb": 3932170,
+    "total": 17052690
+   },
+   "size": 17052690,
+   "wood": "crape_myrtle",
+   "kind": "full3d",
+   "preset": "crape_myrtle_multistem",
+   "seed": 5,
+   "offered": true,
+   "species_id": "crape_myrtle",
+   "height_m": 6.0
+  },
+  {
+   "id": "broad_jacaranda",
+   "title": "Jacaranda",
+   "thumb": "broad_jacaranda/thumb.png",
+   "form": "vase",
+   "kind_of_lsystem": "vase",
+   "species": {
+    "wood": "jacaranda",
+    "leaves": "jacaranda_leaves",
+    "flowers": "jacaranda_flowers"
+   },
+   "binomial": "Jacaranda mimosifolia",
+   "sizes": {
+    "pack": 1189586,
+    "views": 3823640,
+    "views_s": 1200502,
+    "glb": 2763230,
+    "total": 8976958
+   },
+   "size": 8976958,
+   "wood": "jacaranda",
+   "kind": "full3d",
+   "preset": "jacaranda",
+   "seed": 8,
+   "offered": true,
+   "species_id": "jacaranda",
+   "height_m": 11.0
+  },
+  {
+   "id": "broad_japanese_maple",
+   "title": "Japanese maple",
+   "thumb": "broad_japanese_maple/thumb.png",
+   "form": "broad",
+   "kind_of_lsystem": "broad",
+   "species": {
+    "wood": "japanese_maple",
+    "leaves": "maple_leaves",
+    "flowers": "maple_flowers"
+   },
+   "binomial": "Acer palmatum",
+   "sizes": {
+    "pack": 2197529,
+    "views": 4516730,
+    "views_s": 1455810,
+    "glb": 2874856,
+    "total": 11044925
+   },
+   "size": 11044925,
+   "wood": "japanese_maple",
+   "kind": "full3d",
+   "preset": "japanese_maple",
+   "seed": 1,
+   "offered": true,
+   "species_id": "japanese_maple",
+   "height_m": 5.5
+  },
+  {
+   "id": "tiers_lombardy_poplar",
+   "title": "Lombardy poplar",
+   "thumb": "tiers_lombardy_poplar/thumb.png",
+   "form": "tiers",
+   "kind_of_lsystem": "tiers",
+   "species": {
+    "wood": "poplar",
+    "leaves": "poplar_leaves",
+    "flowers": "poplar_catkins"
+   },
+   "binomial": "Populus nigra 'Italica'",
+   "sizes": {
+    "pack": 1849341,
+    "views": 877948,
+    "views_s": 284146,
+    "glb": 1443363,
+    "total": 4454798
+   },
+   "size": 4454798,
+   "wood": "poplar",
+   "kind": "full3d",
+   "preset": "lombardy_poplar",
+   "seed": 1,
+   "offered": true,
+   "species_id": "lombardy_poplar",
+   "height_m": 25.0
+  },
+  {
+   "id": "spur_yoshino_cherry",
+   "title": "Yoshino cherry",
+   "thumb": "spur_yoshino_cherry/thumb.png",
+   "form": "spur",
+   "kind_of_lsystem": "spur",
+   "species": {
+    "wood": "yoshino_cherry",
+    "leaves": "prunus_leaves",
+    "flowers": "yoshino_flowers"
+   },
+   "binomial": "Prunus x yedoensis",
+   "sizes": {
+    "pack": 1487206,
+    "views": 6362212,
+    "views_s": 1891138,
+    "glb": 3845342,
+    "total": 13585898
+   },
+   "size": 13585898,
+   "wood": "yoshino_cherry",
+   "kind": "full3d",
+   "preset": "yoshino_cherry",
+   "seed": 1,
+   "offered": true,
+   "species_id": "yoshino_cherry",
+   "height_m": 10.0
+  }
+ ],
+ "kinds": [
+  {
+   "id": "vase",
+   "title": "Vase",
+   "note": "Three limbs leave a short trunk about a third of a turn apart and fork again and again, so the crown opens outward like a vase."
+  },
+  {
+   "id": "spur",
+   "title": "Spur",
+   "note": "Long shoots carry short spurs along their length, and the blossom and the fruit are borne on the spurs and on one-year wood."
+  },
+  {
+   "id": "weeping",
+   "title": "Weeping",
+   "note": "Limbs rise and arch over, and long unbranched whips hang from them toward the ground like a fountain."
+  },
+  {
+   "id": "broad",
+   "title": "Broad",
+   "note": "A short trunk divides into a few heavy limbs that fork unevenly and reach outward, so the crown grows as wide as it is tall."
+  },
+  {
+   "id": "tiers",
+   "title": "Tiers",
+   "note": "One straight leader runs to the top and bears its limbs in storeys along its whole length."
+  },
+  {
+   "id": "plagio_tiers",
+   "title": "Level tiers",
+   "note": "Limbs leave the stem almost level and build flat layers of branches, one above another."
+  }
+ ]
+}

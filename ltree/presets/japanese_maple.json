@@ -1,0 +1,223 @@
+{
+  "name": "japanese_maple",
+  "generations": 16,
+  "axiom": "N(1) F(0.5) F(0.5) [ +(16) M(1,1.45) ] /(rnd(140,200)) [ +(34) M(1,1.6) ]",
+  "productions": [
+    "M(n,len) : n < Nmax where a = rnd(Fa-12,Fa+12); a2 = rnd(La-8,La+8) -> N(n) V(ev) F(len*0.5) [ +(a2) P(n+1,len*0.5) ] [ /(180) +(a2) P(n+1,len*0.5) ] /(rnd(60,120)) N(n) T(tu) V(ev) F(len*0.5) [ +(a) M(n+1,len*Rl*rnd(0.85,1.1)) ] [ /(180) +(a) M(n+1,len*Rl*rnd(0.85,1.1)) ]",
+    "M(n,len) : n == Nmax -> N(n) F(len) T(tu) K(1,\"maple_flowers\",5,0) Q(1,\"maple_samaras\",2,1) L(1,\"maple_leaves\",2,0)",
+    "P(n,len) : 0.5 -> N(n) F(len) V(ev*0.5) [ +(40) L(1,\"maple_leaves\",2,0) ] F(len*0.4) K(1,\"maple_flowers\",4,0) Q(1,\"maple_samaras\",2,1) L(1,\"maple_leaves\",2,0)",
+    "P(n,len) : 0.5 -> N(n) F(len) V(ev*0.5) [ +(40) L(1,\"maple_leaves\",2,0) ] F(len*0.4) L(1,\"maple_leaves\",2,0)"
+  ],
+  "params": {
+    "Nmax": 7,
+    "Fa": 36,
+    "La": 55,
+    "Rl": 0.82,
+    "tu": 0.12,
+    "ev": 0.1,
+    "Dz": 1.0
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.46,
+    "height": 0.84
+  },
+  "taper": 1.07,
+  "base_diameter": 0.02,
+  "family": false,
+  "phenology": true,
+  "stages": {
+    "winter": "whole"
+  },
+  "crown": {
+    "height": 4.4,
+    "radius": 3.0,
+    "base": 0.2,
+    "shape": 2,
+    "prune": {
+      "width": 0.6,
+      "peak": 0.5,
+      "power_high": 0.6,
+      "power_low": 0.6
+    }
+  },
+  "ui": {
+    "title": "Japanese maple",
+    "blurb": "Japanese maple: a low, layered dome of opposite Y-forks in flat tiers.",
+    "offered": false,
+    "controls": []
+  },
+  "meta": {
+    "species": {
+      "id": "japanese_maple",
+      "kind": "broad",
+      "variant": "opposite forks, planar tiers",
+      "design_height_m": 5.5,
+      "metres_per_unit": 1.0,
+      "default_seed": 1,
+      "targets": {
+        "height_m": {
+          "value": 5.5,
+          "range": [
+            4.5,
+            7.6
+          ],
+          "basis": "project_choice"
+        },
+        "spread_to_height": {
+          "value": 1.1,
+          "range": [
+            0.6,
+            1.7
+          ],
+          "basis": "project_choice"
+        },
+        "clear_trunk_fraction": {
+          "value": 0.2,
+          "range": [
+            0.15,
+            0.3
+          ],
+          "basis": "inferred"
+        },
+        "stems": {
+          "value": "1, low-forked (or multi-stemmed)",
+          "range": null,
+          "basis": "published"
+        },
+        "crown": {
+          "value": "dome (layered)",
+          "range": null,
+          "basis": "published"
+        },
+        "scaffold_angle_deg": {
+          "value": 70,
+          "range": [
+            55,
+            85
+          ],
+          "basis": "inferred"
+        },
+        "tips": {
+          "value": "level",
+          "range": null,
+          "basis": "published"
+        },
+        "arrangement": {
+          "value": "opposite decussate, 90 deg per node",
+          "range": null,
+          "basis": "inferred"
+        },
+        "spurs": {
+          "value": "no (persistent short lateral twigs on Acer, not true spurs; Hallé, Oldeman and Tomlinson 1978, Tropical Trees and Forests, p. 60)",
+          "range": null,
+          "basis": "published"
+        },
+        "trunk_dia_to_height": {
+          "value": null,
+          "range": null,
+          "basis": "unconfirmed"
+        }
+      },
+      "targets_source": "design targets by species; basis: published, inferred, unconfirmed, project_choice",
+      "hallmarks": [
+        {
+          "trait": "low, layered, dome of fine twigs",
+          "source": "botanical description of the species",
+          "sheet": "front/side bare",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "opposite forks repeated at every level (Y-forks)",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "smooth sinuous trunk branching low into two or three stems",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": "a short trunk then an uneven fork"
+        },
+        {
+          "trait": "leaf mass in distinct flat tiers",
+          "source": "botanical description of the species",
+          "sheet": "side leaf",
+          "met": false,
+          "note": "dome is full but tiers are only slightly flattened"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "rule": "M(n,len): opposite pair of laterals mid-internode, then /(90), then the pair of forks",
+        "source": "broad-crown form with decussate opposite phyllotaxis: a node of two opposite organs and a 90 deg roll between nodes (decussate); arrangement opposite decussate 90 deg (inferred)",
+        "tuned": false
+      },
+      {
+        "rule": "V(ev) level-seeking tropism before each node",
+        "source": "horizontal tiers (layered sprays) via the level-seeking symbol V (Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants, p. 57, $ levelling and tropism form); ev is a modelling choice",
+        "tuned": true
+      },
+      {
+        "rule": "Fa 42 fork angle, La 50 lateral angle, Rl 0.8 length ratio, Nmax 6 levels",
+        "source": "modelling choices fitted to spread/height 0.6-1.7 and the dichotomous Y-fork look of the species",
+        "tuned": true
+      },
+      {
+        "rule": "T(tu) small upward response",
+        "source": "keeps the tiers rising to the design height; modelling choice",
+        "tuned": true
+      },
+      {
+        "rule": "first fork: low-forked limbs, scaffold angle 70 deg range 55-85 (inferred)",
+        "source": "scaffold angle 70 deg (inferred)",
+        "tuned": true
+      },
+      {
+        "rule": "K flowers (stage 0, 4-5 per site) and Q paired samaras (stage 1) at shoot tips; L leaf pairs (opposite, count 2)",
+        "source": "flower and fruit class shoot_tip_terminal; organ sets maple_flowers, maple_samaras, maple_leaves",
+        "tuned": false
+      },
+      {
+        "rule": "axiom is a two-armed uneven fork (16 and 34 deg) instead of three arms at 64 deg; roll /(60-120) per level; tu 0.12, ev 0.1, Fa 36, La 55, Rl 0.82",
+        "source": "tuned by eye",
+        "tuned": true
+      },
+      {
+        "rule": "wood widths: base_diameter 0.02 (dbh 0.23 m); min_twig 0.0008 (tuned by eye)",
+        "source": "pipe model (Shinozaki et al. 1964); trunk diameter target from the species' trunk-diameter-to-height ratio; twig floor tuned by eye",
+        "tuned": true
+      }
+    ]
+  },
+  "variations": {
+    "params": {
+      "Fa": [
+        34,
+        52
+      ],
+      "Rl": [
+        0.72,
+        0.86
+      ],
+      "ev": [
+        0.05,
+        0.2
+      ],
+      "tu": [
+        0.03,
+        0.14
+      ]
+    },
+    "note": "fork angle, length ratio, tier flatness, upward response"
+  },
+  "min_twig": 0.0008
+}

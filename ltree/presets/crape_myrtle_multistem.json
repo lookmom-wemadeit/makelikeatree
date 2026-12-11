@@ -1,0 +1,253 @@
+{
+  "name": "crape_myrtle_multistem",
+  "generations": 9,
+  "phenology": true,
+  "axiom": "C",
+  "productions": [
+    "C : : 0.4 -> [ /(rnd(-20,20)) +(St*rnd(0.25,0.5)) N(1) F(l0) A(1,1) ] [ /(120+rnd(-20,20)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ] [ /(240+rnd(-20,20)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ]",
+    "C : : 0.4 -> [ /(rnd(-20,20)) +(St*rnd(0.25,0.5)) N(1) F(l0) A(1,1) ] [ /(90+rnd(-15,15)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ] [ /(180+rnd(-15,15)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ] [ /(270+rnd(-15,15)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ]",
+    "C : : 0.2 -> [ /(rnd(-15,15)) +(St*rnd(0.25,0.5)) N(1) F(l0) A(1,1) ] [ /(72+rnd(-12,12)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ] [ /(144+rnd(-12,12)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ] [ /(216+rnd(-12,12)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ] [ /(288+rnd(-12,12)) +(St*rnd(0.8,1.2)) N(1) F(l0) A(1,1) ]",
+    "A(n,f) : step <= nC where l = Ls*rnd(0.9,1.1); t = rnd(-3,3); u = rnd(-3,3) -> F(l/3) +(t) &(u) T(tu) F(l/3) +(t) &(u) T(tu) F(l/3) A(n,f)",
+    "A(n,f) : step > nC and step < gN : min(1,(2*f+1)/(f*f)) where l = L3*rr**(f-1)*rnd(0.88,1.12); b = B0*rnd(0.85,1.0); c = C0*rnd(0.5,1.5); r = rnd(-10,10) -> F(l/3) T(te) F(l/3) T(te) F(l/3) Q(1.3,'crape_capsules',12,1) [ /(r) +(b) N(min(n+1,4)) F(l*0.2) /(90) A(min(n+1,4),f+1) ] [ /(r) +(-c) N(min(n+1,4)) F(l*0.2) /(90) A(min(n+1,4),f+1) ]",
+    "A(n,f) : step > nC and step < gN : 1 - min(1,(2*f+1)/(f*f)) where l = L3*rr**(f-1)*rnd(0.88,1.12); t = rnd(-3,3); u = rnd(-3,3) -> F(l/3) +(t) &(u) T(te) F(l/3) +(t) &(u) T(te) F(l/3) A(n,f)",
+    "A(n,f) : step == gN : pFl where s = Sh*rnd(0.8,1.2) -> F(0.2) [ /(rnd(0,360)) +(rnd(25,40)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(35,50)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(25,40)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(20,30)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(30,45)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(15,25)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(35,50)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ]",
+    "A(n,f) : step == gN : 1 - pFl where s = Sh*rnd(0.8,1.2) -> F(0.2) [ /(rnd(0,360)) +(rnd(25,40)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) L(5,'crape_leaves',4,0) ] [ /(rnd(0,360)) +(rnd(35,50)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) K(30,'crape_flowers',1,0) ] [ /(rnd(0,360)) +(rnd(25,40)) N(4) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) [ /(90) +(60) L(5,'crape_leaves',4,0) ] /(144) F(s/3) L(5,'crape_leaves',4,0) ]"
+  ],
+  "params": {
+    "gN": 9,
+    "nC": 2,
+    "Tr0": 0.3,
+    "l0": 0.4,
+    "St": 24,
+    "Ls": 1.7,
+    "L3": 1.15,
+    "rr": 0.93,
+    "B0": 32,
+    "C0": 18,
+    "tu": 0.1,
+    "te": 0.1,
+    "pFl": 0.95,
+    "Dz": 1.0,
+    "Sh": 0.6
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.45,
+    "height": 0.8
+  },
+  "taper": 1.07,
+  "base_diameter": 0.022,
+  "default_seed": 5,
+  "ui": {
+    "title": "Crape myrtle, multi-stem",
+    "blurb": "",
+    "offered": false,
+    "controls": []
+  },
+  "meta": {
+    "species": {
+      "id": "crape_myrtle",
+      "kind": "vase",
+      "variant": "multi-stem (3-5 trunks)",
+      "design_height_m": 6.0,
+      "metres_per_unit": 0.68,
+      "default_seed": 5,
+      "targets": {
+        "height_m": {
+          "value": 6.0,
+          "range": [
+            1.8,
+            9.1
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Lagerstroemia indica; Wade and Williams-Woodward 2001, Crape Myrtle Culture",
+          "basis": "project_choice",
+          "note": "design value in the tree-form band (>6 m); dwarf 0.9-1.5, intermediate 1.8-4.5"
+        },
+        "spread_to_height": {
+          "value": 0.9,
+          "range": [
+            0.75,
+            1.25
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Lagerstroemia indica; Wade and Williams-Woodward 2001, Crape Myrtle Culture",
+          "basis": "project_choice",
+          "note": "spread 1.8-9.1 m, typical tree-form 4.5-7.6 m"
+        },
+        "clear_trunk_fraction": {
+          "value": 0.3,
+          "range": [
+            0.25,
+            0.4
+          ],
+          "src": "Wade and Williams-Woodward 2001, Crape Myrtle Culture",
+          "basis": "published",
+          "note": "when limbed up to 0.9-1.2 m"
+        },
+        "stems": {
+          "value": "3 (range 3-5)",
+          "range": [
+            3,
+            5
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Lagerstroemia indica; Wade and Williams-Woodward 2001, Crape Myrtle Culture",
+          "basis": "published",
+          "note": "trained to 3-5 outward-leaning trunks; the grammar grows 3, 4 or 5 root chains leaning outward"
+        },
+        "crown": {
+          "value": "vase",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Lagerstroemia indica; Wade and Williams-Woodward 2001, Crape Myrtle Culture",
+          "basis": "published",
+          "note": "vase to rounded"
+        },
+        "scaffold_angle_deg": {
+          "value": 35,
+          "range": [
+            25,
+            45
+          ],
+          "src": "",
+          "basis": "inferred",
+          "note": "upright-vase primary trunks 25-45 deg; preset B0 = 36"
+        },
+        "tips": {
+          "value": "rise",
+          "range": null,
+          "src": "Hallé, Oldeman and Tomlinson 1978, Tropical Trees and Forests",
+          "basis": "published",
+          "note": "slight distal arching under panicle load"
+        },
+        "arrangement": {
+          "value": "opposite on lower nodes, then subopposite / alternate / whorls of 3 distally; 4-angled twigs",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Lagerstroemia indica",
+          "basis": "published",
+          "note": "grammar uses alternate with a free roll (preset Dv 100 +/- 35 deg)"
+        },
+        "spurs": {
+          "value": "no (no true short shoots; flowers on vigorous current-year long shoots)",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Lagerstroemia indica; Wade and Williams-Woodward 2001, Crape Myrtle Culture",
+          "basis": "published",
+          "note": ""
+        },
+        "trunk_dia_to_height": {
+          "value": "about 1/30-1/50 per trunk",
+          "range": [
+            0.02,
+            0.033
+          ],
+          "src": "",
+          "basis": "inferred",
+          "note": "published value, unconfirmed"
+        }
+      },
+      "hallmarks": [
+        {
+          "trait": "3-5 outward-leaning trunks from one base, vase-shaped",
+          "source": "botanical description of the species",
+          "sheet": "front/side bare",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "rounded, filled top of fine twigs, not a flat lid",
+          "source": "botanical description of the species",
+          "sheet": "front leaf",
+          "met": true,
+          "note": "rounded; a little flat at the edges"
+        },
+        {
+          "trait": "large terminal panicles on the outer crown",
+          "source": "botanical description of the species",
+          "sheet": "front bloom",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "capsules persist at the old panicle sites",
+          "source": "botanical description of the species",
+          "sheet": "bloom panels",
+          "met": true,
+          "note": ""
+        }
+      ]
+    },
+    "unit": "One turtle unit = 0.82 m, set so the grown height is about 6 m (species range 1.8-9.1 m, design height 6 m); one step = one growth year; gN 9.",
+    "sources": [
+      "Kind: terminal-flowering forking vase (Prusinkiewicz, James and Mech 1994, Synthetic topiary, L-system 5, p. 354: fork probability min(1,(2f+1)/f^2); angles B0 32 and C0 20 deg and the 90 deg roll are the source's values); form like the other crape myrtle presets.",
+      "Multi-stem: 3, 4 or 5 root chains (C weights 0.4/0.4/0.2) leaning outward St 24 deg, as the species is trained to 3-5 outward-leaning trunks (published).",
+      "Forks begin after nC 2 extension steps with the first fork at 0.25-0.4 of the height (clear trunk 0.25-0.4, published); extension between forks, forking only at flowered nodes.",
+      "Daughters leave at opposite sides in one plane (opposite on the lower nodes) and each fork is rolled 90 deg: Prusinkiewicz, James and Mech 1994, L-system 5.",
+      "Panicles K at the tips of the last step (share pFl 0.7); capsules Q at the fork sites and tips (persistent); leaves only at step gN (flowering on current-year growth).",
+      "L3 1.0, Ls 1.5, rr 0.85, te 0.07, tu 0.1: tuned by eye; base_diameter 0.022 and min_twig 0.001 for trunk diameter over height 0.02-0.033 (inferred).",
+      "No bend block: the species arches slightly at the tips under panicle load, a minor effect, left out (tips target 'rise' met).",
+      {
+        "rule": "rr 0.93, L3 1.05, te 0.1, central stem leans St*0.25-0.5, leaf count 4",
+        "source": "tuned by eye",
+        "tuned": true
+      }
+    ],
+    "organs": {
+      "leaf": "crape_leaves (last step)",
+      "flower": "crape_flowers (terminal panicle on current-year tips)",
+      "fruit": "crape_capsules (fork sites and tips, persist)"
+    },
+    "stages": {
+      "trunk": {
+        "orders": [
+          1
+        ]
+      },
+      "branches": {
+        "orders": [
+          2,
+          3,
+          4
+        ]
+      },
+      "winter": {
+        "whole_tree": true,
+        "capsules_persist": true,
+        "preset_key": "stages.winter = whole"
+      },
+      "pruned": {
+        "note": "winter pruning as practised: remove crossing and inward twigs and the capsule heads at the tips of the last year; descriptive only (the engine emits no pruned stage)",
+        "remove_orders": [
+          4
+        ],
+        "fraction": 0.2,
+        "keep": "stems"
+      }
+    }
+  },
+  "stages": {
+    "winter": "whole"
+  },
+  "min_twig": 0.001,
+  "variations": {
+    "params": {
+      "St": [
+        18,
+        28
+      ],
+      "B0": [
+        26,
+        36
+      ],
+      "pFl": [
+        0.7,
+        1.0
+      ],
+      "L3": [
+        0.8,
+        1.2
+      ]
+    },
+    "note": "stem lean; fork angle; panicle share; limb length"
+  }
+}

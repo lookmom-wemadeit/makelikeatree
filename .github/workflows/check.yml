@@ -1,0 +1,38 @@
+# Grows every offered tree again from the grammar stored in its pack and compares the result with the pack, then runs
+# the engine's tests. Runs on every push and pull request; it publishes nothing and needs no secret.
+name: Check trees
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  regrow:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The pins are the versions the recorded trees were grown with: the engine's tests compare digests of what it grows.
+      - name: Install the engine's requirements
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r requirements.txt "numpy==2.0.2" "scipy==1.13.1" "Pillow==11.3.0"
+
+      - name: Regrow the offered trees from their grammar
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" tools/rule_trace.py --check
+
+      - name: Engine tests
+        run: |
+          "$RUNNER_TEMP/venv/bin/python" -m unittest -v ltree.test_engine

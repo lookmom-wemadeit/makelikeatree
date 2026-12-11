@@ -1,0 +1,23 @@
+{
+  "name": "fx_decussate",
+  "generations": 8,
+  "axiom": "N(1) F(0.8) A(1)",
+  "productions": [
+    "A(k) : k < 6 -> F(0.8) [ +(55) N(2) F(1.2) ] [ /(180) +(55) N(2) F(1.2) ] /(90) A(k+1)"
+  ],
+  "params": {
+    "Dz": 1.0
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.4,
+    "height": 0.8
+  },
+  "taper": 1.07,
+  "base_diameter": 0.03,
+  "family": false
+}

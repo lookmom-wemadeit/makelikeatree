@@ -1,0 +1,243 @@
+{
+  "name": "jacaranda",
+  "generations": 9,
+  "phenology": true,
+  "axiom": "N(1) F(Tr0) C",
+  "productions": [
+    "C -> [ +(Sa*0.7*rnd(0.9,1.1)) N(2) F(l0) A(2,3) ] [ /(180+rnd(-20,20)) +(Sa*0.7*rnd(0.9,1.1)) N(2) F(l0) A(2,3) ] /(90+rnd(-35,35)) F(Tr1) [ +(Sa*0.95*rnd(0.9,1.1)) N(2) F(l0) A(2,2) ] [ /(180+rnd(-20,20)) +(Sa*0.95*rnd(0.9,1.1)) N(2) F(l0) A(2,2) ] /(90+rnd(-35,35)) F(Tr1) [ +(Sa*1.15*rnd(0.9,1.1)) N(2) F(l0) A(2,1) ] [ /(180+rnd(-20,20)) +(Sa*1.15*rnd(0.9,1.1)) N(2) F(l0) A(2,1) ] /(90+rnd(-35,35)) F(Tr1) [ +(Sa*1.3*rnd(0.9,1.1)) N(2) F(l0) A(2,1) ] [ /(180+rnd(-20,20)) +(Sa*1.3*rnd(0.9,1.1)) N(2) F(l0) A(2,1) ]",
+    "A(n,f) : step < gN - 1 : min(1,(2*f+1)/(f*f)) where l = L0*rr**(f-1)*rnd(0.9,1.1); b = B0*rnd(0.85,1.15); r = rnd(-8,8) -> F(l/2) T(te) F(l/2) Q(5,'jacaranda_pods',2,1) [ /(r) +(b) N(min(n+1,4)) F(l*0.3) /(90) A(min(n+1,4),f+1) ] [ /(r+180) +(b) N(min(n+1,4)) F(l*0.3) /(90) A(min(n+1,4),f+1) ]",
+    "A(n,f) : step < gN - 1 : 1 - min(1,(2*f+1)/(f*f)) where l = L0*rr**(f-1)*rnd(0.9,1.1); t = rnd(-4,4); u = rnd(-4,4) -> F(l/2) +(t) &(u) T(te) F(l/2) A(n,f)",
+    "A(n,f) : step == gN - 1 : pFl where l = L0*rr**(f-1)*rnd(0.9,1.1); b = B0*rnd(0.85,1.15); r = rnd(-8,8) -> F(l/2) T(te) F(l/2) K(25,'jacaranda_flowers',1,0) Q(5,'jacaranda_pods',3,1) [ /(r+90) +(b*1.2) N(4) F(l*0.28) K(25,'jacaranda_flowers',1,0) ] [ /(r+270) +(b*1.2) N(4) F(l*0.28) K(25,'jacaranda_flowers',1,0) ] [ /(r) +(b) N(min(n+1,4)) F(l*0.3) /(90) A(min(n+1,4),f+1) ] [ /(r+180) +(b) N(min(n+1,4)) F(l*0.3) /(90) A(min(n+1,4),f+1) ]",
+    "A(n,f) : step == gN - 1 : 1 - pFl where l = L0*rr**(f-1)*rnd(0.9,1.1); t = rnd(-4,4); u = rnd(-4,4) -> F(l/2) +(t) &(u) T(te) F(l/2) A(n,f)",
+    "A(n,f) : step == gN where l = L0*rr**(f-1)*rnd(0.9,1.1) -> F(l/3) [ +(60) L(40,'jacaranda_leaves',3,0) ] [ /(180) +(60) L(40,'jacaranda_leaves',3,0) ] /(90) F(l/3) [ +(60) L(40,'jacaranda_leaves',3,0) ] /(90) F(l/3) L(40,'jacaranda_leaves',3,0)"
+  ],
+  "params": {
+    "gN": 9,
+    "Tr0": 5.2,
+    "Tr1": 0.4,
+    "l0": 0.5,
+    "Sa": 45,
+    "L0": 1.6,
+    "rr": 0.82,
+    "B0": 28,
+    "te": 0.12,
+    "pFl": 0.9,
+    "Dz": 1.0
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.45,
+    "height": 0.8
+  },
+  "taper": 1.07,
+  "base_diameter": 0.0165,
+  "default_seed": 8,
+  "ui": {
+    "title": "Jacaranda",
+    "blurb": "",
+    "offered": false,
+    "controls": []
+  },
+  "meta": {
+    "species": {
+      "id": "jacaranda",
+      "kind": "vase",
+      "variant": "opposite-decussate",
+      "design_height_m": 11.0,
+      "metres_per_unit": 0.76,
+      "default_seed": 8,
+      "targets": {
+        "height_m": {
+          "value": 11.0,
+          "range": [
+            7.6,
+            15.0
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Jacaranda mimosifolia",
+          "basis": "project_choice",
+          "note": ""
+        },
+        "spread_to_height": {
+          "value": 0.8,
+          "range": [
+            0.3,
+            1.6
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Jacaranda mimosifolia",
+          "basis": "project_choice",
+          "note": "spread 4.5-7.6 m in extension guidance, but open warm-climate crowns 12-18 m wide (unconfirmed)"
+        },
+        "clear_trunk_fraction": {
+          "value": 0.35,
+          "range": [
+            0.3,
+            0.45
+          ],
+          "src": "",
+          "basis": "inferred",
+          "note": ""
+        },
+        "stems": {
+          "value": "1 (occasionally multi-trunked)",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Jacaranda mimosifolia",
+          "basis": "published",
+          "note": ""
+        },
+        "crown": {
+          "value": "vase",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Jacaranda mimosifolia",
+          "basis": "published",
+          "note": "open airy vase to rounded umbrella"
+        },
+        "scaffold_angle_deg": {
+          "value": 45,
+          "range": [
+            35,
+            55
+          ],
+          "src": "",
+          "basis": "inferred",
+          "note": "ascending vase-like scaffolds"
+        },
+        "tips": {
+          "value": "rise",
+          "range": null,
+          "src": "Hallé, Oldeman and Tomlinson 1978, Tropical Trees and Forests",
+          "basis": "published",
+          "note": "orthotropic sympodial limbs"
+        },
+        "arrangement": {
+          "value": "opposite decussate (90 deg per node)",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Jacaranda mimosifolia",
+          "basis": "published",
+          "note": ""
+        },
+        "spurs": {
+          "value": "no",
+          "range": null,
+          "src": "",
+          "basis": "published",
+          "note": ""
+        },
+        "trunk_dia_to_height": {
+          "value": "up to 0.5 m diameter on a 15 m tree, about 0.033",
+          "range": [
+            0.02,
+            0.033
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Jacaranda mimosifolia",
+          "basis": "published",
+          "note": ""
+        }
+      },
+      "hallmarks": [
+        {
+          "trait": "open, airy vase to spreading umbrella",
+          "source": "botanical description of the species",
+          "sheet": "front/side leaf",
+          "met": true,
+          "note": "spread/height 1.1"
+        },
+        {
+          "trait": "clear trunk about a third of height, widest crown high",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "irregular top, not a flat cross of scaffolds",
+          "source": "botanical description of the species",
+          "sheet": "front and side bare",
+          "met": true,
+          "note": "azimuths and lower-tier lengths vary"
+        },
+        {
+          "trait": "big panicles over the outer crown on bare wood",
+          "source": "botanical description of the species",
+          "sheet": "bloom panels",
+          "met": true,
+          "note": ""
+        }
+      ]
+    },
+    "unit": "One turtle unit = 0.83 m, set so the grown height is about 11 m (species range 7.6-15 m, design height 11 m); one step = one growth year; gN 8.",
+    "sources": [
+      "Kind: terminal-flowering forking vase (Prusinkiewicz, James and Mech 1994, Synthetic topiary, L-system 5, p. 354: fork probability min(1,(2f+1)/f^2), roll 90 deg, angles 32 and 20 deg; Scarrone's model for jacaranda, Halle, Oldeman and Tomlinson 1978).",
+      "Opposite-decussate variant: both daughters of a fork leave at 180 deg about the axis, and each fork is rolled 90 deg from the last; scaffolds from the trunk in four opposite pairs rolled 90 deg: arrangement opposite decussate, published.",
+      "B0 28 (dominant fork angle): the source's 32 deg, lowered so the tips rise; L0 1.4, rr 0.82: tuned by eye.",
+      "Sa 45 with the pairs at 0.7, 0.95, 1.15, 1.3 of Sa from low to high, so the upper scaffolds splay wider: tuned by eye; scaffold angle range 35-55.",
+      "Trunk: Tr0 5.0, base_diameter 0.015 and min_twig 0.0008 so trunk diameter over height is 0.02-0.033 (published); twigs are then below the default floor of 0.00205 in stage units.",
+      "Panicles K(25 cm) at fork tips of step gN-1 (share pFl 0.7); pods at older fork sites, several per node, persistent; leaves only at step gN.",
+      "te 0.12 (tropism): tuned by eye (tips rise, orthotropic sympodial limbs, published).",
+      "No bend block (tips must rise) and no crown envelope: the vase form is made by the fork law and the tiered scaffold angles.",
+      {
+        "rule": "scaffold azimuth jitter 35/20 deg, f start 3,3,2,2,1,1,1,1 (lower tiers shorter and less forked), L0 1.6, Tr0 5.2, leaf count 3",
+        "source": "tuned by eye",
+        "tuned": true
+      },
+      {
+        "rule": "wood widths: base_diameter 0.0165 (trunk dbh 0.30 m, ratio 0.027 within the published 0.02-0.033); min_twig 0.0008 unchanged",
+        "source": "pipe model (Shinozaki et al. 1964); trunk diameter target from the species' trunk-diameter-to-height ratio; twig floor tuned by eye",
+        "tuned": true
+      }
+    ],
+    "organs": {
+      "leaf": "jacaranda_leaves (last step, along and at the end of the shoot)",
+      "flower": "jacaranda_flowers (terminal panicle at fork tips)",
+      "fruit": "jacaranda_pods (at fork sites, persistent)"
+    },
+    "stages": {
+      "trunk": {
+        "orders": [
+          1,
+          2
+        ]
+      },
+      "branches": {
+        "orders": [
+          3,
+          4
+        ]
+      },
+      "winter": {
+        "whole_tree": true,
+        "pods_persist": true,
+        "preset_key": "stages.winter = whole"
+      },
+      "pruned": null
+    }
+  },
+  "stages": {
+    "winter": "whole"
+  },
+  "min_twig": 0.00046,
+  "variations": {
+    "params": {
+      "Sa": [
+        40,
+        50
+      ],
+      "B0": [
+        24,
+        32
+      ],
+      "pFl": [
+        0.5,
+        0.9
+      ],
+      "L0": [
+        1.2,
+        1.6
+      ]
+    },
+    "note": "scaffold spread; fork angle; panicle share; limb length"
+  }
+}

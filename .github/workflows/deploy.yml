@@ -1,0 +1,128 @@
+# Builds the site and publishes it to Cloudflare Pages on every push to main. The site is built here and the result
+# uploaded with Wrangler.
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One publish at a time, in push order: a run waits for the one in progress (never cancelled mid-upload), and of the
+# runs waiting only the newest is kept, so an older commit never lands after a newer one.
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    # A run started by hand from another branch would publish that branch as production: only main publishes.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      CF_PAGES_PROJECT: ${{ vars.CF_PAGES_PROJECT }}
+    steps:
+      - name: Check repository variables
+        run: |
+          missing=0
+          for v in SITE_URL CF_PAGES_PROJECT; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Repository variable $v is not set: add it under Settings > Secrets and variables > Actions > Variables."
+              missing=1
+            fi
+          done
+          exit "$missing"
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The list of names and host names that must appear nowhere is a secret, so that the repository does not hold it.
+      # An empty list would let the name check be skipped, so it is an error here.
+      - name: Check the audit list
+        env:
+          AUDIT_NAMES: ${{ secrets.AUDIT_NAMES }}
+        run: |
+          if [ -z "${AUDIT_NAMES//[[:space:],]/}" ]; then
+            echo "::error::Repository secret AUDIT_NAMES is empty: add it under Settings > Secrets and variables > Actions > Secrets (comma-separated names and host names)."
+            exit 1
+          fi
+
+      - name: Audit the repository files
+        env:
+          AUDIT_NAMES: ${{ secrets.AUDIT_NAMES }}
+        run: |
+          export_dir="$RUNNER_TEMP/tracked"
+          mkdir -p "$export_dir"
+          git archive HEAD | tar -x -C "$export_dir"
+          # the script holds the patterns it searches for, so it would report itself
+          rm "$export_dir/.github/audit-site.sh"
+          bash .github/audit-site.sh --tree "$export_dir"
+
+      - name: Build the site
+        run: python3 tools/build_site.py --site-url "$SITE_URL" --out dist
+
+      - name: Audit the site
+        env:
+          AUDIT_NAMES: ${{ secrets.AUDIT_NAMES }}
+        run: bash .github/audit-site.sh dist
+
+      # Creates the Pages project on the first run, then deploys. The project is created only when Wrangler lists the
+      # account's projects without error and the name is not among them; any API, token or permission error stops the
+      # step. The deploy tool may treat a non-interactive run as a different project type; the `--force` flag makes it a
+      # static-site project.
+      - name: Publish to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WRANGLER_SEND_METRICS: "false"
+          WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.json
+        run: |
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Repository secret $v is not set: add it under Settings > Secrets and variables > Actions > Secrets."
+              exit 1
+            fi
+          done
+          wrangler() { npx --yes wrangler@4.168.0 "$@"; }
+          projects=$(wrangler pages project list --json)
+          found=0
+          jq -e --arg name "$CF_PAGES_PROJECT" \
+            'if type == "array" then any(.[]; ."Project Name" == $name) else error("not a list") end' \
+            <<<"$projects" > /dev/null || found=$?
+          case $found in
+            0) ;;
+            1)
+              echo "Creating the Pages project $CF_PAGES_PROJECT"
+              wrangler pages project create "$CF_PAGES_PROJECT" --production-branch main --force
+              ;;
+            *)
+              echo "::error::Could not read the list of Pages projects from Wrangler's output."
+              exit 1
+              ;;
+          esac
+          wrangler pages deploy dist --project-name "$CF_PAGES_PROJECT" --branch main \
+            --commit-hash "$GITHUB_SHA" --force
+
+      - name: Report the deployment
+        run: |
+          url=$(jq -r 'select(.type == "pages-deploy-detailed") | .url // empty' "$RUNNER_TEMP/wrangler-output.json" | tail -n 1)
+          if [ -z "$url" ]; then
+            echo "::error::Wrangler reported no deployment URL."
+            exit 1
+          fi
+          {
+            echo "### Published"
+            echo
+            echo "- Deployment: $url"
+            echo "- Site: $SITE_URL"
+            echo "- Commit: \`$GITHUB_SHA\`"
+          } >> "$GITHUB_STEP_SUMMARY"

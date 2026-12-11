@@ -1,0 +1,249 @@
+{
+  "name": "weeping_willow",
+  "generations": 40,
+  "axiom": "N(1) F(0.95) +(rnd(-5,5)) F(0.95) /(rnd(0,360)) +(rnd(4,9)) F(0.9) C(1)",
+  "productions": [
+    "C(k) -> [ +(Sa) S(2,Ls) ] /(rnd(82,98)) [ +(Sa) S(2,Ls*0.95) ] /(rnd(82,98)) [ +(Sa) S(2,Ls*1.05) ] /(rnd(82,98)) [ +(Sa) S(2,Ls*0.9) ]",
+    "S(n,len) : n == 2 where a = rnd(B3-6,B3+6); c = rnd(5,11) -> N(2) F(len/6) +(c) T(tu) /(137.5) N(2) F(len/6) +(-c*1.2) T(tu) [ +(a) S(3,len*0.5) ] /(137.5) N(2) F(len/6) +(c*0.9) T(tu) [ +(a) S(3,len*0.48) ] /(137.5) N(2) F(len/6) +(-c*0.8) T(td) [ +(a) S(3,len*0.44) ] /(137.5) N(2) F(len/6) +(c*0.6) T(td) [ +(a) S(3,len*0.4) ] /(137.5) N(2) F(len/6) T(td) [ +(rnd(8,20)) S(3,len*0.38) ] [ /(100) +(rnd(25,40)) S(3,len*0.34) ]",
+    "S(n,len) : n == 3 where a = rnd(B4-8,B4+8) -> N(3) F(len/3) T(ta) [ +(a) N(5) W(1) ] [ /(100) +(a) N(5) W(1) ] /(137.5) N(3) F(len/3) T(ta) [ +(a) N(5) W(1) ] [ /(100) +(a) N(5) W(1) ] /(137.5) N(3) F(len/3) T(ta) [ +(a) N(5) W(1) ] [ /(100) +(a) N(5) W(1) ] /(137.5) N(5) W(1)",
+    "W(k) : py > 0.35 and k < 14 : 0.4 where a = rnd(-4,4) -> F(Wl) +(a) T(te) [ /(rnd(0,360)) +(75) L(1,\"willow_leaves\",3,0) ] W(k+1)",
+    "W(k) : py > 0.35 and k < 14 : 0.12 where a = rnd(-4,4) -> F(Wl) +(a) T(te) [ /(rnd(0,360)) +(75) L(1,\"willow_leaves\",3,0) ] [ /(rnd(0,360)) +(80) J(1,\"willow_catkins\",2,0) Q(1,\"willow_capsules\",3,1) ] W(k+1)",
+    "W(k) : py > 0.35 and k < 14 : 0.48 where a = rnd(-4,4) -> F(Wl) +(a) T(te) W(k+1)"
+  ],
+  "params": {
+    "Ls": 5.4,
+    "Sa": 47.0,
+    "B3": 26.0,
+    "B4": 30.0,
+    "te": -0.55,
+    "Wl": 0.7,
+    "Dz": 1.0,
+    "tu": 0.27,
+    "td": -0.1,
+    "ta": -0.12
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.45,
+    "height": 0.84
+  },
+  "taper": 1.07,
+  "base_diameter": 0.05,
+  "family": false,
+  "phenology": true,
+  "stages": {
+    "winter": "whole"
+  },
+  "crown": {
+    "height": 14.0,
+    "radius": 8.0,
+    "base": 0.2,
+    "shape": 4,
+    "prune": {
+      "width": 0.5,
+      "peak": 0.5,
+      "power_high": 0.5,
+      "power_low": 0.5
+    }
+  },
+  "ui": {
+    "title": "Weeping willow",
+    "blurb": "Weeping willow: a stout trunk, four arching limbs and long hanging whips.",
+    "offered": false,
+    "controls": []
+  },
+  "meta": {
+    "species": {
+      "id": "weeping_willow",
+      "kind": "weeping",
+      "variant": null,
+      "design_height_m": 14.0,
+      "metres_per_unit": 1.0,
+      "default_seed": 1,
+      "targets": {
+        "height_m": {
+          "value": 14.0,
+          "range": [
+            9,
+            20
+          ],
+          "basis": "project_choice"
+        },
+        "spread_to_height": {
+          "value": 1.0,
+          "range": [
+            1.0,
+            1.2
+          ],
+          "basis": "published"
+        },
+        "clear_trunk_fraction": {
+          "value": 0.2,
+          "range": [
+            0.15,
+            0.25
+          ],
+          "basis": "inferred"
+        },
+        "stems": {
+          "value": "1",
+          "range": null,
+          "basis": "published"
+        },
+        "crown": {
+          "value": "fountain",
+          "range": null,
+          "basis": "published"
+        },
+        "scaffold_angle_deg": {
+          "value": 47,
+          "range": [
+            45,
+            50
+          ],
+          "basis": "published"
+        },
+        "tips": {
+          "value": "hang",
+          "range": null,
+          "basis": "published"
+        },
+        "arrangement": {
+          "value": "alternate spiral (2/5 or 3/8)",
+          "range": null,
+          "basis": "inferred"
+        },
+        "spurs": {
+          "value": "no (whips elongate continuously, little branching)",
+          "range": null,
+          "basis": "published"
+        },
+        "trunk_dia_to_height": {
+          "value": "girth to 3.5 m on 15-20 m: dbh 1.1 m, about 0.06",
+          "range": [
+            0.04,
+            0.08
+          ],
+          "basis": "published"
+        }
+      },
+      "targets_source": "design targets by species; basis: published, inferred, unconfirmed, project_choice",
+      "hallmarks": [
+        {
+          "trait": "short stout trunk with a broad root flare, 4 massive curving scaffolds at 47 deg that arch over",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": "flare 1.8 over 60 percent of trunk, 4 limbs (limb base about 0.52 of trunk), pipe exponent 2.4, second-order arching branches carry the whips"
+        },
+        {
+          "trait": "long unbranched whips falling to near the ground",
+          "source": "botanical description of the species",
+          "sheet": "front/side bare",
+          "met": true,
+          "note": ""
+        }
+      ]
+    },
+    "sources": [
+      {
+        "rule": "C(k): five limbs, /(72) apart, +(Sa) yaw",
+        "source": "Weber and Penn 1995 p. 126 parameter table: willow 0Base splits 2 and 1DownAngle 20 deg; here the limb angle from vertical is the published scaffold angle 45-50 deg; five limbs is a modelling choice",
+        "tuned": true
+      },
+      {
+        "rule": "S(2): per-internode chains, side branch per node, /(137.5)",
+        "source": "ABOP ch. 2 monopodial family a0 45, d 137.5 deg (pp. 55-57); 2/5 or 3/8 for the species (inferred), 137.5 used as in the source",
+        "tuned": false
+      },
+      {
+        "rule": "T(tl) > 0 on limbs/branches (rise)",
+        "source": "limbs rise before arching: Palubicki et al. 2009, Self-organizing tree models for image synthesis, weeping willow figure; magnitude tl is a modelling choice",
+        "tuned": true
+      },
+      {
+        "rule": "W(k) whip: unbranched, T(te) with te < 0, stops at the ground (py > 0.35)",
+        "source": "Weber and Penn 1995 p. 123-124 (AttractionUp -3 on levels >= 2, prune envelope stops at the ground) and ABOP tropism form e|HxT| with e < 0 (W rule T(te*(n-2))); te value is a modelling choice fitted so the whips hang",
+        "tuned": true
+      },
+      {
+        "rule": "limb length Ls, whip step Wl",
+        "source": "design height 14 m, spread/height 1.0-1.2 (published); lengths are modelling choices",
+        "tuned": true
+      },
+      {
+        "rule": "catkins J, capsules Q at the same whip sites (30% of whip nodes), class names willow_catkins, willow_capsules",
+        "source": "flower and fruit class lateral_one_year_shoot (catkins at the base of the new shoot, capsules in the same place); shares are modelling choices",
+        "tuned": true
+      },
+      {
+        "rule": "leaves L along the whips",
+        "source": "leaf set willow_leaves, alternate",
+        "tuned": true
+      },
+      {
+        "rule": "stages.winter = whole",
+        "source": "no pruning shown; whole bare cascade",
+        "tuned": false
+      },
+      {
+        "rule": "trunk flare, 4 limbs rising then arching (T up then down), second-order branches carry whips, pipe 2.4, whip girth 0.6",
+        "source": "thick wood must be wide enough to hold a painted bark surface; Salix babylonica habit (short stout trunk, few massive curving limbs); values are modelling choices",
+        "tuned": true
+      }
+    ]
+  },
+  "variations": {
+    "params": {
+      "Sa": [
+        46,
+        49
+      ],
+      "Ls": [
+        5.0,
+        5.9
+      ],
+      "te": [
+        -0.7,
+        -0.5
+      ],
+      "B3": [
+        22,
+        30
+      ],
+      "tu": [
+        0.22,
+        0.29
+      ]
+    },
+    "note": "scaffold angle (published 45-50), limb length, whip response, branch angle, rise of the limbs before they arch"
+  },
+  "min_twig": 0.0004,
+  "bend": {
+    "stiffness": 100000.0,
+    "weights": {
+      "leaf": 0.0001,
+      "flower": 0.0002,
+      "fruit": 0.0004,
+      "catkin": 0.0002
+    },
+    "from_order": 5,
+    "iterations": 8
+  },
+  "flare": {
+    "factor": 1.8,
+    "end": 0.6
+  },
+  "pipe": 2.4,
+  "girth": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    0.6
+  ]
+}

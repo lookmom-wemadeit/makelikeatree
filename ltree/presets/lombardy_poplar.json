@@ -1,0 +1,280 @@
+{
+  "name": "lombardy_poplar",
+  "generations": 34,
+  "axiom": "N(1) F(1.2) F(1.2) A(1)",
+  "productions": [
+    "A(k) : hrel < 0.965 where l = Tn*rnd(0.9,1.1); lim = Lm*shape(hrel)*rnd(0.85,1.1); a = rnd(A0-5,A0+5); b = rnd(A0-5,A0+5) -> N(1) F(l) +(rnd(-1.5,1.5)) &(rnd(-1.5,1.5)) [ +(a) B(2,lim) ] /(144) N(1) F(l/3) [ +(b) B(2,lim*0.9) ] /(110) A(k+1)",
+    "A(k) : hrel >= 0.965 -> N(1) F(Tn*0.6) [ +(10) N(2) F(Lm*0.07) L(1,\"poplar_leaves\",5,0) ] /(144) F(Tn*0.4) [ +(8) N(2) F(Lm*0.05) L(1,\"poplar_leaves\",5,0) ] /(144) L(1,\"poplar_leaves\",6,0)",
+    "B(n,len) : n == 2 and len > 0.4 and hrel > 0.88 -> N(2) F(len/3) [ /(100) +(50) L(1,\"poplar_leaves\",3,0) ] F(len/3) L(1,\"poplar_leaves\",4,0)",
+    "B(n,len) : n == 2 and len > 0.4 where t = rnd(-2,2); a3 = rnd(B3-6,B3+6) -> N(2) F(len/5) +(t) T(tr) [ +(a3) B(3,len*0.42) ] /(144) N(2) F(len/5) T(tr) [ +(a3) B(3,len*0.36) ] /(144) N(2) F(len/5) T(tr) [ +(a3) B(3,len*0.3) ] N(2) F(len/5) T(tr) [ /(144) +(a3) B(3,len*0.3) ] N(2) F(len/5) T(tr) B(3,len*0.3)",
+    "B(n,len) : n == 3 and len > 0.25 and inside : 0.8 where a4 = rnd(B4-8,B4+8) -> N(3) F(len/3) [ /(90) +(70) J(1,\"poplar_catkins\",3,0) ] [ +(a4) B(4,len*0.5) ] F(len/3) /(144) [ +(a4) B(4,len*0.45) ] F(len/3) [ /(180) +(70) J(1,\"poplar_catkins\",3,0) ] L(1,\"poplar_leaves\",5,0)",
+    "B(n,len) : n == 3 and len > 0.25 and inside : 0.2 where a4 = rnd(B4-8,B4+8) -> N(3) F(len/3) [ +(a4) B(4,len*0.5) ] F(len/3) /(144) [ +(a4) B(4,len*0.45) ] F(len/3) L(1,\"poplar_leaves\",5,0)",
+    "B(n,len) : n == 4 and len > 0.15 and inside -> N(4) F(len/2) [ /(100) +(60) L(1,\"poplar_leaves\",3,0) ] F(len/2) [ /(100) +(65) J(1,\"poplar_catkins\",2,0) ] L(1,\"poplar_leaves\",4,0)"
+  ],
+  "params": {
+    "H": 25.0,
+    "Lm": 6.4,
+    "Tn": 1.15,
+    "A0": 18.0,
+    "B3": 26.0,
+    "B4": 32.0,
+    "tr": 0.05,
+    "Dz": 1.0
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.34,
+    "height": 0.84
+  },
+  "taper": 1.07,
+  "base_diameter": 0.025,
+  "family": false,
+  "phenology": true,
+  "stages": {
+    "winter": "whole"
+  },
+  "crown": {
+    "height": 25.0,
+    "radius": 2.0,
+    "base": 0.09,
+    "curve": [
+      [
+        0.09,
+        0.6
+      ],
+      [
+        0.3,
+        1.0
+      ],
+      [
+        0.6,
+        0.8
+      ],
+      [
+        0.9,
+        0.5
+      ],
+      [
+        1.0,
+        0.25
+      ]
+    ],
+    "prune": {
+      "width": 0.085,
+      "peak": 0.4,
+      "power_high": 0.8,
+      "power_low": 0.8
+    }
+  },
+  "ui": {
+    "title": "Lombardy poplar",
+    "blurb": "Lombardy poplar: a narrow column of steep limbs with leafy twigs to the top.",
+    "offered": false,
+    "controls": []
+  },
+  "meta": {
+    "species": {
+      "id": "lombardy_poplar",
+      "kind": "tiers",
+      "variant": "columnar variant: ultra-acute limbs parallel to the trunk, laterals from near ground",
+      "design_height_m": 25.0,
+      "metres_per_unit": 1.0,
+      "default_seed": 1,
+      "targets": {
+        "height_m": {
+          "value": 25.0,
+          "range": [
+            21,
+            30
+          ],
+          "basis": "project_choice"
+        },
+        "spread_to_height": {
+          "value": 0.16,
+          "range": [
+            0.14,
+            0.17
+          ],
+          "basis": "published"
+        },
+        "clear_trunk_fraction": {
+          "value": 0.1,
+          "range": [
+            0.05,
+            0.15
+          ],
+          "basis": "inferred"
+        },
+        "stems": {
+          "value": "1 (fluted, buttressed trunk)",
+          "range": null,
+          "basis": "published"
+        },
+        "crown": {
+          "value": "column",
+          "range": null,
+          "basis": "published"
+        },
+        "scaffold_angle_deg": {
+          "value": 18,
+          "range": [
+            10,
+            25
+          ],
+          "basis": "inferred"
+        },
+        "tips": {
+          "value": "rise",
+          "range": null,
+          "basis": "published"
+        },
+        "arrangement": {
+          "value": "alternate spiral, 2/5 = 144 deg",
+          "range": null,
+          "basis": "inferred"
+        },
+        "spurs": {
+          "value": "short shoots exist but abscise cleanly; no persistent spurs",
+          "range": null,
+          "basis": "published"
+        },
+        "trunk_dia_to_height": {
+          "value": "dbh about 1.0 m at most on a 25 m tree, about 0.04",
+          "range": [
+            0.02,
+            0.04
+          ],
+          "basis": "published"
+        }
+      },
+      "targets_source": "design targets by species; basis: published, inferred, unconfirmed, project_choice",
+      "hallmarks": [
+        {
+          "trait": "narrow columnar outline, height about 6 times width",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "branches steeply up and close to the trunk",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": ""
+        },
+        {
+          "trait": "foliage to near the base and to the top, no bare spike",
+          "source": "botanical description of the species",
+          "sheet": "front leaf",
+          "met": true,
+          "note": "leader tip carries leaves and short leafy shoots; bare top reduced from 1.7-3.5 m to at most about 1.2 m (seed 2)"
+        },
+        {
+          "trait": "deeply fluted base",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": false,
+          "note": "trunk base is smooth, flare only"
+        }
+      ]
+    },
+    "sources": [
+      {
+        "rule": "A(k) trunk node",
+        "source": "Massart's model (Halle, Oldeman and Tomlinson 1978) written A -> O[B]^n A; Honda's monopodial form (Prusinkiewicz and Lindenmayer, The Algorithmic Beauty of Plants, pp. 55-57); LIGNUM pine program: laterals every node on a spiral",
+        "tuned": false
+      },
+      {
+        "rule": "divergence /(144)",
+        "source": "arrangement 2/5 = 144 deg (inferred); ABOP phyllotaxis (Fibonacci fractions)",
+        "tuned": false
+      },
+      {
+        "rule": "two limbs per node, /(110) between them",
+        "source": "modelling choice (density: the grammar has to carry about 44 limbs on 24 nodes)",
+        "tuned": true
+      },
+      {
+        "rule": "A0 = 18 deg limb angle",
+        "source": "scaffold angle 10-25 deg (inferred from the tiller-angle study of Choi et al. 2026, columnar upright architecture in Populus, and Bean n.d., Populus nigra)",
+        "tuned": false
+      },
+      {
+        "rule": "limb length = Lm * shape(hrel)",
+        "source": "Weber and Penn 1995 p. 121 (child length by ShapeRatio of the height ratio); the curve itself is a modelling choice fitted to a columnar spire",
+        "tuned": true
+      },
+      {
+        "rule": "B(2): T(tr) > 0",
+        "source": "enhanced negative gravitropism (tips rise, Choi et al. 2026, columnar upright architecture in Populus); ABOP tropism form e|HxT|; tr is a modelling choice",
+        "tuned": true
+      },
+      {
+        "rule": "order ratios 0.42/0.36/0.3 and 0.5/0.45",
+        "source": "LIGNUM pine program ratios 0.6/0.4/0.3 scaled down; tuned to the H:W of 6:1-7:1 (Bean n.d., Populus nigra; Breen n.d., Populus nigra Italica)",
+        "tuned": true
+      },
+      {
+        "rule": "prune envelope width 0.085",
+        "source": "Weber and Penn 1995 p. 123 envelope; width fitted to spread 3.0-4.5 m on 25 m (Bean n.d., Populus nigra; Breen n.d., Populus nigra Italica)",
+        "tuned": true
+      },
+      {
+        "rule": "catkins J on bare twigs laterally, 80% of order-3 twigs",
+        "source": "flower sits lateral_bare_twig, share 0.8; catkin size 5-7.5 cm",
+        "tuned": false
+      },
+      {
+        "rule": "leaves L tuft at twig ends",
+        "source": "leaf alternate on long shoots; counts are modelling choices",
+        "tuned": true
+      },
+      {
+        "rule": "crown curve top end raised 0.05 -> 0.25 (and 0.9 point 0.25 -> 0.5)",
+        "source": "tuned by eye",
+        "tuned": true
+      },
+      {
+        "rule": "wood widths: base_diameter 0.025 (dbh 0.94 m, ratio 0.034, published range 0.02-0.04)",
+        "source": "pipe model (Shinozaki et al. 1964); trunk diameter target from the species' trunk-diameter-to-height ratio; twig floor tuned by eye",
+        "tuned": true
+      },
+      {
+        "rule": "top rule: leafy shoots and a leaf tuft at the leader tip; B(2) above hrel 0.88 ends in leaves; flare 1.25 over 0.55 of the first trunk chain",
+        "source": "pointed closed top, gradual foot flare",
+        "tuned": true
+      }
+    ]
+  },
+  "variations": {
+    "params": {
+      "A0": [
+        14,
+        21
+      ],
+      "Lm": [
+        5.6,
+        6.8
+      ],
+      "B3": [
+        20,
+        34
+      ],
+      "tr": [
+        0.02,
+        0.1
+      ]
+    },
+    "note": "limb angle, limb length, branch angle, upward response; ranges inside the species' published bands"
+  },
+  "min_twig": 0.00052,
+  "flare": {
+    "factor": 1.25,
+    "end": 0.55
+  }
+}

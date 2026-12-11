@@ -1,0 +1,415 @@
+{
+  "name": "yoshino_cherry",
+  "generations": 8,
+  "phenology": true,
+  "axiom": "N(1) F(Tr0) +(rnd(-6,6)) F(Tr1) C",
+  "productions": [
+    "C : : 0.4 -> [ /(rnd(-14,14)) +(Sh*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(90) F(Tr2) [ /(rnd(-14,14)) +(Sl*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(90) F(Tr3) [ /(rnd(-14,14)) +(Sh*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(90) [ /(rnd(-14,14)) +(Sl*rnd(0.9,1.1)) N(2) F(l0) A(2) ]",
+    "C : : 0.6 -> [ /(rnd(-14,14)) +(Sh*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(72) F(Tr2) [ /(rnd(-14,14)) +(Sl*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(72) F(Tr3) [ /(rnd(-14,14)) +(Sh*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(72) [ /(rnd(-14,14)) +(Sl*rnd(0.9,1.1)) N(2) F(l0) A(2) ] /(72) [ /(rnd(-14,14)) +(Sm*rnd(0.9,1.1)) N(2) F(l0) A(2) ]",
+    "A(n) : n == 2 and rax < Rd*crown and hrel < Ht and step < gN - 1 : (1 - pEnd*(n-2))*(1-pFk[n]*Fk[step]) where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 2 and rax < Rd*crown and hrel < Ht and Fk[step] > 0 and step < gN - 1 : (1 - pEnd*(n-2))*pFk[n]*Fk[step] where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) [ +(fa*rnd(0.8,1.2)) N(n+1) A(n+1) ] +(-fb) N(n) A(n)",
+    "A(n) : n == 2 and rax < Rd*crown and hrel < Ht and step < gN - 1 : pEnd*(n-2) -> F(0.05) Z",
+    "A(n) : n == 2 and rax < Rd*crown and hrel < Ht and step == gN - 1 : pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) Q(1.3,'cherry_fruit',3,1) ] /(144) N(n) A(n)",
+    "A(n) : n == 2 and rax < Rd*crown and hrel < Ht and step == gN - 1 : 1 - pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/4) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 2 and step < gN and (rax >= Rd*crown or hrel >= Ht) : 1 -> F(0.05) Z",
+    "A(n) : n == 3 and rax < Rd*crown and hrel < Ht and step < gN - 1 : (1 - pEnd*(n-2))*(1-pFk[n]*Fk[step]) where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 3 and rax < Rd*crown and hrel < Ht and Fk[step] > 0 and step < gN - 1 : (1 - pEnd*(n-2))*pFk[n]*Fk[step] where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) [ +(fa*rnd(0.8,1.2)) N(n+1) A(n+1) ] +(-fb) N(n) A(n)",
+    "A(n) : n == 3 and rax < Rd*crown and hrel < Ht and step < gN - 1 : pEnd*(n-2) -> F(0.05) Z",
+    "A(n) : n == 3 and rax < Rd*crown and hrel < Ht and step == gN - 1 : pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) Q(1.3,'cherry_fruit',3,1) ] /(144) N(n) A(n)",
+    "A(n) : n == 3 and rax < Rd*crown and hrel < Ht and step == gN - 1 : 1 - pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 3 and step < gN and (rax >= Rd*crown or hrel >= Ht) : 1 -> F(0.05) Z",
+    "A(n) : n == 4 and rax < Rd*crown and hrel < Ht and step < gN - 1 : (1 - pEnd*(n-2))*(1-pFk[n]*Fk[step]) where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 4 and rax < Rd*crown and hrel < Ht and Fk[step] > 0 and step < gN - 1 : (1 - pEnd*(n-2))*pFk[n]*Fk[step] where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) [ +(fa*rnd(0.8,1.2)) N(n+1) A(n+1) ] +(-fb) N(n) A(n)",
+    "A(n) : n == 4 and rax < Rd*crown and hrel < Ht and step < gN - 1 : pEnd*(n-2) -> F(0.05) Z",
+    "A(n) : n == 4 and rax < Rd*crown and hrel < Ht and step == gN - 1 : pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) Q(1.3,'cherry_fruit',3,1) ] /(144) N(n) A(n)",
+    "A(n) : n == 4 and rax < Rd*crown and hrel < Ht and step == gN - 1 : 1 - pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 4 and step < gN and (rax >= Rd*crown or hrel >= Ht) : 1 -> F(0.05) Z",
+    "A(n) : n == 5 and rax < Rd*crown and hrel < Ht and step < gN - 1 : (1 - pEnd*(n-2))*(1-pFk[n]*Fk[step]) where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 5 and rax < Rd*crown and hrel < Ht and step < gN - 1 : pEnd*(n-2) -> F(0.05) Z",
+    "A(n) : n == 5 and rax < Rd*crown and hrel < Ht and step == gN - 1 : pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(75) K(2.5,'yoshino_flowers',5.5,0) Q(1.3,'cherry_fruit',3,1) ] /(144) N(n) A(n)",
+    "A(n) : n == 5 and rax < Rd*crown and hrel < Ht and step == gN - 1 : 1 - pF where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) F(l/3) +(t) &(u) T(Tp) V(lv*(n>=3)) [ +(ab) D(step,n) ] /(144) N(n) A(n)",
+    "A(n) : n == 5 and step < gN and (rax >= Rd*crown or hrel >= Ht) : 1 -> F(0.05) Z",
+    "A(n) : n <= 5 and step == gN and rax < Rd*crown and hrel < Ht where l = Ln[n]*max(0.4,1-vd*(step-1))*(1-(1-fin)*(step==gN))*rnd(0.9,1.1); t = rnd(-Zz,Zz); u = rnd(-Zz,Zz); ab = Ab*rnd(0.85,1.15); Tp = Tu[n] - Td[n]*(step/gN)**2 -> F(l/1) +(t) &(u)  V(lv*(n>=3)) /(144) L(8,'prunus_leaves',12,0)",
+    "A(n) : n <= 5 and step == gN and (rax >= Rd*crown or hrel >= Ht) : 1 -> F(0.05) Z",
+    "D(b,n) : step == b + 1 and n < 5 and b <= EB : pBr[n]*Fb[b] -> [ /(180) +(35) E(n) ] N(n+1) F(l0*rl**(n-1)) A(n+1)",
+    "D(b,n) : step == b + 1 and n < 5 and b > EB : pBr[n]*Fb[b] -> N(n+1) F(l0*rl**(n-1)) A(n+1)",
+    "D(b,n) : step == b + 1 : 1 - pBr[n]*(n<5)*Fb[b] -> D(b,n)",
+    "D(b,n) : step >= b + 2 and step >= gN - SpA and step < gN : pSpur*pF*pQ where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) K(2.5,'yoshino_flowers',5.5,0) Q(1.3,'cherry_fruit',3,1) L(8,'prunus_leaves',10,0)",
+    "D(b,n) : step >= b + 2 and step >= gN - SpA and step < gN : pSpur*pF*(1-pQ) where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) K(2.5,'yoshino_flowers',5.5,0) L(8,'prunus_leaves',10,0)",
+    "D(b,n) : step >= b + 2 and step >= gN - SpA : pSpur*(1-pF) where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) L(8,'prunus_leaves',10,0)",
+    "D(b,n) : step == gN : pSpur*pF where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) L(8,'prunus_leaves',10,0)",
+    "D(b,n) : step >= b + 2 and step < gN - SpA : pDorm -> D(b,n)",
+    "E(n) : step >= gN - SpA and step < gN : pE*pF*pQ where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) K(2.5,'yoshino_flowers',5.5,0) Q(1.3,'cherry_fruit',3,1) L(8,'prunus_leaves',10,0)",
+    "E(n) : step >= gN - SpA and step < gN : pE*pF*(1-pQ) where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) K(2.5,'yoshino_flowers',5.5,0) L(8,'prunus_leaves',10,0)",
+    "E(n) : step >= gN - SpA and step < gN : pE*(1-pF) where ls = Ls*rnd(0.8,1.2) -> U(n+1,ls,0.4) L(8,'prunus_leaves',10,0)",
+    "E(n) : step < gN : pDE -> E(n)",
+    "E(n) : step == gN : 1 -> Z",
+    "D(b,n) : step >= b + 2 and n < 5 : pL2[n] -> N(n+1) F(l0*rl**(n-1)) A(n+1)",
+    "D(b,n) : step >= b + 2 : pBlind -> Z"
+  ],
+  "params": {
+    "gN": 8,
+    "l0": 0.4,
+    "Tr0": 3.0935155014146045,
+    "Tr1": 0.3,
+    "Tr2": 0.4,
+    "rl": 0.65,
+    "vd": 0.053017541158058776,
+    "pEnd": 0.04561878636311199,
+    "Ab": 43.81707311545011,
+    "Zz": 17.647253325801024,
+    "lv": 0.05,
+    "pL2": [
+      0,
+      0,
+      0.16,
+      0.1372052427411333,
+      0.0960436699187933,
+      0
+    ],
+    "pSpur": 0.7,
+    "pF": 0.9,
+    "pBlind": 0.08,
+    "Ls": 0.12,
+    "Dz": 1.0,
+    "Tr3": 0.3,
+    "fa": 32,
+    "fb": 22,
+    "SpA": 4,
+    "pQ": 0.5,
+    "Rd": 6.6,
+    "Ht": 0.97,
+    "pE": 0.35,
+    "pDE": 0.5,
+    "EB": 3,
+    "fin": 0.4,
+    "Fb": [
+      1,
+      1,
+      1,
+      1,
+      0.8,
+      0.5,
+      0.2,
+      0,
+      0
+    ],
+    "Fk": [
+      0,
+      0,
+      1,
+      1,
+      1,
+      0.8,
+      0.3,
+      0,
+      0
+    ],
+    "pDorm": 1.0,
+    "Ln": [
+      0,
+      0,
+      2.8,
+      1.6,
+      1.9,
+      1.2
+    ],
+    "Tu": [
+      0,
+      0,
+      0.08,
+      0.07991935849095758,
+      0.11865855357564431,
+      0.12920241799739804
+    ],
+    "Td": [
+      0,
+      0,
+      0.15,
+      0.2177279486535184,
+      0.1542907038548397,
+      0.2
+    ],
+    "Sh": 65.44356679529412,
+    "Sl": 44.314990434913085,
+    "Sm": 56,
+    "pBr": [
+      0,
+      0,
+      0.75,
+      0.4,
+      0.4,
+      0
+    ],
+    "pFk": [
+      0,
+      0,
+      0.6,
+      0.6,
+      0.6,
+      0
+    ]
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.45,
+    "height": 0.8
+  },
+  "taper": 1.07,
+  "base_diameter": 0.03,
+  "default_seed": 1,
+  "ui": {
+    "title": "Yoshino cherry",
+    "blurb": "",
+    "offered": false,
+    "controls": []
+  },
+  "meta": {
+    "species": {
+      "id": "yoshino_cherry",
+      "kind": "spur",
+      "variant": "umbrella (broad-arched)",
+      "design_height_m": 10.0,
+      "metres_per_unit": 0.8,
+      "default_seed": 1,
+      "targets": {
+        "height_m": {
+          "value": 10.0,
+          "range": [
+            9.1,
+            12.2
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Prunus x yedoensis",
+          "basis": "project_choice",
+          "note": ""
+        },
+        "spread_to_height": {
+          "value": 1.3,
+          "range": [
+            0.5,
+            1.67
+          ],
+          "src": "NC State Extension, n.d., Plant Toolbox, Prunus x yedoensis",
+          "basis": "project_choice",
+          "note": "spread 6.1-15.2 m, often wider than tall"
+        },
+        "clear_trunk_fraction": {
+          "value": 0.3,
+          "range": [
+            0.25,
+            0.35
+          ],
+          "src": "",
+          "basis": "inferred",
+          "note": ""
+        },
+        "stems": {
+          "value": "1, low-forking into wide scaffolds",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Prunus x yedoensis",
+          "basis": "published",
+          "note": ""
+        },
+        "crown": {
+          "value": "umbrella",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Prunus x yedoensis",
+          "basis": "published",
+          "note": "spreading arching vase to broad rounded umbrella"
+        },
+        "scaffold_angle_deg": {
+          "value": 58,
+          "range": [
+            45,
+            70
+          ],
+          "src": "",
+          "basis": "inferred",
+          "note": "wide-spreading scaffold angles (unconfirmed)"
+        },
+        "tips": {
+          "value": "level (slightly drooping)",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Prunus x yedoensis",
+          "basis": "published",
+          "note": "horizontal-to-slightly-drooping tips"
+        },
+        "arrangement": {
+          "value": "alternate spiral, 2/5 = 144 deg",
+          "range": null,
+          "src": "NC State Extension, n.d., Plant Toolbox, Prunus x yedoensis",
+          "basis": "inferred",
+          "note": ""
+        },
+        "spurs": {
+          "value": "yes (long extension shoots and persistent short flowering spurs)",
+          "range": null,
+          "src": "",
+          "basis": "inferred",
+          "note": ""
+        },
+        "trunk_dia_to_height": {
+          "value": null,
+          "range": null,
+          "src": "",
+          "basis": "unconfirmed",
+          "note": ""
+        }
+      },
+      "hallmarks": [
+        {
+          "trait": "wide-spreading, gently arching limbs from a short trunk; crown wider than tall",
+          "source": "botanical description of the species",
+          "sheet": "front and side bare",
+          "met": true,
+          "note": "spread/height 1.0-1.3 on the default seeds; limbs rise at 45-65 deg then arch outward"
+        },
+        {
+          "trait": "horizontal-to-level tips, not a vertical vase",
+          "source": "botanical description of the species",
+          "sheet": "front bare",
+          "met": true,
+          "note": "outer shoots are held level to drooping by tropism; the lowest limbs sweep level or dip at the tips"
+        },
+        {
+          "trait": "crown a cloud of congested spur flowers over the whole outer crown",
+          "source": "botanical description of the species",
+          "sheet": "bloom panels",
+          "met": false,
+          "note": "flowers sit on one-year shoots and on spurs of wood aged 2-4; with the stand-in sizes (flower 35 cm) the cover is about 0.35-0.45, below the 0.45 aim on some seeds"
+        },
+        {
+          "trait": "umbrella outline distinct from the upright, bushy apricot",
+          "source": "botanical description of the species",
+          "sheet": "overview",
+          "met": true,
+          "note": "dome of limbs that fork again and again, stopped by a dome-shaped envelope (crown block); no central leader"
+        }
+      ]
+    },
+    "unit": "One turtle unit = 0.80 m, set so the grown height is about 10 m (species range 9.1-12.2 m, design height 10 m); one step = one growth year; gN 8.",
+    "sources": [
+      "Kind: spur-bearing blossom tree with a broad rounded crown (Lopez et al. 2008 Table 1 p. 763; Costes et al. 2008 Table 2 p. 942).",
+      "144 deg roll after every node: Costes et al. 2008 Table 2 p. 942. One chain per annual unit of 2-4 nodes (chain cap), so a spiral measure that pairs nodes only across chains reads about 80-100 deg; the roll itself is 144 deg (tuned by eye).",
+      "Orders: 4-5 scaffolds (order 2) fork again and again into orders 3-5; a fork arm is one order above the arm it leaves; one fork or branch per node is drawn with weights per order and per year (tuned by eye, not printed in Lopez et al. 2008 or Costes et al. 2008).",
+      "Flowers: corymb of 5-6 on one-year shoots and on spurs; leaves on the current year and on spur tufts; flowers open before the leaves; pF 0.9 flowering share; fruit few per cluster.",
+      "Spurs: buds that do not break, and accessory buds at early nodes, become spurs only in the last SpA = 4 years, so spur wood is aged 2-4 (persistent short flowering spurs).",
+      "Crown block: a dome envelope (height 13 units, radius Rd 6.6 units, flat-topped) stops shoots that leave it; this gives the broad, rounded, slightly flat-topped outline (spread/height 0.5-1.67, design 1.3) (tuned by eye).",
+      "Rd 6.6, Sh 65, Sl 44, Ab 44, Tr0 3.1 clear trunk, Ln per order, tropism per order, bud-break and fork weights: tuned by eye on the bare and leafed trees.",
+      {
+        "rule": "wood widths: base_diameter 0.03, min_twig 0.0004 (tuned by eye; pipe exponent 2.0 default, Leonardo sum)",
+        "source": "pipe model (Shinozaki et al. 1964); trunk diameter target from the species' trunk-diameter-to-height ratio; twig floor tuned by eye",
+        "tuned": true
+      }
+    ],
+    "organs": {
+      "leaf": "prunus_leaves (current-year shoots; tufts on spurs)",
+      "flower": "yoshino_flowers (corymb on spurs and one-year shoots, before leaves)",
+      "fruit": "cherry_fruit (few per cluster)"
+    },
+    "stages": {
+      "trunk": {
+        "orders": [
+          1,
+          2
+        ]
+      },
+      "branches": {
+        "orders": [
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "winter": {
+        "whole_tree": true,
+        "spurs_kept": true,
+        "preset_key": "stages.winter = whole"
+      },
+      "pruned": null
+    }
+  },
+  "stages": {
+    "winter": "whole"
+  },
+  "variations": {
+    "params": {
+      "Rd": [
+        6.0,
+        7.0
+      ],
+      "Sh": [
+        55,
+        72
+      ],
+      "Sl": [
+        38,
+        50
+      ],
+      "Ab": [
+        38,
+        50
+      ],
+      "Zz": [
+        12,
+        22
+      ],
+      "pE": [
+        0.2,
+        0.5
+      ],
+      "pSpur": [
+        0.5,
+        0.9
+      ]
+    },
+    "note": "crown envelope radius (turtle units); steep and low scaffold angles; lateral angle; zigzag; share of accessory spur buds; share of buds that become spurs"
+  },
+  "min_twig": 0.0004,
+  "flare": {
+    "factor": 1.5,
+    "end": 0.3
+  },
+  "crown": {
+    "height": 13.0,
+    "curve": [
+      [
+        0,
+        0.3
+      ],
+      [
+        0.22,
+        0.5
+      ],
+      [
+        0.4,
+        0.92
+      ],
+      [
+        0.55,
+        1.0
+      ],
+      [
+        0.7,
+        0.95
+      ],
+      [
+        0.85,
+        0.72
+      ],
+      [
+        0.95,
+        0.4
+      ],
+      [
+        1.0,
+        0.0
+      ]
+    ]
+  }
+}

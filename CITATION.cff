@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you cite this piece, please use these details."
+title: "Make Like a Tree"
+type: software
+authors:
+  - name: "lookmom"
+    email: "lookmom@lookmom.art"
+url: "https://makelikeatree.lookmom.art/"
+repository-code: "https://github.com/lookmom-wemadeit/makelikeatree"
+license: MIT

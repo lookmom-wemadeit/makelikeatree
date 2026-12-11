@@ -1,0 +1,1539 @@
+{
+ "cell_px": 480,
+ "bird_len_px": 330,
+ "film_bird_len_px": [
+  60,
+  110
+ ],
+ "format": "webp, rgba, 9 columns x one row per set",
+ "birds": {
+  "we": {
+   "species": "Japanese white-eye (Zosterops japonicus)",
+   "atlas": "atlas/we.webp",
+   "atlas_px": [
+    4320,
+    1920
+   ],
+   "atlas_bytes": 862036,
+   "sets": {
+    "sing_A": {
+     "row": 0,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 0
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 0
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 0
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 0
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 0
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 0
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 0
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 0
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      412.8
+     ],
+     "anchor_kind": [
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ],
+     "scale_applied": 0.4882,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       4.22,
+       17.16
+      ],
+      "toe_tip_std": [
+       0.5,
+       0.42
+      ],
+      "toe_tip_std_last4_frames": [
+       0.43,
+       0.5
+      ],
+      "frames_touching_cell_border": []
+     },
+     "beak_open_frames": [
+      0,
+      1,
+      4,
+      6
+     ],
+     "beak_closed_frames": [
+      2,
+      3,
+      5,
+      7,
+      8
+     ],
+     "beak_note": "frames 0-based; the film opens the beak on each note start of the score and closes it a note length later, drawing the open frame while a note sounds"
+    },
+    "idle": {
+     "row": 1,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 480
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 480
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 480
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 480
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 480
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 480
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 480
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 480
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 480
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      412.8
+     ],
+     "anchor_kind": [
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ],
+     "scale_applied": 0.5656,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       15.04,
+       16.7
+      ],
+      "toe_tip_std": [
+       1.94,
+       0.57
+      ],
+      "toe_tip_std_last4_frames": [
+       2.49,
+       0.71
+      ],
+      "frames_touching_cell_border": []
+     }
+    },
+    "fly": {
+     "row": 2,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 960
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 960
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 960
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 960
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 960
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 960
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 960
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 960
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 960
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      240.0
+     ],
+     "anchor_kind": [
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core"
+     ],
+     "scale_applied": 0.5237,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       19.42,
+       18.04
+      ],
+      "toe_tip_std": [
+       15.26,
+       21.28
+      ],
+      "toe_tip_std_last4_frames": [
+       14.84,
+       23.55
+      ],
+      "frames_touching_cell_border": []
+     },
+     "cycle_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "cycle_note": "frame 8 repeats frame 0, so loop frames 0-7; one cycle is 8 poses",
+     "film_wingbeat_hz_recommended": 7.5,
+     "film_frames_per_cycle": 8,
+     "real_wingbeat_hz_estimate": "about 15 to 25 Hz for a small passerine (estimate); 60 fps cannot show it (Nyquist 30 Hz), so the cycle is played slowed"
+    },
+    "land": {
+     "row": 3,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 1440
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 1440
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 1440
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 1440
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 1440
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 1440
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 1440
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 1440
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 1440
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      412.8
+     ],
+     "anchor_kind": [
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ],
+     "scale_applied": 0.5528,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       12.41,
+       19.41
+      ],
+      "toe_tip_std": [
+       28.52,
+       13.31
+      ],
+      "toe_tip_std_last4_frames": [
+       0.43,
+       0.71
+      ],
+      "frames_touching_cell_border": []
+     },
+     "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "take_off": {
+    "from_set": "land",
+    "order": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "note": "the landing played backwards: perched, wings opening, lifting off (not a drawn take-off)"
+   },
+   "mirror": {
+    "left_minus_right_luminance_over_mean_perched_closed": -0.229
+   },
+   "film": {
+    "file": "atlas/we_6x6.webp",
+    "px": [
+     1152,
+     1152
+    ],
+    "cell_px": 192,
+    "grid": [
+     6,
+     6
+    ],
+    "frames": 36,
+    "index_rule": "cell index = set_index * 9 + frame; set_index: sing_A 0, idle 1, fly 2, land 3; row = index // 6, column = index % 6; cell origin (column * 192, row * 192)",
+    "sets": {
+     "sing_A": {
+      "set_index": 0,
+      "first_index": 0,
+      "indexes": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "idle": {
+      "set_index": 1,
+      "first_index": 9,
+      "indexes": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     "fly": {
+      "set_index": 2,
+      "first_index": 18,
+      "indexes": [
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26
+      ]
+     },
+     "land": {
+      "set_index": 3,
+      "first_index": 27,
+      "indexes": [
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ]
+     }
+    },
+    "anchor_fraction_of_cell": {
+     "perched_feet": [
+      0.5,
+      0.86
+     ],
+     "flight_body_core": [
+      0.5,
+      0.5
+     ],
+     "per_set": {
+      "sing_A": "perched_feet",
+      "idle": "perched_feet",
+      "fly": "flight_body_core",
+      "land": "perched_feet for every frame (frames 0-4 place the feet estimated from the body core, frames 5-8 the measured feet)"
+     },
+     "land_frame_anchor_kind": [
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ]
+    },
+    "bird_length_fraction_of_cell": 0.6875,
+    "beak_open_indexes": [
+     0,
+     1,
+     4,
+     6
+    ],
+    "beak_closed_indexes": [
+     2,
+     3,
+     5,
+     7,
+     8
+    ],
+    "flight_cycle_indexes": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "flight_cycle_note": "loop these eight; frame 8 (index 26) repeats frame 0; recommended 8 film frames per cycle (7.5 Hz)",
+    "take_off_indexes": [
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27
+    ],
+    "take_off_note": "the landing set played backwards",
+    "landing_indexes": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "facing": "right",
+    "mirror_safe": true,
+    "perch": {
+     "note": "The two grips of a perched bird: in each perched cell (sing_A 0-8, idle 9-17, last landing frame 35) the toe cluster of each foot is the lowest half, by height, of the thin parts (legs and toes) that reach below the body; its centroid is the grip. Cell pixels, origin top left, y down, sprite facing right; a mirrored bird is the sprite flipped about its mid-grip point, so its line angle is the negative of line_deg.",
+     "line_deg": {
+      "mean": -11.41,
+      "std": 0.62,
+      "min": -12.7,
+      "max": -9.78,
+      "rule": "angle of the line through the left and right grip, degrees clockwise on screen from the horizontal (negative: rising to the right)"
+     },
+     "mid_grip_px": {
+      "mean": [
+       111.36,
+       156.77
+      ],
+      "std": [
+       1.99,
+       0.33
+      ]
+     },
+     "mid_grip_cell_offset": [
+      0.08,
+      0.3165
+     ],
+     "grip_distance_px": {
+      "mean": 31.46,
+      "std": 1.41
+     },
+     "toe_opening_px": {
+      "mean": 8.69,
+      "std": 0.42,
+      "rule": "extent (10th to 90th percentile) of the toe pixels of both feet across the perch line"
+     },
+     "cells": {
+      "0": {
+       "line_deg": -12.0,
+       "mid_px": [
+        111.62,
+        156.29
+       ],
+       "toe_opening_px": 9.11
+      },
+      "1": {
+       "line_deg": -10.91,
+       "mid_px": [
+        111.88,
+        156.71
+       ],
+       "toe_opening_px": 8.74
+      },
+      "2": {
+       "line_deg": -11.27,
+       "mid_px": [
+        111.91,
+        156.75
+       ],
+       "toe_opening_px": 8.78
+      },
+      "3": {
+       "line_deg": -12.26,
+       "mid_px": [
+        111.84,
+        156.34
+       ],
+       "toe_opening_px": 8.98
+      },
+      "4": {
+       "line_deg": -11.38,
+       "mid_px": [
+        111.91,
+        156.81
+       ],
+       "toe_opening_px": 8.73
+      },
+      "5": {
+       "line_deg": -11.26,
+       "mid_px": [
+        112.0,
+        156.73
+       ],
+       "toe_opening_px": 8.71
+      },
+      "6": {
+       "line_deg": -11.0,
+       "mid_px": [
+        111.73,
+        156.75
+       ],
+       "toe_opening_px": 8.89
+      },
+      "7": {
+       "line_deg": -11.03,
+       "mid_px": [
+        111.85,
+        156.73
+       ],
+       "toe_opening_px": 8.87
+      },
+      "8": {
+       "line_deg": -11.11,
+       "mid_px": [
+        112.05,
+        156.67
+       ],
+       "toe_opening_px": 8.57
+      },
+      "9": {
+       "line_deg": -12.7,
+       "mid_px": [
+        112.18,
+        157.13
+       ],
+       "toe_opening_px": 8.28
+      },
+      "10": {
+       "line_deg": -12.41,
+       "mid_px": [
+        111.99,
+        157.3
+       ],
+       "toe_opening_px": 8.41
+      },
+      "11": {
+       "line_deg": -11.26,
+       "mid_px": [
+        111.63,
+        156.51
+       ],
+       "toe_opening_px": 8.28
+      },
+      "12": {
+       "line_deg": -11.67,
+       "mid_px": [
+        111.59,
+        156.61
+       ],
+       "toe_opening_px": 8.43
+      },
+      "13": {
+       "line_deg": -11.19,
+       "mid_px": [
+        111.86,
+        156.68
+       ],
+       "toe_opening_px": 8.5
+      },
+      "14": {
+       "line_deg": -11.23,
+       "mid_px": [
+        111.74,
+        157.42
+       ],
+       "toe_opening_px": 8.37
+      },
+      "15": {
+       "line_deg": -9.78,
+       "mid_px": [
+        102.95,
+        157.49
+       ],
+       "toe_opening_px": 10.13
+      },
+      "16": {
+       "line_deg": -11.65,
+       "mid_px": [
+        112.01,
+        156.48
+       ],
+       "toe_opening_px": 8.35
+      },
+      "17": {
+       "line_deg": -11.5,
+       "mid_px": [
+        111.68,
+        156.57
+       ],
+       "toe_opening_px": 8.37
+      },
+      "35": {
+       "line_deg": -11.1,
+       "mid_px": [
+        111.32,
+        156.63
+       ],
+       "toe_opening_px": 8.61
+      }
+     }
+    },
+    "length_px": {
+     "value": 140.36,
+     "of_cell_px": 192,
+     "rule": "median over the 18 perched cells (sing_A, idle) of the silhouette extent (alpha above 60) along its principal axis: bill tip to tail tip; the film draws this as the species length_cm"
+    }
+   },
+   "binomial": "Zosterops japonicus",
+   "length_cm": {
+    "value": 11.5,
+    "range": [
+     10,
+     12
+    ],
+    "measured": "bill tip to tail tip",
+    "confirmed": true,
+    "sources": [
+     {
+      "name": "Oiseaux.net, Zostérops du Japon",
+      "url": "https://www.oiseaux.net/oiseaux/zosterops.du.japon.html",
+      "stated": "10 to 12 cm"
+     },
+     {
+      "name": "Orbis Pictus, Japanese White-eye",
+      "url": "https://orbis-pictus.jp/en/articles/mejiro.php",
+      "stated": "about 12 cm"
+     }
+    ],
+    "note": "the film uses the middle of the stated range",
+    "used_for": "the drawn length of the bird on a tree of known height (birds3d.js)"
+   }
+  },
+  "tit": {
+   "species": "Japanese tit (Parus minor)",
+   "atlas": "atlas/tit.webp",
+   "atlas_px": [
+    4320,
+    1920
+   ],
+   "atlas_bytes": 895362,
+   "sets": {
+    "sing_A": {
+     "row": 0,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 0
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 0
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 0
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 0
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 0
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 0
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 0
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 0
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 0
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      412.8
+     ],
+     "anchor_kind": [
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ],
+     "scale_applied": 0.5168,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       3.58,
+       11.11
+      ],
+      "toe_tip_std": [
+       1.26,
+       0.5
+      ],
+      "toe_tip_std_last4_frames": [
+       1.5,
+       0.5
+      ],
+      "frames_touching_cell_border": []
+     },
+     "beak_open_frames": [
+      2,
+      3,
+      7,
+      8
+     ],
+     "beak_closed_frames": [
+      0,
+      1,
+      4,
+      5,
+      6
+     ],
+     "beak_note": "frames 0-based; the film opens the beak on each note start of the score and closes it a note length later, drawing the open frame while a note sounds"
+    },
+    "idle": {
+     "row": 1,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 480
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 480
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 480
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 480
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 480
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 480
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 480
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 480
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 480
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      412.8
+     ],
+     "anchor_kind": [
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ],
+     "scale_applied": 0.6049,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       10.93,
+       19.07
+      ],
+      "toe_tip_std": [
+       2.06,
+       0.47
+      ],
+      "toe_tip_std_last4_frames": [
+       2.69,
+       0.71
+      ],
+      "frames_touching_cell_border": []
+     }
+    },
+    "fly": {
+     "row": 2,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 960
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 960
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 960
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 960
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 960
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 960
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 960
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 960
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 960
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      240.0
+     ],
+     "anchor_kind": [
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core",
+      "body core"
+     ],
+     "scale_applied": 0.64,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       34.6,
+       17.81
+      ],
+      "toe_tip_std": [
+       13.99,
+       17.66
+      ],
+      "toe_tip_std_last4_frames": [
+       5.12,
+       5.67
+      ],
+      "frames_touching_cell_border": []
+     },
+     "cycle_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "cycle_note": "frame 8 repeats frame 0, so loop frames 0-7; one cycle is 8 poses",
+     "film_wingbeat_hz_recommended": 7.5,
+     "film_frames_per_cycle": 8,
+     "real_wingbeat_hz_estimate": "about 15 to 25 Hz for a small passerine (estimate); 60 fps cannot show it (Nyquist 30 Hz), so the cycle is played slowed"
+    },
+    "land": {
+     "row": 3,
+     "frames": [
+      {
+       "i": 0,
+       "x": 0,
+       "y": 1440
+      },
+      {
+       "i": 1,
+       "x": 480,
+       "y": 1440
+      },
+      {
+       "i": 2,
+       "x": 960,
+       "y": 1440
+      },
+      {
+       "i": 3,
+       "x": 1440,
+       "y": 1440
+      },
+      {
+       "i": 4,
+       "x": 1920,
+       "y": 1440
+      },
+      {
+       "i": 5,
+       "x": 2400,
+       "y": 1440
+      },
+      {
+       "i": 6,
+       "x": 2880,
+       "y": 1440
+      },
+      {
+       "i": 7,
+       "x": 3360,
+       "y": 1440
+      },
+      {
+       "i": 8,
+       "x": 3840,
+       "y": 1440
+      }
+     ],
+     "anchor_px_in_cell": [
+      240.0,
+      412.8
+     ],
+     "anchor_kind": [
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ],
+     "scale_applied": 1.082,
+     "registration_residual_px": {
+      "beak_tip_std": [
+       33.73,
+       26.74
+      ],
+      "toe_tip_std": [
+       33.57,
+       32.62
+      ],
+      "toe_tip_std_last4_frames": [
+       1.3,
+       1.12
+      ],
+      "frames_touching_cell_border": [
+       4
+      ]
+     },
+     "frame_order": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+     ]
+    }
+   },
+   "take_off": {
+    "from_set": "land",
+    "order": [
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1,
+     0
+    ],
+    "note": "the landing played backwards: perched, wings opening, lifting off (not a drawn take-off)"
+   },
+   "mirror": {
+    "left_minus_right_luminance_over_mean_perched_closed": -0.0017
+   },
+   "film": {
+    "file": "atlas/tit_6x6.webp",
+    "px": [
+     1152,
+     1152
+    ],
+    "cell_px": 192,
+    "grid": [
+     6,
+     6
+    ],
+    "frames": 36,
+    "index_rule": "cell index = set_index * 9 + frame; set_index: sing_A 0, idle 1, fly 2, land 3; row = index // 6, column = index % 6; cell origin (column * 192, row * 192)",
+    "sets": {
+     "sing_A": {
+      "set_index": 0,
+      "first_index": 0,
+      "indexes": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ]
+     },
+     "idle": {
+      "set_index": 1,
+      "first_index": 9,
+      "indexes": [
+       9,
+       10,
+       11,
+       12,
+       13,
+       14,
+       15,
+       16,
+       17
+      ]
+     },
+     "fly": {
+      "set_index": 2,
+      "first_index": 18,
+      "indexes": [
+       18,
+       19,
+       20,
+       21,
+       22,
+       23,
+       24,
+       25,
+       26
+      ]
+     },
+     "land": {
+      "set_index": 3,
+      "first_index": 27,
+      "indexes": [
+       27,
+       28,
+       29,
+       30,
+       31,
+       32,
+       33,
+       34,
+       35
+      ]
+     }
+    },
+    "anchor_fraction_of_cell": {
+     "perched_feet": [
+      0.5,
+      0.86
+     ],
+     "flight_body_core": [
+      0.5,
+      0.5
+     ],
+     "per_set": {
+      "sing_A": "perched_feet",
+      "idle": "perched_feet",
+      "fly": "flight_body_core",
+      "land": "perched_feet for every frame (frames 0-4 place the feet estimated from the body core, frames 5-8 the measured feet)"
+     },
+     "land_frame_anchor_kind": [
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "body core + feet vector",
+      "feet",
+      "feet",
+      "feet",
+      "feet"
+     ]
+    },
+    "bird_length_fraction_of_cell": 0.6875,
+    "beak_open_indexes": [
+     2,
+     3,
+     7,
+     8
+    ],
+    "beak_closed_indexes": [
+     0,
+     1,
+     4,
+     5,
+     6
+    ],
+    "flight_cycle_indexes": [
+     18,
+     19,
+     20,
+     21,
+     22,
+     23,
+     24,
+     25
+    ],
+    "flight_cycle_note": "loop these eight; frame 8 (index 26) repeats frame 0; recommended 8 film frames per cycle (7.5 Hz)",
+    "take_off_indexes": [
+     35,
+     34,
+     33,
+     32,
+     31,
+     30,
+     29,
+     28,
+     27
+    ],
+    "take_off_note": "the landing set played backwards",
+    "landing_indexes": [
+     27,
+     28,
+     29,
+     30,
+     31,
+     32,
+     33,
+     34,
+     35
+    ],
+    "facing": "right",
+    "mirror_safe": true,
+    "perch": {
+     "note": "The two grips of a perched bird: in each perched cell (sing_A 0-8, idle 9-17, last landing frame 35) the toe cluster of each foot is the lowest half, by height, of the thin parts (legs and toes) that reach below the body; its centroid is the grip. Cell pixels, origin top left, y down, sprite facing right; a mirrored bird is the sprite flipped about its mid-grip point, so its line angle is the negative of line_deg.",
+     "line_deg": {
+      "mean": -9.0,
+      "std": 0.94,
+      "min": -10.32,
+      "max": -5.89,
+      "rule": "angle of the line through the left and right grip, degrees clockwise on screen from the horizontal (negative: rising to the right)"
+     },
+     "mid_grip_px": {
+      "mean": [
+       110.28,
+       156.58
+      ],
+      "std": [
+       2.96,
+       0.23
+      ]
+     },
+     "mid_grip_cell_offset": [
+      0.0744,
+      0.3155
+     ],
+     "grip_distance_px": {
+      "mean": 32.06,
+      "std": 2.2
+     },
+     "toe_opening_px": {
+      "mean": 9.14,
+      "std": 0.74,
+      "rule": "extent (10th to 90th percentile) of the toe pixels of both feet across the perch line"
+     },
+     "cells": {
+      "0": {
+       "line_deg": -8.65,
+       "mid_px": [
+        110.82,
+        156.45
+       ],
+       "toe_opening_px": 9.19
+      },
+      "1": {
+       "line_deg": -9.73,
+       "mid_px": [
+        110.62,
+        156.81
+       ],
+       "toe_opening_px": 8.29
+      },
+      "2": {
+       "line_deg": -8.92,
+       "mid_px": [
+        110.12,
+        156.6
+       ],
+       "toe_opening_px": 9.58
+      },
+      "3": {
+       "line_deg": -8.86,
+       "mid_px": [
+        110.24,
+        156.57
+       ],
+       "toe_opening_px": 9.29
+      },
+      "4": {
+       "line_deg": -8.65,
+       "mid_px": [
+        111.28,
+        156.37
+       ],
+       "toe_opening_px": 8.75
+      },
+      "5": {
+       "line_deg": -8.33,
+       "mid_px": [
+        111.4,
+        156.31
+       ],
+       "toe_opening_px": 8.95
+      },
+      "6": {
+       "line_deg": -9.88,
+       "mid_px": [
+        111.09,
+        156.05
+       ],
+       "toe_opening_px": 9.11
+      },
+      "7": {
+       "line_deg": -8.84,
+       "mid_px": [
+        110.0,
+        156.58
+       ],
+       "toe_opening_px": 9.45
+      },
+      "8": {
+       "line_deg": -8.92,
+       "mid_px": [
+        110.13,
+        156.6
+       ],
+       "toe_opening_px": 9.54
+      },
+      "9": {
+       "line_deg": -8.89,
+       "mid_px": [
+        111.1,
+        156.57
+       ],
+       "toe_opening_px": 9.32
+      },
+      "10": {
+       "line_deg": -8.56,
+       "mid_px": [
+        111.62,
+        156.53
+       ],
+       "toe_opening_px": 9.19
+      },
+      "11": {
+       "line_deg": -8.7,
+       "mid_px": [
+        111.44,
+        156.53
+       ],
+       "toe_opening_px": 8.82
+      },
+      "12": {
+       "line_deg": -9.62,
+       "mid_px": [
+        111.91,
+        156.76
+       ],
+       "toe_opening_px": 8.75
+      },
+      "13": {
+       "line_deg": -9.69,
+       "mid_px": [
+        111.62,
+        156.84
+       ],
+       "toe_opening_px": 8.83
+      },
+      "14": {
+       "line_deg": -10.32,
+       "mid_px": [
+        111.01,
+        156.81
+       ],
+       "toe_opening_px": 8.93
+      },
+      "15": {
+       "line_deg": -5.89,
+       "mid_px": [
+        97.95,
+        156.24
+       ],
+       "toe_opening_px": 11.85
+      },
+      "16": {
+       "line_deg": -8.57,
+       "mid_px": [
+        111.72,
+        156.95
+       ],
+       "toe_opening_px": 8.17
+      },
+      "17": {
+       "line_deg": -10.26,
+       "mid_px": [
+        111.04,
+        156.94
+       ],
+       "toe_opening_px": 9.23
+      },
+      "35": {
+       "line_deg": -9.74,
+       "mid_px": [
+        110.2,
+        156.59
+       ],
+       "toe_opening_px": 8.46
+      }
+     }
+    },
+    "length_px": {
+     "value": 142.34,
+     "of_cell_px": 192,
+     "rule": "median over the 18 perched cells (sing_A, idle) of the silhouette extent (alpha above 60) along its principal axis: bill tip to tail tip; the film draws this as the species length_cm",
+     "note": "the silhouette median as measured (a smaller value here draws the bird larger)"
+    }
+   },
+   "binomial": "Parus minor",
+   "length_cm": {
+    "value": 14.5,
+    "range": [
+     13,
+     15
+    ],
+    "measured": "bill tip to tail tip",
+    "confirmed": true,
+    "sources": [
+     {
+      "name": "Koshimizu Town, Picture Book of Flowers and Wild Birds, Japanese Tit",
+      "url": "https://www.town.koshimizu.hokkaido.jp/flower_bird/en/bird-detail.php?no=126",
+      "stated": "14.5 cm"
+     },
+     {
+      "name": "Wildwatch Japan, Japanese Tit",
+      "url": "https://wildwatch-japan.com/japanese-tit",
+      "stated": "13 to 15 cm"
+     }
+    ],
+    "note": "the stated range of 14 to 15 cm lies inside the sources' range",
+    "used_for": "the drawn length of the bird on a tree of known height (birds3d.js)"
+   }
+  }
+ },
+ "stem": {
+  "birds_stem.wav": "a copy of birds_stem_B.wav (white-eye one octave lower, +14 dB over the masker); the page and the export look for this name. Version A is birds_stem_A.wav. Web copies: birds_stem_A.m4a and birds_stem_B.m4a (AAC, 128 kbit/s, mono, 48 kHz; with an edit list, decoded length 2,048,000 samples = one loop; priming 1024 samples is trimmed by the container)"
+ }
+}

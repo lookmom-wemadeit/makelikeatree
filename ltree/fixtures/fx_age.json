@@ -1,0 +1,25 @@
+{
+  "name": "fx_age",
+  "generations": 16,
+  "axiom": "N(1) F(1) A(1)",
+  "productions": [
+    "A(k) : k < 10 -> F(0.5) [ /(137.5*k) &(55) N(2) F(0.2) R(0) ] A(k+1)",
+    "R(j) : j < 5 -> F(0.25) [ /(137.5*j) &(70) K(0.5,0,1,j) ] R(j+1)"
+  ],
+  "params": {
+    "Dz": 1.0
+  },
+  "tropism": [
+    0,
+    1,
+    0
+  ],
+  "fit": {
+    "half_width": 0.34,
+    "height": 0.8
+  },
+  "taper": 1.07,
+  "base_diameter": 0.03,
+  "family": false,
+  "phenology": true
+}

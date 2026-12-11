@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="30 30 340 340">
+  <title>lookmom</title>
+  <rect x="30" y="30" width="340" height="340" rx="68" fill="#000"/>
+  <circle cx="154.2" cy="200" r="120" fill="#ff2e7f"/>
+  <circle cx="245.8" cy="200" r="120" fill="#2e93ff"/>
+  <circle cx="200" cy="200" r="120" fill="#15da8c"/>
+  <path fill="#ffe1c5" d="M177.1 82.205A120 120 0 0 1 177.1 317.795A120 120 0 0 1 177.1 82.205Z"/>
+  <path fill="#3feeff" d="M222.9 82.205A120 120 0 0 1 222.9 317.795A120 120 0 0 1 222.9 82.205Z"/>
+  <path fill="#fef2fe" d="M200 89.084A120 120 0 0 1 200 310.916A120 120 0 0 1 200 89.084Z"/>
+</svg>
