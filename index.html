@@ -23,28 +23,15 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261211pb1">
+<link rel="stylesheet" href="style.css?v=20261211sk1">
 </head>
 <body>
 <div class="wrap">
 
-  <header class="bar">
-    <div class="brand">
-      <span class="dot" aria-hidden="true"></span>
-      <h1>MAKE LIKE A TREE</h1>
-      <span class="treename" id="treeName"></span>
-    </div>
-    <div class="ctl">
-      <span id="readout" class="mono" aria-live="off">BAR 01/16 · 00:00.00 · F0000</span>
-      <button id="playBtn" type="button" class="btn">PLAY · 42.7s</button>
-      <button id="resetBtn" type="button" class="btn" title="Reset chimera, axis and timeline (R)">RESET</button>
-      <button id="filmBtn" type="button" class="btn" title="The whole film with sound" hidden>FILM</button>
-      <a id="glbBtn" class="btn" role="button" title="The tree’s GLB" hidden>GLB</a>
-    </div>
-  </header>
-  <div class="xstatus mono" id="xStatus" role="status" aria-live="polite"></div>
+  <h1 class="vh">Make Like a Tree</h1>
 
-  <main>
+  <main class="page">
+    <div class="viewer" id="viewer">
     <section class="stage" id="stage" aria-label="Make Like a Tree, 2,560-frame loop">
       <canvas id="cv" width="1024" height="1024"></canvas>
       <div class="hud" aria-live="off">
@@ -55,16 +42,28 @@
       <div class="loading" id="loading">LOADING PLATES…</div>
     </section>
 
-    <section class="rule-wrap" aria-label="16-bar seasonal scrubber">
-      <div class="rule" id="rule" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="2559" aria-valuenow="0" tabindex="0">
-        <div class="ticks" id="ticks"></div>
-        <div class="playhead" id="playhead"></div>
+    <section class="rstrip" id="ruleStrip" aria-label="The rule in force" hidden>
+      <div class="rs-h" id="rsHead"></div>
+      <div class="rs-p" id="rsProd"></div>
+      <div class="rs-t"><span class="rs-a">-&gt;</span><div class="rs-w"><span class="rs-tape" id="rsTape"><span></span><span class="rs-c"></span><span></span></span><span class="rs-m"></span></div></div>
+    </section>
+
+    <section class="rule-wrap" aria-label="Playback: play or pause, and the 16-bar seasonal scrubber">
+      <div class="pb">
+        <button id="playBtn" type="button" class="pb-b" aria-pressed="false" aria-label="Play the film" title="Play or pause the film"><span class="pb-i" aria-hidden="true"></span></button>
+        <div class="rule" id="rule" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="2559" aria-valuenow="0" tabindex="0">
+          <div class="ticks" id="ticks"></div>
+          <div class="playhead" id="playhead"></div>
+        </div>
       </div>
       <div class="rule-meta mono">
         <span id="ruleInfo">DRAG TO SCRUB · HOLD SPACE TO VAMP THE BAR</span>
         <span id="seasonName">SEED</span>
       </div>
     </section>
+    </div>
+
+    <div class="side">
 
     <section class="score-wrap" id="scoreStrip" aria-label="The music along the film" hidden>
       <div class="score-view"></div>
@@ -91,7 +90,7 @@
         </div>
         <div class="dm dm-rules" id="dmRulesCell" hidden>
           <span class="dm-l mono">RULES</span>
-          <div class="dm-r"><button type="button" class="btn" id="dmRules" aria-pressed="false" title="The rule of each step, printed on the stage (G)">RULES OFF</button></div>
+          <div class="dm-r"><button type="button" class="btn" id="dmRules" aria-pressed="false" title="The rule of each step, under the stage (G)">RULES OFF</button></div>
         </div>
         <div class="dm dm-light">
           <span class="dm-l mono">LIGHT</span>
@@ -123,7 +122,6 @@
       <div class="dm-hint mono" id="dmHint" hidden></div>
       <div class="hint mono">DRAG THE TREE TO TURN IT · DOUBLE-CLICK OR R RESETS</div>
     </section>
-  </main>
 
   <section class="below">
     <article class="caption">
@@ -138,16 +136,27 @@
     </article>
   </section>
 
+  <section class="take" aria-label="Downloads">
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>DOWNLOAD</p>
+    <div class="take-r">
+      <button id="filmBtn" type="button" class="btn" title="The whole film with sound" hidden>FILM</button>
+      <a id="glbBtn" class="btn" role="button" title="The tree’s GLB" hidden>GLB</a>
+    </div>
+    <div class="xstatus mono" id="xStatus" role="status" aria-live="polite"></div>
+  </section>
+    </div>
+  </main>
+
   <footer class="foot mono"><span>MAKE LIKE A TREE</span><span>DRAWING SET 01 · 2026</span></footer>
 </div>
 <script src="tree3d.js?v=20261210gc4rv1bg1fp1"></script>
 <script src="gust3d.js?v=20261210gc6"></script>
 <script src="birds3d.js?v=20261211ip1"></script>
-<script src="film3d.js?v=20261211rs1ip1"></script>
-<script src="app.js?v=20261211pb1rs1"></script>
-<script src="rules3d.js?v=20261211ip1"></script>
-<script src="picker3d.js?v=20261211cr1"></script>
-<script src="export3d.js?v=20261210au3sq1"></script>
+<script src="film3d.js?v=20261211rs1ip1sk1"></script>
+<script src="app.js?v=20261211pb1rs1sk1"></script>
+<script src="rules3d.js?v=20261211ip1sk1"></script>
+<script src="picker3d.js?v=20261211cr1sk1"></script>
+<script src="export3d.js?v=20261210au3sq1sk1"></script>
 <script src="scoreview.js?v=20261209sv5"></script>
 <script src="light3d.js?v=20261210lt2ct1"></script>
 <script src="controls3d.js?v=20261211ap1"></script>

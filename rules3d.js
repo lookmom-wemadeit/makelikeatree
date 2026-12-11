@@ -1,4 +1,4 @@
-/* rules3d.js: the rule in force, printed on the stage while a part of the tree arrives.
+/* rules3d.js: the rule in force, shown under the stage on the page and printed on the stage in the exported film.
    The film (film3d.js) says when each chain, leaf site and flower site of the tree on show arrives (Film3D.arrivals()). The trace of the
    tree's grammar (packs/<id>/rules_trace.json) says which production made each of them, at which derivation
    step, and at which place of that production's successor. This file joins the two by index, once per tree, into a table of 2,560 rows:
@@ -17,6 +17,10 @@
    production's own parts arrive; the others are those arriving within the beat that starts there, and the step is that of its heaviest
    part in that beat. A print replaced by another is cut over at full strength; it fades only in from nothing and out to nothing.
    Nothing is shown while nothing arrives. A tree without a trace shows nothing.
+
+   On the page the rule stands in a strip under the stage's floor (#ruleStrip) and does not go: the latest production shown at or before
+   the frame stays at full strength until the next one, and before the first the tree's axiom stands there. The print on the stage, with
+   its fades and its place in the top band, is drawn only while a film is exported, which has no page around it.
 
    window.Rules3D = { on(), setOn(bool), draw(f, ctx, W), info(f), ready() }. ?rules=0 in the address starts it off. */
 (function () {
@@ -157,7 +161,11 @@
         alphaAt[f] = Math.min(e.in ? smooth((f - e.f0 + 1) / FADE_IN) : 1, e.out ? smooth((e.f1 - f) / FADE_OUT) : 1);
       }
     }
-    return { prodAt, stepAt, tokAt, colAt, alphaAt, headAt, rules, eps, changes, nProd: nAll, W, trace, parts: parts.length, top: arr.top, plans, place: {} };
+    // the latest frame at or before each frame on which a production stood (the strip under the stage keeps that one on show); -1 before the first
+    const lastAt = new Int16Array(FRAMES);
+    for (let f = 0, la = -1; f < FRAMES; f++) { if (prodAt[f] >= 0) la = f; lastAt[f] = la; }
+    const axHead = AX ? [`AXIOM · SEED ${trace.seed} · ${nProd} RULES · ${trace.generations} STEPS`, `AXIOM · SEED ${trace.seed}`, 'AXIOM'] : null;
+    return { prodAt, stepAt, tokAt, colAt, alphaAt, headAt, lastAt, ax: AX, axHead, rules, eps, changes, nProd: nAll, W, trace, parts: parts.length, top: arr.top, plans, place: {} };
   }
 
   /* ───────── where it stands ───────── */
@@ -236,18 +244,60 @@
     try { const H = window.__HDR; if (H && H.getState && H.setFrame) { const s = H.getState(); if (!s.playing) H.setFrame(s.frame); } } catch (e) { /* the page draws the next frame itself */ }
   }
 
+  /* ───────── the strip under the stage ───────── */
+  // The same three lines as the print: the header in the longest form the strip's width holds, the production's head, the successor as a
+  // tape with the module that made the latest part at a mark MARK columns in. It is written only where it changed.
+  const MARK = 11;
+  let strip = null;                        // the strip's elements, found once (false: the page has none)
+  function stripEls() {
+    if (strip !== null) return strip;
+    const g = i => document.getElementById(i), box = g('ruleStrip'), tape = g('rsTape');
+    strip = box && tape ? { box, head: g('rsHead'), prod: g('rsProd'), tape, done: tape.children[0], cur: tape.children[1], todo: tape.children[2], T: null, rule: -2, tok: -2, ax: null, hk: null, x: '', cols: 0 } : false;
+    if (strip) addEventListener('resize', () => { strip.cols = 0; });
+    return strip;
+  }
+  // T: the table of the tree on show (null: none, or the print is off); keep: its trace is still on its way, so the strip holds its room
+  function paintStrip(T, f, keep) {
+    const s = stripEls();
+    if (!s) return;
+    const show = !!T || keep;
+    if (s.box.hidden === show) s.box.hidden = !show;
+    const g = T ? T.lastAt[f] : -1, ri = !T ? -1 : g < 0 ? T.ax - 1 : T.prodAt[g] - 1;
+    if (s.T !== T || ri < 0) { s.T = T; s.rule = -2; s.tok = -2; s.hk = null; }
+    if (ri < 0) { if (s.x !== 'none') { s.x = 'none'; s.head.textContent = s.prod.textContent = s.done.textContent = s.cur.textContent = s.todo.textContent = ''; } return; }
+    if (!s.cols) {
+      const cs = getComputedStyle(s.box), m = document.createElement('canvas').getContext('2d');
+      m.font = cs.fontSize + ' ' + cs.fontFamily;
+      s.cols = Math.max(12, Math.floor(s.box.clientWidth / (m.measureText('MMMMMMMMMM').width / 10))); s.hk = null;
+    }
+    const rl = T.rules[ri], hv = g < 0 ? T.axHead : T.headAt[g];
+    let h = hv[hv.length - 1];
+    for (const v of hv) if (v.length <= s.cols) { h = v; break; }
+    if (h !== s.hk) { s.hk = h; s.head.textContent = h; }
+    if (ri !== s.rule) { s.rule = ri; s.tok = -2; s.prod.textContent = rl.head; }
+    if ((g < 0) !== s.ax) { s.ax = g < 0; s.box.classList.toggle('rs-ax', s.ax); }
+    const tk = g < 0 ? -1 : T.tokAt[g];
+    if (tk !== s.tok) {
+      s.tok = tk;
+      const ts = tk < 0 ? 0 : rl.starts[tk], te = tk < 0 ? 0 : ts + rl.toks[tk].length;
+      s.done.textContent = rl.tape.slice(0, ts); s.cur.textContent = rl.tape.slice(ts, te); s.todo.textContent = rl.tape.slice(te);
+    }
+    const x = (g < 0 ? 0 : MARK - T.colAt[g]).toFixed(2);
+    if (x !== s.x) { s.x = x; s.tape.style.transform = 'translateX(' + x + 'ch)'; }
+  }
+
   /* ───────── drawing ───────── */
   function draw(f, ctx, W) {
-    if (!enabled) return;
-    const F = window.Film3D;
-    if (!F || !F.treeId || (F.marksOn && !F.marksOn())) return;
-    const id = F.treeId();
-    if (!id) return;
-    const c = ensure(id);
-    if (c.state === 'wait') join(c, id);
-    if (c.state !== 'ready') return;
-    const T = c.T;
+    const F = window.Film3D, id = enabled && F && F.treeId && (!F.marksOn || F.marksOn()) ? F.treeId() : null;
+    let T = null, wait = false;
+    if (id) {
+      const c = ensure(id);
+      if (c.state === 'wait') join(c, id);
+      if (c.state === 'ready') T = c.T; else wait = c.state !== 'none';
+    }
     f = ((f | 0) % FRAMES + FRAMES) % FRAMES;
+    if (!(window.__EXPORT3D && window.__EXPORT3D.busy)) { paintStrip(T, f, wait); return; }
+    if (!T) return;
     const a = T.alphaAt[f];
     if (!(a > 0.004) || T.prodAt[f] < 0) return;
     const cv = ctx.canvas, cw = cv.clientWidth || W, L = layout(T, cw, ctx), col = colours(), rl = T.rules[T.prodAt[f] - 1];

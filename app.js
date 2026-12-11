@@ -2193,7 +2193,7 @@ function setChim(arr) {
 function resetChim() { lay.forEach(l => { l.shown = null; l.spin = false; l.dec = null; }); holdUntil = 0; setChim([0, 0, 0, 0]); S.axis = 0.5; S.bv = 0; S.spring = false; S.px = S.py = S.plx = S.ply = 0; }
 
 /* ───────────────────────── UI / clock ───────────────────────── */
-const ui = { play: $('playBtn'), readout: $('readout'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), season: $('seasonName'), chim: $('chim'), label: $('hudLabel'), bin: $('hudBin') };
+const ui = { play: $('playBtn'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), season: $('seasonName'), chim: $('chim'), label: $('hudLabel'), bin: $('hudBin') };
 const SEASON = ['SEED', 'SEED', 'BRANCH', 'BRANCH', 'LEAF', 'LEAF', 'FLOWER', 'FLOWER', 'FALL I', 'FALL II', 'FALL III', 'FALL IV', 'STRIP', 'TURN & SHED', 'WEATHERED', 'WINTER', 'SEAM'];
 // the species line under the page caption: common name, binomial and height of the tree on show (E2 packs only)
 // plain: the year of a library tree (its trimmed year), which replaces the candidate counter: a tree that does not audition has none
@@ -2223,7 +2223,6 @@ function syncUI() {
     KEYS.forEach((K, k) => {
       const b = $('lay' + k), cur = SP[K][lay[k].shown !== null ? lay[k].shown : t[k]];
       b.textContent = SP[K].length < 2 ? 'FIXED' : nm(cur);
-      if (k === 0 && $('treeName')) $('treeName').textContent = nm(treeId3);
       b.parentElement.classList.toggle('spin', lay[k].spin || lay[k].shown !== null);
     });
     if (PLAIN) { ui.chim.textContent = `${PLAIN.bin} · ALL FOUR LAYERS ITS OWN`; ui.chim.classList.remove('off'); return; }
@@ -2243,12 +2242,11 @@ function syncUI() {
   ui.chim.textContent = `CHIMERA ${String(idx).padStart(3, '0')}/144 · ${sus === 0 ? 'IN TUNE · LAGERSTROEMIA' : `SUSPENDED ×${sus} · ${KEYS.map((K, k) => SP[K][t[k]]).join(' ')}`}`;
   ui.chim.classList.toggle('off', sus > 0);
 }
-function mmss(fr) { const s = fr / FPS; return `${String(Math.floor(s / 60)).padStart(2, '0')}:${(s % 60).toFixed(2).padStart(5, '0')}`; }
-function setPlayLabel() { ui.play.textContent = S.playing ? 'PAUSE' : 'PLAY · 42.7s'; ui.play.setAttribute('aria-pressed', S.playing); }
-let lastHud = '', lastRead = '', lastBar = -1;
+// the play and pause control at the head of the timeline: its mark is drawn by the stylesheet from aria-pressed
+function setPlayLabel() { ui.play.setAttribute('aria-pressed', S.playing); ui.play.setAttribute('aria-label', S.playing ? 'Pause the film' : 'Play the film'); }
+let lastHud = '', lastBar = -1;
 function updateUI(f) {
-  const bar = Math.floor(f / BAR), r = `BAR ${String(bar + 1).padStart(2, '0')}/16 · ${mmss(f)} · F${String(f).padStart(4, '0')}`;
-  if (r !== lastRead) { ui.readout.textContent = r; lastRead = r; }
+  const bar = Math.floor(f / BAR);
   ui.playhead.style.left = (f / FRAMES * 100) + '%'; ui.rule.setAttribute('aria-valuenow', f);
   if (bar !== lastBar) { lastBar = bar; [...$('ticks').children].forEach((c, i) => c.classList.toggle('on', i === bar)); ui.season.textContent = SEASON[bar]; }
   const key = hud.label + '|' + hud.bin + '|' + hud.aud;
@@ -2345,8 +2343,8 @@ function setSoundLabel() {
 }
 function buildSound() {
   const b = document.createElement('button');
-  b.id = 'soundBtn'; b.type = 'button'; b.className = 'btn'; b.hidden = true;
-  ui.play.after(b); ui.sound = b; setSoundLabel();
+  b.id = 'soundBtn'; b.type = 'button'; b.className = 'rm-b'; b.hidden = true;
+  ui.season.before(b); ui.sound = b; setSoundLabel();
   b.addEventListener('click', () => {
     if (!S.soundOff && !S.blocked) { S.soundOff = true; audio.pause(); setSoundLabel(); return; }
     S.soundOff = false; S.blocked = false; setSoundLabel(); resumeSound();
@@ -2431,7 +2429,6 @@ function resize() {
 /* ───────────────────────── input ───────────────────────── */
 function bindInput() {
   ui.play.addEventListener('click', togglePlay);
-  $('resetBtn').addEventListener('click', () => { resetChim(); seekFrame(0); });
   document.querySelectorAll('.lay').forEach(b => {
     const k = +b.dataset.layer;
     b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); spinStart(k); });

@@ -1,5 +1,5 @@
 'use strict';
-/* Export for the 3D film page (any ?tree=<id>): the two controls beside PLAY and RESET.
+/* Export for the 3D film page (any ?tree=<id>): the two download controls at the foot of the page.
    FILM: one click makes the whole film, 2,560 frames with the tree's sound, square, at the largest size this browser's video encoder accepts
    (2160 x 2160 at 60 fps first; ?film=wide makes the 16:9 frame, 3840 x 2160 first), and saves it: into the file chosen in the browser's save dialog where it has one, otherwise as a download.
    GLB: the tree's own GLB file.
@@ -481,7 +481,7 @@
   }
 
   /* ───────────────────────── the controls ───────────────────────── */
-  // the one status line under the header: what is happening, what was made, where it went; link: a way to save the film again
+  // the one status line under the two controls: what is happening, what was made, where it went; link: a way to save the film again
   function say(text, link) {
     const s = el.status; if (!s) return;
     s.textContent = text;
@@ -490,7 +490,7 @@
   function dropUrl() { if (F.url) { URL.revokeObjectURL(F.url); F.url = null; } if (last && last.blob) last.blob = null; }
   function setBusy(b) {
     document.querySelectorAll('#stage, .rule-wrap, #layers').forEach(n => { if (b) n.setAttribute('inert', ''); else n.removeAttribute('inert'); });
-    ['#playBtn', '#resetBtn'].forEach(s => { const n = $(s); if (n) n.disabled = b; });
+    { const n = $('#playBtn'); if (n) n.disabled = b; }
     if (b) { dropUrl(); el.film.textContent = 'FILM 0 %'; el.film.setAttribute('aria-pressed', 'true'); }
     else { el.film.removeAttribute('aria-pressed'); filmSync(); }
   }

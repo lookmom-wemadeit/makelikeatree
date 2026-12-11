@@ -1,5 +1,5 @@
 /* picker3d.js: the tree block of the 3D film: the common name, binomial and kind of L-system of the tree on show, and its rules.
-   Needs window.__HDR (trees(), getState().tree, the 'hdr:tree' event). It also writes the page header's name of the tree (#treeName, document.title).
+   Needs window.__HDR (trees(), getState().tree, the 'hdr:tree' event). It also names the tree in the tab's title (document.title).
    Reads: the top-level `kinds` block ({id, title}) of packs/index.json (or of the file named by ?index=<relative .json path>); per pack,
    packs/<id>/tree_data.json: meta.lsystem (else the top-level lsystem) = {preset, seed, generations, axiom, productions[], params{}, counts{segments, tips}}. */
 (() => {
@@ -103,8 +103,6 @@
     const kind = e.kind_of_lsystem ? kindTitle(e.kind_of_lsystem) : '';
     const bin = s => String(s || '').replace(/ x /g, ' × ');
     const head = (b) => {
-      const hn = document.getElementById('treeName');    // the page header names the tree on show: common name, then binomial
-      if (hn) hn.replaceChildren(h('span', { class: 'tn-c', text: title }), ...(b ? [h('i', { class: 'tn-b', text: b })] : []));
       el.name.textContent = title;
       el.sub.replaceChildren(...[b ? h('i', { text: b }) : null, b && kind ? ' · ' : '', kind].filter(x => x));
     };

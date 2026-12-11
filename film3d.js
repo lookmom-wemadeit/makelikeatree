@@ -1598,8 +1598,8 @@ window.Film3D = (() => {
       lists: { B: [hero, ...barks.map(b => b.look)], L: Ls, F: Fs, R: Rs, labels, binom },
       leafNodes, flowerNodes, fruitNodes, brackets };
   }
-  // the control hint under the layers and the reset tooltip: a library tree has no spinning candidates to hold or to reset
-  function setHint(own) { const rb = document.getElementById('resetBtn'); if (rb) rb.title = own ? 'Reset axis and timeline (R)' : 'Reset chimera, axis and timeline (R)'; const h = document.querySelector('.hint'); if (h) h.textContent = (own ? '' : 'HOLD 1–4 TO SPIN, RELEASE TO LOCK · ') + 'DRAG THE TREE TO TURN IT · DOUBLE-CLICK OR R RESETS'; }
+  // the control hint under the layers: a library tree has no spinning candidates to hold or to reset
+  function setHint(own) { const h = document.querySelector('.hint'); if (h) h.textContent = (own ? '' : 'HOLD 1–4 TO SPIN, RELEASE TO LOCK · ') + 'DRAG THE TREE TO TURN IT · DOUBLE-CLICK OR R RESETS'; }
   // Puts a bundle on show. `fresh`: the slots go back to the tree's own defaults (a new tree); the caller then rebuilds the flora nodes.
   function applyBundle(b, fresh) {
     P = b.pack; st.packId = b.id; st.own = b.own; R.useCtx(b.rc); st.birdPlan = b.birds; st.brackets = b.brackets; st.boxes = b.boxes;

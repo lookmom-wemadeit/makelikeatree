@@ -21,23 +21,25 @@ One loop lasts 42.667 seconds: 2,560 frames at 60 frames per second, 16 bars at 
 
 ## Controls and exports
 
+The stage, the rule in force under it and the timeline stay in view while the rest of the page scrolls: beside the controls on a wide window, above them on a narrow one.
+
 | Control | What it does |
 | --- | --- |
-| PLAY / PAUSE, click or tap | Starts or stops the film. It starts by itself where the browser allows; with reduced motion set it waits for a press. While the film stands still, a play mark sits in the middle of the stage; on the first frame the stage shows the skeleton of the tree until the film runs. |
+| The play mark on the stage, or the play and pause control at the head of the timeline | Starts or stops the film. It starts by itself where the browser allows; with reduced motion set it waits for a press. While the film stands still, a play mark sits in the middle of the stage; on the first frame the stage shows the skeleton of the tree until the film runs. |
 | Drag the timeline, or left and right arrows on it | Moves to any frame (arrows step 10 frames). |
 | Hold Space | Repeats the bar under the playhead until released. |
 | Drag the tree | Turns it. Released, it eases back to the film's own camera. |
 | N and P, or NEXT and PREVIOUS | Next or previous of the 9 trees. The film starts as soon as the tree is on show. |
 | S, LIGHT, and the pad | Places the sun by hand: across the pad is azimuth, up is elevation. Arrow keys move it on the pad. |
 | L, LENS, F, `[` and `]` | Takes the picture through a thin lens. Click or tap the tree to focus; F gives focus back to the film; `[` and `]` step the aperture through f/1.4, 2, 2.8, 4, 5.6 and 8. |
-| G, RULES | Switches the rule print on the stage on or off. It is on by default. |
+| G, RULES | Switches the rule under the stage on or off. It is on by default. |
 | Keys 1 to 4, or the four layer buttons | Hold to spin through the looks of the trunk, branch, leaf or flower layer; release and it slows and settles on one. A layer with a single look is marked FIXED. |
-| R, double-click, RESET | Puts the layer choices and the timeline back. |
-| SOUND | Turns the soundtrack off or on once the film has started. |
+| R or double-click | Puts the layer choices back. |
+| SOUND, under the timeline | Turns the soundtrack off or on once the film has started. |
 
 To open one tree directly, add `?tree=<id>` to the address, for example `?tree=spur_yoshino_cherry`; the ids are the folder names in `packs/`.
 
-**Exports.** FILM renders the whole loop frame by frame in the page and encodes it as H.264 with AAC sound in an MP4 file, at the largest of 2160 at 60, 2160 at 30, 1440 at 60, 1080 at 60 and 720 at 60 frames per second that the browser's encoder accepts. The picture is square (2160 by 2160 first). GLB downloads the tree as a glTF 2.0 binary with leaves, flowers and fruit; each tree also has a bare winter GLB and a wood-only GLB in its `glb/` folder.
+**Exports.** FILM and GLB are at the foot of the page. FILM renders the whole loop frame by frame in the page and encodes it as H.264 with AAC sound in an MP4 file, at the largest of 2160 at 60, 2160 at 30, 1440 at 60, 1080 at 60 and 720 at 60 frames per second that the browser's encoder accepts. The picture is square (2160 by 2160 first). GLB downloads the tree as a glTF 2.0 binary with leaves, flowers and fruit; each tree also has a bare winter GLB and a wood-only GLB in its `glb/` folder.
 
 **Browser.** WebGL2 is required. FILM needs WebCodecs video encoding (and audio encoding for the sound); the button stays hidden where the browser lacks it.
 
@@ -76,7 +78,7 @@ Nine finished trees are on offer, each grown from its own grammar.
 
 **Leaves, flowers and fruit are sprites with a calendar.** Each site has a place on the wood, a time to arrive and a time to fall. A year block in the pack says which organ comes first, when each opens, when the leaves turn and fall, and which is the last piece. Falling order leans towards the outer and upper pieces; the leaves turn about 48 frames before they let go. From frame 2168 the fallen leaves and petals are drawn by the gust module, resting on the ground. At frame 2176 a wind front starts across the stage: in 88 frames it lifts them, swirls them round the trunk and carries them out of the frame by about frame 2330. The tree's last piece lets go at frame 2344 and lands on the seed dot at 2400.
 
-**The rule print shows the grammar at work.** While a part arrives, one to three lines in the corner of the stage show the production that made it, the derivation step, how often it fired, the seed, and the successor with the module that made this part marked. So that it can be read, a print is not replaced and does not change its text for one beat (40 frames); it ends sooner only when no more parts arrive. `ALSO` in its first line lists by number the other productions whose parts arrive within that beat. It is read from `rules_trace.json`, which records for every limb and site the production, step and place in the successor it came from; the trace is rebuilt from the grammar and refused if it does not reproduce the stored tree.
+**The rule under the stage shows the grammar at work.** Three lines under the stage's floor show the production that made the part now arriving, the derivation step, how often it fired, the seed, and the successor with the module that made this part marked. The latest rule stays there until the next one takes its place; before the first, the tree's axiom stands there. So that it can be read, a rule is not replaced and does not change its text for one beat (40 frames). `ALSO` in its first line lists by number the other productions whose parts arrive within that beat. In an exported film, which has no page around it, the same lines are printed in a top corner of the picture while a part arrives. It is read from `rules_trace.json`, which records for every limb and site the production, step and place in the successor it came from; the trace is rebuilt from the grammar and refused if it does not reproduce the stored tree.
 
 **Birds and sound.** Two birds, a Japanese white-eye (11.5 cm) and a Japanese tit (14.5 cm), perch on the limbs between frames 780 and 2232 at their true length scaled to the tree's height, and open their beaks on the notes of a score. The soundtrack is a rendered 48 kHz stereo file of one loop with the birds' part mixed in; a list of its events (chords, glass strokes, ticks, a bell) is in `out/audio/audio_events.json`.
 
