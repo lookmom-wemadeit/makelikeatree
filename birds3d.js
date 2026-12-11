@@ -39,7 +39,9 @@ window.Birds3D = (() => {
   // the loupe: the bird is this fraction of the inset's side long (47 of 176 px), the inset arrives and leaves over `ramp` FRAMES
   const GROUND_Y_PX = 0.92 * 1024, GROUND_CLEAR = 22;   // STAGE px (1024 wide): the ground line, and the css px above it that the carpet and the line's mark keep free of an inset
   const LOUPE = { target: 0.267, ramp: 8 };
-  const LAYOUTS = { a: { w: 760, side: 176, font: 10, caption: 36 }, b: { w: 359, side: 100, font: 8, caption: 30 } };   // css px of the stage, the inset, the label's font and the caption strip
+  // css px of the stage, the inset, the label's font and the caption strip; hold: the stage width from which the label's type is that css size (below it
+  // the type keeps its share of the stage: at 643 a label of 24 characters is as wide as the wide inset). A stage under NARROW takes the narrow arrangement.
+  const LAYOUTS = { a: { w: 760, side: 176, font: 10, caption: 36, hold: 643 }, b: { w: 359, side: 100, font: 8, caption: 30, hold: 359 } }, NARROW = 480;
   const IDLE_PICK = [0, 0, 1, 1, 3, 3, 5, 6, 6, 7, 7, 8, 8, 2, 4];  // idle frames, the head-turn (2) and the preen (4) once each
   const clamp = (x, a, b) => (x < a ? a : x > b ? b : x);
   const smooth = t => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
@@ -570,7 +572,7 @@ window.Birds3D = (() => {
       const meet = (a, b, pad) => a[0] < b[2] + pad && a[2] > b[0] - pad && a[1] < b[3] + pad && a[3] > b[1] - pad;
       e.slots = {};
       for (const cl of ['a', 'b']) {
-        const Ly = LAYOUTS[cl], up = 1024 / Ly.w, side = Ly.side * up, capH = Ly.caption * up, labH = (Ly.font + 7) * up, labW = (e.name.length + 5) * 0.62 * Ly.font * up, M = 8 * up, W = Math.max(side, labW);
+        const Ly = LAYOUTS[cl], up = 1024 / Ly.w, side = Ly.side * up, capH = Ly.caption * up, labH = (Ly.font + 7) * up, labW = (e.name.length + 5) * 0.62 * Ly.font * 1024 / Ly.hold, M = 8 * up, W = Math.max(side, labW);
         let best = null;
         for (let y0 = M + labH; y0 <= Math.min(1024 - M - capH, GROUND_Y_PX - GROUND_CLEAR * up) - side; y0 += 12) {
           for (let x0 = M; x0 <= 1024 - M - W; x0 += 12) {
@@ -736,7 +738,7 @@ window.Birds3D = (() => {
   function loupesAt(P, f, rs, view) {
     const out = [];
     if (!P.loupes) return out;
-    const lay = layoutOf(view.w), frac = lay.frac, cl = lay.cl, Ly = LAYOUTS[cl], up = lay.up, zm = view.zoom;
+    const lay = layoutOf(view.w), frac = lay.frac, cl = lay.cl, zm = view.zoom;
     for (const e of P.loupes) {
       if (f < e.a0 || f >= e.b1) continue;
       const a = Math.min(smooth((f - e.a0) / LOUPE.ramp), smooth((e.b1 - f) / LOUPE.ramp)), r = rs[e.id];
@@ -745,16 +747,18 @@ window.Birds3D = (() => {
       const cxs = r.x, cys = r.y + BODY_Y * Ls;                                         // the body's centre in the scene
       const bs = 1.8 * Ls * zm * 1024, g = insetAt(slot, cxs, cys, bs, frac * 1024, mag, zm, a);
       const q = mag < 10 ? Math.round(mag * 10) / 10 : Math.round(mag);
-      out.push({ id: e.id, k: e.k, a, name: e.name, label: e.name + ' x' + (mag < 10 ? q.toFixed(1) : q), mag, z: r.z, perch: P.limbs(P.cands[r.perch].ci), x0: g.cx - g.s / 2, y0: g.cy - g.s / 2, s: g.s, bx: g.bx, by: g.by, bs, win: g.win, lead: g.lead, font: Ly.font * up });
+      out.push({ id: e.id, k: e.k, a, name: e.name, label: e.name + ' x' + (mag < 10 ? q.toFixed(1) : q), mag, z: r.z, perch: P.limbs(P.cands[r.perch].ci), x0: g.cx - g.s / 2, y0: g.cy - g.s / 2, s: g.s, bx: g.bx, by: g.by, bs, win: g.win, lead: g.lead, font: lay.font });
     }
     return out;
   }
 
-  // The stage's layout for a canvas css width w: the inset's css side, its share of the stage, the layout class ('a' wide, 'b' narrow) and stage px per css px.
+  // The stage's layout for a canvas css width w: the inset's css side, its share of the stage, the layout class ('a' wide, 'b' narrow), stage px per
+  // css px and the label's type in stage px. The label's type is the class's css size on a stage of its `hold` width or wider and keeps that share
+  // of the stage below it, so a label is never larger on the stage than the size its place was planned with.
   function layoutOf(w) {
     w = w > 0 ? w : 760;
-    const css = clamp(0.2316 * w, 100, 176), frac = css / w;
-    return { css, frac, cl: frac < 0.25 ? 'a' : 'b', up: 1024 / w, font: LAYOUTS[frac < 0.25 ? 'a' : 'b'].font * 1024 / w };
+    const css = clamp(0.2316 * w, 100, 176), cl = w >= NARROW ? 'a' : 'b', Ly = LAYOUTS[cl];
+    return { css, frac: css / w, cl, up: 1024 / w, font: Ly.font * 1024 / Math.max(w, Ly.hold) };
   }
   // The square of an inset at ramp a (0 the small bracket, 1 the full square) about the point (cxs, cys) of the scene (stage fractions, y up), the stage
   // zoomed by zm: the bracket (bx, by, bs: stage px, y down), the square's centre, its side s and the narrowed view win [x, y, w, w] that it shows
@@ -775,7 +779,7 @@ window.Birds3D = (() => {
   // labels), ticks the audition brackets' corner ticks, side the share of the stage the first of the cost wants it on (the piece's x, stage px).
   // The same cost as a bird's inset: empty ground, never over the caption, the ground line, the ticks or another inset.
   function placeInset(cl, o) {
-    const Ly = LAYOUTS[cl], up = 1024 / Ly.w, side = Ly.side * up, capH = Ly.caption * up, labH = (Ly.font + 7) * up, labW = (o.name.length + 5) * 0.62 * Ly.font * up, M = 8 * up, W = Math.max(side, labW);
+    const Ly = LAYOUTS[cl], up = 1024 / Ly.w, side = Ly.side * up, capH = Ly.caption * up, labH = (Ly.font + 7) * up, labW = (o.name.length + 5) * 0.62 * Ly.font * 1024 / Ly.hold, M = 8 * up, W = Math.max(side, labW);
     const meet = (a, b, pad) => a[0] < b[2] + pad && a[2] > b[0] - pad && a[1] < b[3] + pad && a[3] > b[1] - pad;
     let best = null;
     for (let y0 = M + labH; y0 <= Math.min(1024 - M - capH, GROUND_Y_PX - GROUND_CLEAR * up) - side; y0 += 12) {

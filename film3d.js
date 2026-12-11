@@ -1842,11 +1842,13 @@ window.Film3D = (() => {
       return { id: st.packId, own: !!S, a, b, len: tm.map(t => t.len), top: (1 - ymax) * E.W, leaves: (fl.leafNodes || []).map(n => n.growF), flowers: (fl.flowerNodes || []).map(n => (n.ownF !== undefined ? n.ownF : rvArr('flower', n))), pop: 14 };
     },
     // what else stands on the stage and when, stage px (1024 wide, y down): {cl, f0, f1, r} an inset with its label for the layout class cl
-    // ('a' wide, 'b' narrow; '*' both) over the frames [f0, f1), r = [x0, y0, x1, y1]
+    // ('a' wide, 'b' narrow; '*' both) over the frames [f0, f1), r = [x0, y0, x1, y1] as planned for the class's nominal stage. An inset also
+    // gives c, its square's centre, and lab, its label's length in characters: on a stage of another width the square is another share of
+    // the stage and the label, set in css px, another size (Birds3D.layoutOf).
     insetPlans() {
       const out = [], bp = st.birdPlan, fl = E.activeFlora(E.chimName(1));
-      if (bp && bp.loupes) for (const e of bp.loupes) for (const cl of ['a', 'b']) if (e.slots && e.slots[cl]) out.push({ cl, f0: e.a0, f1: e.b1, r: e.slots[cl].rect.slice() });
-      for (const it of revealPlan(fl)) for (const cl of ['a', 'b']) if (it.win && it.win[cl] && it.slots[cl]) out.push({ cl, f0: it.win[cl][0], f1: it.win[cl][1], r: it.slots[cl].rect.slice() });
+      if (bp && bp.loupes) for (const e of bp.loupes) for (const cl of ['a', 'b']) if (e.slots && e.slots[cl]) out.push({ cl, f0: e.a0, f1: e.b1, r: e.slots[cl].rect.slice(), c: [e.slots[cl].cx, e.slots[cl].cy], lab: e.name.length + 5 });
+      for (const it of revealPlan(fl)) for (const cl of ['a', 'b']) if (it.win && it.win[cl] && it.slots[cl]) out.push({ cl, f0: it.win[cl][0], f1: it.win[cl][1], r: it.slots[cl].rect.slice(), c: [it.slots[cl].cx, it.slots[cl].cy], lab: it.name.length + 5 });
       for (const q of st.brackets || []) if (q.box) out.push({ cl: '*', f0: q.f[0], f1: q.f[1], r: q.box.slice() });
       // the trunk's and the branches' brackets (the audition windows of the first two stages)
       if (st.boxes) out.push({ cl: '*', f0: 80, f1: 168, r: st.boxes[0].slice() }, { cl: '*', f0: 320, f1: 480, r: st.boxes[1].slice() });

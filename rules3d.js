@@ -164,6 +164,8 @@
   // The type in css px by the stage's width (the stage is 1024 units wide), in the stage's top band, over the empty ground above the crown.
   // Every episode (a stretch of frames in which one production is shown) gets its place once: the widest free stretch of that band, the left
   // end of the band when it is free, once the insets and audition brackets planned for those frames (Film3D.insetPlans) are taken out.
+  // The insets change their arrangement at another width than the type changes its size (Birds3D.layoutOf: wide above a stage of 400 css px;
+  // the type: 560), and their squares and labels are sized by the stage's real width, so each is taken as it is drawn at this width.
   function layout(T, cw, ctx) {
     const cl = cw >= 560 ? 'a' : 'b', key = cl + ':' + Math.round(cw);
     if (T.place.key === key) return T.place;
@@ -175,11 +177,18 @@
     const room = T.top - 26;
     const lines = my + 3 * lh + 2 * k <= room ? 3 : my + 2 * lh <= T.top - k ? 2 : 1;
     const bh = lines * lh, pad = 8 * k, top0 = my - pad, minCols = cl === 'a' ? 44 : 30;
+    const lay = window.Birds3D && window.Birds3D.layoutOf ? window.Birds3D.layoutOf(cw) : null, icl = lay ? lay.cl : cl;
     // what stands in the band, and when: an inset with its label; an audition bracket's two upper corner ticks
     const obst = [];
     for (const q of T.plans) {
-      if (q.cl !== cl && q.cl !== '*') continue;
-      const rs = q.cl === '*' ? [[q.r[0] - 1, q.r[1] - 1, q.r[0] + 21, q.r[1] + 21], [q.r[2] - 21, q.r[1] - 1, q.r[2] + 1, q.r[1] + 21]] : [q.r];
+      if (q.cl !== icl && q.cl !== '*') continue;
+      let rs = [q.r];
+      if (q.cl === '*') rs = [[q.r[0] - 1, q.r[1] - 1, q.r[0] + 21, q.r[1] + 21], [q.r[2] - 21, q.r[1] - 1, q.r[2] + 1, q.r[1] + 21]];
+      else if (lay && q.c) {
+        // the planned place joined with the square and the label as drawn here: side lay.frac of the stage about c, the label above it from its left edge
+        const h = lay.frac * 512, x0 = q.c[0] - h, y0 = q.c[1] - h;
+        rs = [[Math.min(q.r[0], x0), Math.min(q.r[1], y0 - 1.4 * lay.font), Math.max(q.r[2], x0 + Math.max(2 * h, q.lab * 0.62 * lay.font)), Math.max(q.r[3], y0 + 2 * h)]];
+      }
       for (const r of rs) if (r[3] > top0 && r[1] < my + bh + pad) obst.push({ f0: q.f0 - 2, f1: q.f1 + 2, x0: r[0] - pad, x1: r[2] + pad, y0: r[1], y1: r[3] });
     }
     // the widest free stretch of the band for an episode with n lines (the left end when it holds the whole line): [x, columns]
@@ -198,7 +207,7 @@
       if (r[1] < (n === 1 ? 10 : minCols)) squeezed.push([e.f0, e.f1, r[1], n]);
       xAt.fill(r[0], e.f0, e.f1); colsAt.fill(r[1], e.f0, e.f1); linesAt.fill(n, e.f0, e.f1);
     }
-    T.place = { key, cl, k, fs, lh, chw, mx, my, full, lines, bh, xAt, colsAt, linesAt, squeezed, headerOnly, room, minCols, obst: obst.length };
+    T.place = { key, cl, icl, k, fs, lh, chw, mx, my, full, lines, bh, xAt, colsAt, linesAt, squeezed, headerOnly, room, minCols, obst: obst.length };
     return T.place;
   }
 
@@ -306,7 +315,7 @@
       if (!c || !c.T || !F.sourceMarks) return null;
       const L = layout(c.T, cw, document.createElement('canvas').getContext('2d')), out = [];
       for (const q of F.sourceMarks()) {
-        if (q.cl !== L.cl) continue;
+        if (q.cl !== L.icl) continue;
         let low = null;
         for (const e of c.T.eps) if (e.f0 < q.f1 && e.f1 > q.f0) { const b = L.my + L.linesAt[e.f0] * L.lh; low = low === null ? b : Math.max(low, b); }
         if (low !== null) out.push({ kind: q.kind, f0: q.f0, f1: q.f1, top: +q.top.toFixed(1), cy: +q.cy.toFixed(1), low: +low.toFixed(1), margin: +(Math.min(q.top, q.cy) - low).toFixed(1) });
