@@ -25,7 +25,9 @@
       apMinus: $('dmApMinus'), apPlus: $('dmApPlus'), apVal: $('dmApVal'), rules: $('dmRules'), rulesCell: $('dmRulesCell'), hint: $('dmHint') };
     const Lt = () => window.Light3D, Ru = () => window.Rules3D;
 
-    /* ── the tree on show: the offered trees in the picker's order, wrapping round ── */
+    /* ── the tree on show: the offered trees in the picker's order, wrapping round; the film runs once the tree is there (not for a person who
+       asks for reduced motion) ── */
+    const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
     let swapping = false, pend = 0;
     async function stepTree(d) {
       if (busy()) return;
@@ -34,7 +36,7 @@
       if (L.length < 2) return;
       const cur = H.getState().tree.id, i = Math.max(0, L.findIndex(t => t.id === cur));
       swapping = true;
-      try { await H.setTree(L[((i + d) % L.length + L.length) % L.length].id, { now: true }); }
+      try { if (await H.setTree(L[((i + d) % L.length + L.length) % L.length].id, { now: true }) && !REDUCED && !busy()) H.play(); }
       finally { swapping = false; }
       if (pend) { const p = pend; pend = 0; stepTree(Math.sign(p)); }
     }

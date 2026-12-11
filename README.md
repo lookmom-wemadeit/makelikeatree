@@ -23,11 +23,11 @@ One loop lasts 42.667 seconds: 2,560 frames at 60 frames per second, 16 bars at 
 
 | Control | What it does |
 | --- | --- |
-| PLAY / PAUSE, click or tap | Starts or stops the film. It starts by itself where the browser allows; with reduced motion set it waits for a press. |
+| PLAY / PAUSE, click or tap | Starts or stops the film. It starts by itself where the browser allows; with reduced motion set it waits for a press. While the film stands still, a play mark sits in the middle of the stage. |
 | Drag the timeline, or left and right arrows on it | Moves to any frame (arrows step 10 frames). |
 | Hold Space | Repeats the bar under the playhead until released. |
 | Drag the tree | Turns it. Released, it eases back to the film's own camera. |
-| N and P, or NEXT and PREVIOUS | Next or previous of the 9 trees. |
+| N and P, or NEXT and PREVIOUS | Next or previous of the 9 trees. The film starts as soon as the tree is on show. |
 | S, LIGHT, and the pad | Places the sun by hand: across the pad is azimuth, up is elevation. Arrow keys move it on the pad. |
 | L, LENS, F, `[` and `]` | Takes the picture through a thin lens. Click or tap the tree to focus; F gives focus back to the film; `[` and `]` step the aperture through f/1.4, 2, 2.8, 4, 5.6 and 8. |
 | G, RULES | Switches the rule print on the stage on or off. It is on by default. |

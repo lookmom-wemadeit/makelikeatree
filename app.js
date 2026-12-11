@@ -2196,22 +2196,15 @@ function resetChim() { lay.forEach(l => { l.shown = null; l.spin = false; l.dec 
 const ui = { play: $('playBtn'), readout: $('readout'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), season: $('seasonName'), chim: $('chim'), label: $('hudLabel'), bin: $('hudBin') };
 const SEASON = ['SEED', 'SEED', 'BRANCH', 'BRANCH', 'LEAF', 'LEAF', 'FLOWER', 'FLOWER', 'FALL I', 'FALL II', 'FALL III', 'FALL IV', 'STRIP', 'TURN & SHED', 'WEATHERED', 'WINTER', 'SEAM'];
 // the species line under the page caption: common name, binomial and height of the tree on show (E2 packs only)
-// plain: the year of a library tree (its trimmed year), which replaces the lead line and the candidate counter, none of which fits a tree that does not audition
+// plain: the year of a library tree (its trimmed year), which replaces the candidate counter: a tree that does not audition has none
 let PLAIN = null;
 function showSpecies(sp, plain) {
-  const el = $('speciesLine'), lede = document.querySelector('.lede');
-  if (lede) { if (lede.dataset.demo === undefined) lede.dataset.demo = lede.textContent; }
-  PLAIN = null;
+  const el = $('speciesLine');
+  PLAIN = plain && sp ? { bin: String(sp.binomial || sp.common || '').toUpperCase() } : null;
   if (el) {
     el.hidden = !sp;
     if (sp) el.textContent = [sp.common, sp.binomial, sp.height_m > 0 ? `${(+sp.height_m).toFixed(1)} m tall` : ''].filter(Boolean).join(' · ');
   }
-  if (plain && sp) {
-    const y = plain, fl = y.flower ? (y.flower.kind === 'catkin' ? 'catkins' : 'flowers') : '', parts = (y.first === 'flower' ? [fl, 'leaves'] : ['leaves', fl]).concat(y.fruit ? ['fruit'] : []).filter(Boolean);
-    const list = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0];
-    PLAIN = { bin: String(sp.binomial || sp.common || '').toUpperCase() };
-    if (lede) lede.textContent = `${sp.common}${sp.binomial ? `, ${sp.binomial}` : ''}: one year of the tree. The bark rises and the limbs arrive on the beat, then its ${list} come in batches, and the year turns through fall to winter. 42.667 s, 2,560 frames, 90 BPM, one loop.`;
-  } else if (lede && lede.dataset.demo !== undefined) lede.textContent = lede.dataset.demo;
 }
 function applyPackMeta() {
   document.querySelectorAll('#layers .lay').forEach(b => {
@@ -2303,6 +2296,7 @@ function tick(ts) {
   if (running || S.dirty || S.scrub || S.axis !== 0.5 || f !== S.frame) {
     S.frame = f; render(f, S.pf); updateUI(f); sourUpdate(); S.dirty = false;
   }
+  syncStart();
   requestAnimationFrame(tick);
 }
 function seekFrame(f) {
@@ -2376,23 +2370,30 @@ function buildSound() {
   addEventListener('pageshow', visSync);
   addEventListener('pagehide', visSync);
 }
-// the PLAY control in the middle of the stage: there while the film waits for a press to start with its sound (the browser refused sound to a
-// film the page started by itself, or the person asks for reduced motion); any start of the film takes it away
-function showStart() {
-  if (S.playing) return;
+// the PLAY control in the middle of the stage, there whenever the film stands still. Whole, with its line about the sound, while the film waits
+// for a press to begin (the browser refused sound to a film the page started by itself, or the person asks for reduced motion); a small mark
+// otherwise (paused, ?play=0). It is away while the film runs, while a tree loads, during an export and until the page's own start has been tried
+function showStart() { if (!S.playing) S.startWhole = true; }
+function syncStart() {
+  const show = S.ready && !S.error && !S.playing && !S.vis && (!AUTOPLAY || S.autoRan || S.noAuto) && !(window.__EXPORT3D && window.__EXPORT3D.busy);
+  const key = show ? (S.startWhole ? 2 : 1) : 0;
+  if (key === S.startKey) return;
+  S.startKey = key;
   if (!ui.start) {
+    if (!show) return;
     const b = document.createElement('button');
     b.id = 'startBtn'; b.type = 'button'; b.className = 'start';
-    b.setAttribute('aria-label', 'Play the film with sound');
     b.innerHTML = '<span class="start-tri" aria-hidden="true"></span><span class="start-t">PLAY</span><span class="start-s">WITH SOUND · 42.7s</span>';
     b.addEventListener('click', () => { if (!S.playing) togglePlay(); });
     $('stage').appendChild(b); ui.start = b;
   }
-  ui.start.hidden = false;
+  ui.start.hidden = !show;
+  ui.start.classList.toggle('mini', key === 1);
+  ui.start.setAttribute('aria-label', key === 1 ? 'Play the film' : 'Play the film with sound');
 }
 function togglePlay() {
   S.noAuto = true; S.autoTry = false;
-  if (ui.start) ui.start.hidden = true;
+  S.startWhole = false;
   if (!S.playing && document.hidden) { S.vis = true; return false; }   // a film put back on while the tab is hidden (an export ending) waits for the tab
   S.vis = false;
   S.playing = !S.playing;
@@ -2408,14 +2409,16 @@ function togglePlay() {
 // where the browser refuses the sound it waits for a press on the PLAY control in the middle of the stage instead (see playAudio)
 async function autoplay() {
   if (!AUTOPLAY) { if (REDUCED && S.ready && !S.error && new URLSearchParams(location.search).get('play') !== '0') showStart(); return; }
-  if (S.error || !S.ready) return;
-  for (;;) {
-    while (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
-    if (F3) await F3.settled();
-    if (!document.hidden) break;
-  }
-  if (S.noAuto || S.playing) return;
-  togglePlay(); S.noAuto = false; S.autoTry = true;
+  try {
+    if (S.error || !S.ready) return;
+    for (;;) {
+      while (document.hidden) await new Promise(r => document.addEventListener('visibilitychange', r, { once: true }));
+      if (F3) await F3.settled();
+      if (!document.hidden) break;
+    }
+    if (S.noAuto || S.playing) return;
+    togglePlay(); S.noAuto = false; S.autoTry = true;
+  } finally { S.autoRan = true; }
 }
 function resize() {
   const r = cv.getBoundingClientRect(), dpr = Math.min(3, window.devicePixelRatio || 1), n = S.renderSize || Math.max(256, Math.round(r.width * dpr));
@@ -2685,6 +2688,7 @@ window.__HDR = {
   setTree(id, o) { return F3 ? F3.setTree(id, o) : Promise.resolve(false); },
   pinTree(on) { return F3 ? F3.pinTree(on) : null; },
   setMuted(m) { audio.muted = !!m; },
+  play() { if (!S.playing) togglePlay(); return S.playing; },   // the film runs on from where it stands (controls3d.js: a tree put on show by hand)
   setKinds(m) { return F3 ? F3.setKinds(m) : null; },
   birdsPlan() { return F3 ? F3.birdsPlan() : null; },
   setLean(l) { if (F3) return 0; S.drag = false; S.spring = false; S.bv = 0; S.axis = clamp(0.5 + l, 0.15, 0.85); S.dirty = true; return S.axis - 0.5; },

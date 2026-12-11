@@ -19,7 +19,7 @@
     return e;
   }
 
-  const S = { el: null, kindMap: {}, data: new Map(), tok: 0 };
+  const S = { el: null, kindMap: {}, data: new Map(), tok: 0, open: false };   // open: the rules are unfolded (they start folded; the choice holds from tree to tree)
 
   /* ── the index's kinds block ── */
   function indexUrl() {
@@ -71,23 +71,26 @@
     host.hidden = !has;
     if (!has) return;
     const gens = ls.generations !== undefined ? `${ls.generations} GENERATIONS` : '';
-    host.append(h('p', { class: 'tg-for mono', text: ['RULES OF ' + title, ls.preset ? 'PRESET ' + ls.preset : '', gens].filter(Boolean).join(' · ') }));
-    if (ls.axiom !== undefined) host.append(h('div', { class: 'tg-rule' }, h('span', { class: 'tg-i mono', text: 'AXIOM' }), h('code', { class: 'tg-code', text: String(ls.axiom) })));
+    const det = h('details', { class: 'tg-det', open: S.open });
+    det.addEventListener('toggle', () => { S.open = det.open; });
+    det.append(h('summary', { class: 'tg-for mono', text: ['RULES OF ' + title, ls.preset ? 'PRESET ' + ls.preset : '', gens].filter(Boolean).join(' · ') }));
+    if (ls.axiom !== undefined) det.append(h('div', { class: 'tg-rule' }, h('span', { class: 'tg-i mono', text: 'AXIOM' }), h('code', { class: 'tg-code', text: String(ls.axiom) })));
     const pr = Array.isArray(ls.productions) ? ls.productions : [];
     if (pr.length) {
-      host.append(h('p', { class: 'tg-sub mono', text: `PRODUCTIONS · ${pr.length}` }));
-      pr.forEach((t, i) => host.append(ruleRow(i, String(t))));
+      det.append(h('p', { class: 'tg-sub mono', text: `PRODUCTIONS · ${pr.length}` }));
+      pr.forEach((t, i) => det.append(ruleRow(i, String(t))));
     }
     const ps = ls.params && typeof ls.params === 'object' ? Object.entries(ls.params) : [];
     if (ps.length) {
-      host.append(h('p', { class: 'tg-sub mono', text: 'PARAMETERS' }));
+      det.append(h('p', { class: 'tg-sub mono', text: 'PARAMETERS' }));
       const dl = h('dl', { class: 'tg-par' });
       ps.forEach(([k, v]) => dl.append(h('div', null, h('dt', { text: k }), h('dd', { text: pv(v) }))));
-      host.append(dl);
+      det.append(dl);
     }
     const c = ls.counts || {}, seed = ls.seed !== undefined ? ls.seed : seedOf;
     const bits = [seed !== undefined && seed !== '' ? 'SEED ' + seed : '', typeof c.segments === 'number' ? fmtInt(c.segments) + ' SEGMENTS' : '', typeof c.tips === 'number' ? fmtInt(c.tips) + ' TIPS' : ''].filter(Boolean);
-    if (bits.length) host.append(h('p', { class: 'tg-foc mono', text: title + ' · ' + bits.join(' · ') }));
+    if (bits.length) det.append(h('p', { class: 'tg-foc mono', text: title + ' · ' + bits.join(' · ') }));
+    host.append(det);
   }
 
   /* ── the tree on show ── */
