@@ -23,7 +23,7 @@ One loop lasts 42.667 seconds: 2,560 frames at 60 frames per second, 16 bars at 
 
 | Control | What it does |
 | --- | --- |
-| PLAY / PAUSE, click or tap | Starts or stops the film. It starts by itself where the browser allows; with reduced motion set it waits for a press. While the film stands still, a play mark sits in the middle of the stage. |
+| PLAY / PAUSE, click or tap | Starts or stops the film. It starts by itself where the browser allows; with reduced motion set it waits for a press. While the film stands still, a play mark sits in the middle of the stage; on the first frame the stage shows the skeleton of the tree until the film runs. |
 | Drag the timeline, or left and right arrows on it | Moves to any frame (arrows step 10 frames). |
 | Hold Space | Repeats the bar under the playhead until released. |
 | Drag the tree | Turns it. Released, it eases back to the film's own camera. |

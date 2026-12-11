@@ -2376,6 +2376,9 @@ function buildSound() {
 function showStart() { if (!S.playing) S.startWhole = true; }
 function syncStart() {
   const show = S.ready && !S.error && !S.playing && !S.vis && (!AUTOPLAY || S.autoRan || S.noAuto) && !(window.__EXPORT3D && window.__EXPORT3D.busy);
+  // the page at rest on its first frame: the renderer draws the tree's skeleton there (film3d.js, restAlpha), so the stage is not empty before the film
+  const rest = show && S.frame === 0;
+  if (rest !== !!S.rest) { S.rest = rest; S.dirty = true; }
   const key = show ? (S.startWhole ? 2 : 1) : 0;
   if (key === S.startKey) return;
   S.startKey = key;

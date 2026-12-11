@@ -1203,6 +1203,14 @@ window.Film3D = (() => {
   function polyPx(list, wind) {
     return R.build(list, st.yaw, st.pitch, wind, 'only').polys;
   }
+  // The page at rest on frame 0 (S.rest, app.js): 1 while it rests, then down to 0 over a quarter of a second of the film's first frames.
+  // Never in an export, in the skeleton mode or in a windowed view.
+  function restAlpha(f) {
+    if (st.mode === 'skeleton' || st.win || (window.__EXPORT3D && window.__EXPORT3D.busy)) return 0;
+    const now = performance.now();
+    if (E.S.rest && f === 0) { st.restT = now; return 1; }
+    return st.restT && E.S.playing && f < 30 ? Math.max(0, 1 - (now - st.restT) / 260) : 0;
+  }
 
   /* ───────────────────────── render ───────────────────────── */
   function render(f, pf) {
@@ -1295,6 +1303,7 @@ window.Film3D = (() => {
     }
 
     // ── 2D overlay: guide line, markers, arrows, datum, bracket, all from the projected 3D polylines
+    const rA = restAlpha(f);
     c2.save();
     c2.scale(sc, sc);
     c2.translate(512, 560); c2.scale(z, z); c2.translate(-512, -560);
@@ -1338,6 +1347,15 @@ window.Film3D = (() => {
         if (st.probe) st.overBark = overlapPx(glcv, cv);
       }
     }
+    // at rest before the film: the whole skeleton of the tree in the guide's own line, as one path (the joints do not darken)
+    if (rA > 0.004 && P && P.chains) {
+      c2.strokeStyle = C.ink; c2.globalAlpha = 0.6 * rA; c2.beginPath();
+      for (const p of polyPx(P.chains.map((q, ci) => ({ ci, frac: 1, from: 0 })), wind)) {
+        c2.moveTo(p.P[0] * W, (1 - p.P[1]) * W);
+        for (let i = 1; i < p.n; i++) c2.lineTo(p.P[i * 3] * W, (1 - p.P[i * 3 + 1]) * W);
+      }
+      c2.stroke(); c2.globalAlpha = 1;
+    }
     if (f >= 40 && f < 480 && st.marks) { drawAngleMarkers(f, wind); if (st.hm) drawHeightMark(f, wind); }
     st.arrows = { cyan: 0, coral: 0, coralFull: 0, leafFull: 0 };
     if (f >= 330 && f < 1300 && st.marks) drawArrows(f, F, flora, wind);
@@ -1345,7 +1363,7 @@ window.Film3D = (() => {
 
     c2.save(); c2.scale(sc, sc);
     c2.lineWidth = E.LW; c2.lineCap = 'round'; c2.lineJoin = 'round';
-    c2.strokeStyle = C.hair; c2.globalAlpha = (st.mode === 'skeleton' ? 1 : E.frameInOut(f)) * treeSharp(f); c2.beginPath(); c2.moveTo(0.06 * W, E.GY); c2.lineTo(0.94 * W, E.GY); c2.stroke(); c2.globalAlpha = 1;
+    c2.strokeStyle = C.hair; c2.globalAlpha = (st.mode === 'skeleton' ? 1 : Math.max(E.frameInOut(f), rA)) * treeSharp(f); c2.beginPath(); c2.moveTo(0.06 * W, E.GY); c2.lineTo(0.94 * W, E.GY); c2.stroke(); c2.globalAlpha = 1;
     // the dashed centre axis and the seed dot are part of the drawing: they go before the trunk's texture comes in and return after it has left
     const axA = st.mode === 'skeleton' ? 1 : markAlphas(f).axis;
     const axH = f < 10 ? f / 10 : f >= 2540 ? 1 - (f - 2540) / 20 : 1, top = 0.06 * W;
