@@ -143,7 +143,6 @@ const S = {
   sprCount: [0, 0, 0], depthCount: [0, 0, 0],
 };
 let treeId3 = '';                      // 3D film: the tree on show
-const LABEL3 = {};                     // 3D film: id -> short label of a tree, bark or flora set
 const lay = [0, 1, 2, 3].map(() => ({ shown: null, spin: false, next: 0, dec: null }));
 let holdUntil = 0, holdK = 0;
 const audio = new Audio(soundtrack + VER);
@@ -2166,11 +2165,11 @@ function spinStart(k) {
   ac(); const L = lay[k];
   if (L.spin) return;
   L.spin = true; L.dec = null; if (L.shown === null) L.shown = S.chim[k]; L.next = performance.now() + IV; holdK = k; holdUntil = Infinity;
-  syncUI(); S.dirty = true;
+  S.dirty = true;
 }
 function spinStop(k) {
   const L = lay[k]; if (!L.spin) return;
-  L.spin = false; L.dec = [250, 375, 560, 830]; L.next = performance.now() + L.dec.shift(); holdK = k; syncUI();
+  L.spin = false; L.dec = [250, 375, 560, 830]; L.next = performance.now() + L.dec.shift(); holdK = k;
 }
 function stepLayers(now) {
   let act = false;
@@ -2181,66 +2180,31 @@ function stepLayers(now) {
       const n = SP[KEYS[k]].length;
       if (L.spin) { L.shown = (L.shown + 1) % n; L.next += IV; click(0, 0.05); }
       else if (L.dec && L.dec.length) { L.shown = (L.shown + 1) % n; L.next = now + L.dec.shift(); click(0, 0.05); }
-      else { S.chim[k] = L.shown; L.shown = null; L.dec = null; holdUntil = now + 2200; holdK = k; lockChord(k, S.chim[k]); syncUI(); }
+      else { S.chim[k] = L.shown; L.shown = null; L.dec = null; holdUntil = now + 2200; holdK = k; lockChord(k, S.chim[k]); }
     }
   }
   if (act) S.dirty = true;
 }
 function setChim(arr) {
   S.chim = arr.map((v, k) => (typeof v === 'string' ? Math.max(0, SP[KEYS[k]].indexOf(v)) : ((v % SP[KEYS[k]].length) + SP[KEYS[k]].length) % SP[KEYS[k]].length));
-  S.dirty = true; syncUI();
+  S.dirty = true;
 }
 function resetChim() { lay.forEach(l => { l.shown = null; l.spin = false; l.dec = null; }); holdUntil = 0; setChim([0, 0, 0, 0]); S.axis = 0.5; S.bv = 0; S.spring = false; S.px = S.py = S.plx = S.ply = 0; }
 
 /* ───────────────────────── UI / clock ───────────────────────── */
-const ui = { play: $('playBtn'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), season: $('seasonName'), chim: $('chim'), label: $('hudLabel'), bin: $('hudBin') };
+const ui = { play: $('playBtn'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), season: $('seasonName'), label: $('hudLabel'), bin: $('hudBin') };
 const SEASON = ['SEED', 'SEED', 'BRANCH', 'BRANCH', 'LEAF', 'LEAF', 'FLOWER', 'FLOWER', 'FALL I', 'FALL II', 'FALL III', 'FALL IV', 'STRIP', 'TURN & SHED', 'WEATHERED', 'WINTER', 'SEAM'];
 // the species line under the page caption: common name, binomial and height of the tree on show (E2 packs only)
-// plain: the year of a library tree (its trimmed year), which replaces the candidate counter: a tree that does not audition has none
-let PLAIN = null;
-function showSpecies(sp, plain) {
+function showSpecies(sp) {
   const el = $('speciesLine');
-  PLAIN = plain && sp ? { bin: String(sp.binomial || sp.common || '').toUpperCase() } : null;
   if (el) {
     el.hidden = !sp;
     if (sp) el.textContent = [sp.common, sp.binomial, sp.height_m > 0 ? `${(+sp.height_m).toFixed(1)} m tall` : ''].filter(Boolean).join(' · ');
   }
 }
 function applyPackMeta() {
-  document.querySelectorAll('#layers .lay').forEach(b => {
-    const fixed = F3 ? SP[KEYS[+b.dataset.layer]].length < 2 : SINGLE && +b.dataset.layer < 2;
-    b.classList.toggle('fixed', fixed);
-    b.setAttribute('aria-disabled', fixed ? 'true' : 'false');
-  });
   const note = $('packNote');
   if (T.meta && T.meta.blueprint) { note.textContent = 'DRAWING PREVIEW · THIS TREE HAS NOT BEEN GENERATED YET'; note.hidden = false; }
-  syncUI();
-}
-function syncUI() {
-  const t = S.chim;
-  if (F3) {
-    const nm = id => LABEL3[id] || id;
-    KEYS.forEach((K, k) => {
-      const b = $('lay' + k), cur = SP[K][lay[k].shown !== null ? lay[k].shown : t[k]];
-      b.textContent = SP[K].length < 2 ? 'FIXED' : nm(cur);
-      b.parentElement.classList.toggle('spin', lay[k].spin || lay[k].shown !== null);
-    });
-    if (PLAIN) { ui.chim.textContent = `${PLAIN.bin} · ALL FOUR LAYERS ITS OWN`; ui.chim.classList.remove('off'); return; }
-    const nF = SP.F.length || 1, idx3 = t[2] * nF + t[3] + 1, sus3 = (t[2] !== 0) + (t[3] !== 0);
-    ui.chim.textContent = `LEAF × FLOWER ${String(idx3).padStart(2, '0')}/${String(SP.L.length * nF).padStart(2, '0')} · ${sus3 === 0 ? 'IN TUNE' : `SUSPENDED ×${sus3}`}`;
-    ui.chim.classList.toggle('off', sus3 > 0);
-    return;
-  }
-  KEYS.forEach((K, k) => { const b = $('lay' + k); b.textContent = SINGLE && k < 2 ? 'FIXED' : SP[K][lay[k].shown !== null ? lay[k].shown : t[k]]; b.parentElement.classList.toggle('spin', lay[k].spin || lay[k].shown !== null); });
-  if (SINGLE) {
-    const idx1 = t[2] * 4 + t[3] + 1, sus1 = (t[2] !== 0) + (t[3] !== 0);
-    ui.chim.textContent = `LEAF × FLOWER ${String(idx1).padStart(2, '0')}/12 · ${sus1 === 0 ? 'IN TUNE' : `SUSPENDED ×${sus1} · ${SP.L[t[2]]} ${SP.F[t[3]]}`}`;
-    ui.chim.classList.toggle('off', sus1 > 0);
-    return;
-  }
-  const idx = ((t[0] * 3 + t[1]) * 3 + t[2]) * 4 + t[3] + 1, sus = t.filter(v => v !== 0).length;
-  ui.chim.textContent = `CHIMERA ${String(idx).padStart(3, '0')}/144 · ${sus === 0 ? 'IN TUNE · LAGERSTROEMIA' : `SUSPENDED ×${sus} · ${KEYS.map((K, k) => SP[K][t[k]]).join(' ')}`}`;
-  ui.chim.classList.toggle('off', sus > 0);
 }
 // the play and pause control at the head of the timeline: its mark is drawn by the stylesheet from aria-pressed
 function setPlayLabel() { ui.play.setAttribute('aria-pressed', S.playing); ui.play.setAttribute('aria-label', S.playing ? 'Pause the film' : 'Play the film'); }
@@ -2429,13 +2393,6 @@ function resize() {
 /* ───────────────────────── input ───────────────────────── */
 function bindInput() {
   ui.play.addEventListener('click', togglePlay);
-  document.querySelectorAll('.lay').forEach(b => {
-    const k = +b.dataset.layer;
-    b.addEventListener('pointerdown', e => { e.preventDefault(); b.setPointerCapture(e.pointerId); spinStart(k); });
-    const up = () => spinStop(k);
-    b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('lostpointercapture', up);
-    b.addEventListener('contextmenu', e => e.preventDefault());
-  });
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
     if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) { S.vamp = true; S.vampBar = Math.floor(S.frame / BAR); S.pf = S.frame; } return; }
@@ -2513,7 +2470,7 @@ function bootFail(msg) {
   $('loading').textContent = msg;
 }
 async function boot() {
-  resize(); bindInput(); syncUI(); setPlayLabel(); buildSound(); requestAnimationFrame(tick);
+  resize(); bindInput(); setPlayLabel(); buildSound(); requestAnimationFrame(tick);
   if (F3) return boot3D();
   loadPicker();
   try {
@@ -2563,16 +2520,16 @@ async function boot3D() {
     cv, ctx, S, C, LW, W, FRAMES, FPS, GY, AX, GROW_EDGES, TRUNK_GROW, RETRACT, PACK, VER, REDUCED, hud,
     BIRDS, clamp, sm, lerp, hash, wenv, windRange, pushIn, hudFor, forceN, resolvePhotoState, collectFlora, activeFlora, chimName,
     strokeVectorArrow, bracket, bloomColor, arrowFrac, kindOnset, arrowShare, beatAlpha, dotAlpha, frameInOut, textureOutAlpha,
-    SP, KEYS, BINOM, LABEL3, lay, effSp, seg, TR_D, BR_D, hitCycle, GLASS_STEPS, syncUI, buildFloraNodes: () => buildFloraNodes(), seekFrame, buildYear, setYear(y) { Y = y; }, setSpecies: showSpecies,
-    setTree(id) { treeId3 = id; syncUI(); },
+    SP, KEYS, BINOM, lay, effSp, seg, TR_D, BR_D, hitCycle, GLASS_STEPS, buildFloraNodes: () => buildFloraNodes(), seekFrame, buildYear, setYear(y) { Y = y; }, setSpecies: showSpecies,
+    setTree(id) { treeId3 = id; },
     setLists(o) {
       const keepL = SP.L[S.chim[2]], keepF = SP.F[S.chim[3]], keepB = SP.B[S.chim[1]];
       SP.T = o.B.slice(); SP.B = o.B; SP.L = o.L; SP.F = o.F; SP.R = o.R || [];
-      Object.assign(LABEL3, o.labels); Object.assign(BINOM, o.binom);
+      Object.assign(BINOM, o.binom);
       // a new tree starts on its own bark, leaves and flowers; the same tree keeps the choices made
       S.chim = o.fresh ? [0, 0, 0, 0] : [0, Math.max(0, SP.B.indexOf(keepB)), Math.max(0, SP.L.indexOf(keepL)), Math.max(0, SP.F.indexOf(keepF))];
       lay.forEach(l => { l.shown = null; l.spin = false; l.dec = null; });
-      applyPackMeta(); syncUI(); S.dirty = true;
+      applyPackMeta(); S.dirty = true;
     },
     setT(t) { T = t; },
     setBoxes(a, b, c, d) { trunkBox = a; branchBox = b; leafBox = c; flowerBox = d; },

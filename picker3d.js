@@ -1,7 +1,6 @@
-/* picker3d.js: the tree block of the 3D film: the common name, binomial and kind of L-system of the tree on show, and its rules.
-   Needs window.__HDR (trees(), getState().tree, the 'hdr:tree' event). It also names the tree in the tab's title (document.title).
-   Reads: the top-level `kinds` block ({id, title}) of packs/index.json (or of the file named by ?index=<relative .json path>); per pack,
-   packs/<id>/tree_data.json: meta.lsystem (else the top-level lsystem) = {preset, seed, generations, axiom, productions[], params{}, counts{segments, tips}}. */
+/* picker3d.js: the rules of the tree on show, folded into the static #treeRules section, and the tree's name in the tab's title (document.title).
+   Needs window.__HDR (trees(), getState().tree, the 'hdr:tree' event).
+   Reads, per pack, packs/<id>/tree_data.json: meta.lsystem (else the top-level lsystem) = {preset, seed, generations, axiom, productions[], params{}, counts{segments, tips}}. */
 (() => {
   'use strict';
   const CUT = 120;
@@ -19,23 +18,9 @@
     return e;
   }
 
-  const S = { el: null, kindMap: {}, data: new Map(), tok: 0, open: false };   // open: the rules are unfolded (they start folded; the choice holds from tree to tree)
+  const S = { el: null, data: new Map(), tok: 0, open: false };   // open: the rules are unfolded (they start folded; the choice holds from tree to tree)
 
-  /* ── the index's kinds block ── */
-  function indexUrl() {
-    const q = new URLSearchParams(location.search).get('index');
-    return q && /^[A-Za-z0-9_][A-Za-z0-9_\/.\-]*\.json$/.test(q) && !q.includes('..') && !q.includes('//') ? q : 'packs/index.json';
-  }
-  async function loadKinds() {
-    try {
-      const r = await fetch(indexUrl(), { cache: 'no-store' });
-      const idx = r.ok ? await r.json() : null;
-      (idx && Array.isArray(idx.kinds) ? idx.kinds : []).forEach(k => { if (k && typeof k.id === 'string') S.kindMap[k.id] = k; });
-    } catch (e) { S.kindMap = {}; }
-  }
-  const kindTitle = k => (S.kindMap[k] && S.kindMap[k].title) || k;
-
-  /* ── what one pack tells: its rules and its binomial ── */
+  /* ── the rules of one pack ── */
   function loadPack(id) {
     if (S.data.has(id)) return S.data.get(id);
     const p = (async () => {
@@ -43,8 +28,7 @@
         const r = await fetch(`packs/${id}/tree_data.json`);
         if (!r.ok) return null;
         const t = await r.json();
-        const m = t.meta || {}, sp = m.species || null;
-        return { ls: m.lsystem || t.lsystem || null, binomial: (m.own_bark && m.own_bark.binomial) || m.binomial || (sp && sp.binomial) || '' };
+        return (t.meta && t.meta.lsystem) || t.lsystem || null;
       } catch (e) { return null; }
     })();
     S.data.set(id, p);
@@ -95,34 +79,17 @@
 
   /* ── the tree on show ── */
   async function sync() {
-    const t = H().getState().tree, el = S.el;
-    if (!t || !el) return;
+    const t = H().getState().tree, host = S.el;
+    if (!t || !host) return;
     const tok = ++S.tok;
     const e = (H().trees() || []).find(x => x.id === t.id) || { title: t.id };
     const title = e.title || t.id;
-    const kind = e.kind_of_lsystem ? kindTitle(e.kind_of_lsystem) : '';
-    const bin = s => String(s || '').replace(/ x /g, ' × ');
-    const head = (b) => {
-      el.name.textContent = title;
-      el.sub.replaceChildren(...[b ? h('i', { text: b }) : null, b && kind ? ' · ' : '', kind].filter(x => x));
-    };
-    head(bin(e.binomial));
     document.title = `Make Like a Tree · ${title}`;
-    const d = await loadPack(t.id);
+    host.textContent = '';
+    host.hidden = true;
+    const ls = await loadPack(t.id);
     if (S.tok !== tok) return;
-    if (!e.binomial && d && d.binomial) head(bin(d.binomial));
-    renderRules(el.rules, title, d && d.ls, e.seed);
-  }
-
-  function mount() {
-    const rules = h('div', { class: 'tg-rules', hidden: true });
-    const name = h('h3', { class: 'tg-t' }), sub = h('p', { class: 'tg-c mono' });
-    const sec = h('section', { id: 'treeRules', class: 'ti', 'aria-label': 'The tree on show' }, h('div', { class: 'ti-h' }, name, sub), rules);
-    const after = document.querySelector('.director .hint') || document.getElementById('layers');
-    after.parentNode.insertBefore(sec, after.nextSibling);
-    S.el = { sec, name, sub, rules };
-    addEventListener('hdr:tree', sync);
-    sync();
+    renderRules(host, title, ls, e.seed);
   }
 
   async function start() {
@@ -134,8 +101,10 @@
     }
     const hd = H();
     if (!hd || !hd.ready || typeof hd.trees !== 'function' || !hd.getState().tree) return;
-    await loadKinds();
-    mount();
+    S.el = document.getElementById('treeRules');
+    if (!S.el) return;
+    addEventListener('hdr:tree', sync);
+    sync();
   }
   start();
 })();

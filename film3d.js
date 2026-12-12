@@ -1562,14 +1562,16 @@ window.Film3D = (() => {
       .filter(b => b && (b.look || b.id) && b.ok !== false).map(b => Object.assign({}, b, { look: b.look || b.id })).filter(b => pack.looks[b.look] && b.look !== hero);
     // a library tree has one name through the film: its index entry's binomial (the pack's own species name when the entry has none)
     const idxRow = st.list.find(p => p.id === id), ownBin = own ? String((idxRow && idxRow.binomial) || (pack.meta.species && pack.meta.species.binomial) || '') : '';
-    const labels = {}, binom = {};
-    labels[id] = String(pack.meta.title || id).toUpperCase();
-    labels[hero] = String(pack.meta.title || 'WOOD').toUpperCase(); binom[hero] = (own && ownBin) || pack.meta.binomial || (own ? (pack.meta.own_bark && pack.meta.own_bark.binomial) || (pack.meta.species && pack.meta.species.binomial) || '' : '');
-    barks.forEach(b => { labels[b.look] = String(b.title || b.look.replace(/^wood_/, '')).toUpperCase(); binom[b.look] = (own && ownBin) || b.binomial || ''; });
+    const binom = {};
+    binom[hero] = (own && ownBin) || pack.meta.binomial || (own ? (pack.meta.own_bark && pack.meta.own_bark.binomial) || (pack.meta.species && pack.meta.species.binomial) || '' : '');
+    barks.forEach(b => { binom[b.look] = (own && ownBin) || b.binomial || ''; });
     const lists3 = floraLists(pack, year0, own), year = trimYear(year0, lists3), [Ls, Fs, Rs] = lists3;
     // a set that serves several species names them all in the index: the caption names the tree's own species only (pack meta.species)
     const ownSp = pack.meta.species && pack.meta.species.binomial ? String(pack.meta.species.binomial) : '';
-    [...Ls, ...Fs, ...Rs].forEach(k => { labels[k] = FL.sets[k].title.toUpperCase(); const b = FL.sets[k].binomial; binom[k] = own && ownBin ? ownBin : ownSp && b.includes(ownSp) ? ownSp : b; });
+    for (const list of lists3) for (const k of list) {
+      const b = FL.sets[k].binomial;
+      binom[k] = own && ownBin ? ownBin : ownSp && b.includes(ownSp) ? ownSp : b;
+    }
     const leafNodes = organNodes(pack, org.leaves, 0), flowerNodes = organNodes(pack, org.flowers, 500), fruitNodes = organNodes(pack, org.fruits, 1000);
     // the height mark: left of the crown, ground to the top of the wood
     const species = pack.meta.species || null;
@@ -1595,15 +1597,15 @@ window.Film3D = (() => {
     pack.agePx = (hY1 - hY0) * E.W / (100 * (heightM || 5));   // stage px of one centimetre of the tree (5 m taken when no height is known), for the ages' diameter caption
     const speciesN = species && ownBin ? Object.assign({}, species, { binomial: ownBin }) : species;
     return { id, pack, rc, year, species: speciesN, hm, timing: timing.tm, winterIdx: timing.winterIdx, topLimbs, boxes, hero, birds, setIds, own: own ? ownSchedule(pack, timing.tm) : null,
-      lists: { B: [hero, ...barks.map(b => b.look)], L: Ls, F: Fs, R: Rs, labels, binom },
+      lists: { B: [hero, ...barks.map(b => b.look)], L: Ls, F: Fs, R: Rs, binom },
       leafNodes, flowerNodes, fruitNodes, brackets };
   }
-  // the control hint under the layers: a library tree has no spinning candidates to hold or to reset
+  // Only the demo has alternate looks for the number keys.
   function setHint(own) { const h = document.querySelector('.hint'); if (h) h.textContent = (own ? '' : 'HOLD 1–4 TO SPIN, RELEASE TO LOCK · ') + 'DRAG THE TREE TO TURN IT · DOUBLE-CLICK OR R RESETS'; }
   // Puts a bundle on show. `fresh`: the slots go back to the tree's own defaults (a new tree); the caller then rebuilds the flora nodes.
   function applyBundle(b, fresh) {
     P = b.pack; st.packId = b.id; st.own = b.own; R.useCtx(b.rc); st.birdPlan = b.birds; st.brackets = b.brackets; st.boxes = b.boxes;
-    st.year = b.year; E.setYear(b.year); st.hm = b.hm; E.setSpecies(b.species, b.own ? b.year : null);
+    st.year = b.year; E.setYear(b.year); st.hm = b.hm; E.setSpecies(b.species);
     setHint(!!b.own);
     st.pieceK = b.hm ? (b.hm.y1 - b.hm.y0) * E.W / (100 * b.hm.m) : 0;   // stage px of one centimetre of a piece
     st.timing = b.timing; st.winterIdx = b.winterIdx; st.topLimbs = b.topLimbs;
@@ -1919,7 +1921,7 @@ window.Film3D = (() => {
       return !!st.ex;
     },
     addBark(id, from) {                    // test aid: a second bark that reuses another ring's files
-      P.looks[id] = P.looks[from]; E.SP.B.push(id); E.LABEL3[id] = id.toUpperCase(); E.syncUI(); E.S.dirty = true;
+      P.looks[id] = P.looks[from]; E.SP.B.push(id); E.S.dirty = true;
     },
     setYaw(d) { st.yawAbs = d === null || d === undefined ? null : +d; E.S.dirty = true; },
     // ?wood=mesh: the thick wood drawn from the light mesh while the whole tree stands; setWoodMesh(false) goes back to ribbons on a page that asked for it

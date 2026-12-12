@@ -23,7 +23,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261211sk1">
+<link rel="stylesheet" href="style.css?v=20261211sk2">
 </head>
 <body>
 <div class="wrap">
@@ -61,6 +61,8 @@
         <span id="seasonName">SEED</span>
       </div>
     </section>
+
+    <section id="treeRules" class="tg-rules" aria-label="Tree grammar" hidden></section>
     </div>
 
     <div class="side">
@@ -72,14 +74,7 @@
 
     <section class="director" aria-label="Director controls">
       <nav class="packs" id="packs" aria-label="Tree" hidden></nav>
-      <div class="layers" id="layers">
-        <button type="button" class="lay" data-layer="0"><i>1</i>TRUNK<b id="lay0">T4</b></button>
-        <button type="button" class="lay" data-layer="1"><i>2</i>BRANCH<b id="lay1">B3</b></button>
-        <button type="button" class="lay" data-layer="2"><i>3</i>LEAF<b id="lay2">L3</b></button>
-        <button type="button" class="lay" data-layer="3"><i>4</i>FLOWER<b id="lay3">F4</b></button>
-      </div>
       <div class="note mono" id="packNote" hidden></div>
-      <div class="chim mono" id="chim"></div>
       <section class="demo" id="demo" aria-label="Viewer controls" hidden>
         <div class="dm dm-tree">
           <span class="dm-l mono">TREE</span>
@@ -127,7 +122,7 @@
     <article class="caption">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>CAPTION</p>
       <p class="mono" id="speciesLine" hidden></p>
-      <p>Every tree here is a real L-system: an axiom and a set of rules, run for a number of generations. The rules of the tree on show can be opened above. The drawing that grows on screen is that grammar’s output, and the photographic wood was generated from the same drawing, so every line lands on a branch. Drag the tree to turn it.</p>
+      <p>Every tree here is a real L-system: an axiom and a set of rules, run for a number of generations. Open the rules below the timeline to see how this tree grows. The drawing that grows on screen is that grammar’s output, and the photographic wood was generated from the same drawing, so every line lands on a branch. Drag the tree to turn it.</p>
     </article>
 
     <article class="cast">
@@ -152,11 +147,11 @@
 <script src="tree3d.js?v=20261210gc4rv1bg1fp1"></script>
 <script src="gust3d.js?v=20261210gc6"></script>
 <script src="birds3d.js?v=20261211ip1"></script>
-<script src="film3d.js?v=20261211rs1ip1sk1"></script>
-<script src="app.js?v=20261211pb1rs1sk1"></script>
+<script src="film3d.js?v=20261211rs1ip1sk2"></script>
+<script src="app.js?v=20261211pb1rs1sk2"></script>
 <script src="rules3d.js?v=20261211ip1sk1"></script>
-<script src="picker3d.js?v=20261211cr1sk1"></script>
-<script src="export3d.js?v=20261210au3sq1sk1"></script>
+<script src="picker3d.js?v=20261211cr1sk2"></script>
+<script src="export3d.js?v=20261211au3sq1sk2"></script>
 <script src="scoreview.js?v=20261209sv5"></script>
 <script src="light3d.js?v=20261210lt2ct1"></script>
 <script src="controls3d.js?v=20261211ap1"></script>
