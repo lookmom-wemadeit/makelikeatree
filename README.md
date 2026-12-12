@@ -21,7 +21,7 @@ Everything the film is made of, laid out flat. Blue marks what each generation o
 <a href="https://makelikeatree.lookmom.art/?tree=spur_yoshino_cherry">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/poster.jpg">
-    <img src="docs/preview.webp" alt="A Yoshino cherry grows from a seed dot by rule: trunk, limbs and twigs, then bark, blossom, green leaves, autumn colour and bare wood again." width="100%">
+    <img src="docs/preview.webp" alt="A Yoshino cherry grows from a seed dot by rule: trunk, limbs and twigs, then bark, blossom, green leaves, autumn color and bare wood again." width="100%">
   </picture>
 </a>
 
@@ -44,6 +44,12 @@ A parametric L-system rewrites a short string of symbols. A 3D turtle reads the 
 [Nano Banana 3](https://deepmind.google/models/model-cards/nano-banana-3/) painted the bare wood from eight directions, 45° apart. As you turn the tree, WebGL2 uses depth and surface normals to blend neighboring views. Each painted leaf and flower has a place on the wood and a cue to open or fall.
 
 Every picture on this page is taken from the viewer with the moving sunlight and the lens switched off, or assembled from the painted pictures directly, so the paint shows as it was made.
+
+### Beneath the paint
+
+[![Six diagrams of the Yoshino cherry. Top row: the surface normals of the wood and the facing direction of each flower and leaf site. Bottom row: the depth of each.](docs/yoshino-geometry.png)](docs/yoshino-geometry.png?raw=true)
+
+The top row shows which way each surface faces. Flowers and leaves are flat pictures, so each dot stands for a whole attachment site. The bottom row shows depth, from warm colors in front to cool colors behind. The viewer uses both to blend the painted views as the tree turns.
 
 ## Nine trees
 
