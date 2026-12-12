@@ -21,11 +21,11 @@ Everything the film is made of, laid out flat. Blue marks what each generation o
 <a href="https://makelikeatree.lookmom.art/?tree=spur_yoshino_cherry">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/poster.jpg">
-    <img src="docs/preview.webp" alt="A Yoshino cherry drawn from a seed dot by rule: trunk, limbs and twigs, then bark, then blossom." width="100%">
+    <img src="docs/preview.webp" alt="A Yoshino cherry grows from a seed dot by rule: trunk, limbs and twigs, then bark, blossom, green leaves, autumn colour and bare wood again." width="100%">
   </picture>
 </a>
 
-Yoshino cherry  ·  A silent excerpt from the earlier film study linked above.
+Yoshino cherry  ·  One life cycle in 90 frames, silent. The download above is the whole film with sound.
 
 Drag the tree to turn it. Scrub the timeline to follow the sun or hold <kbd>Space</kbd> to repeat a bar. The arrows at either end (<kbd>P</kbd> and <kbd>N</kbd>) change trees. The name appears below the timeline.
 
@@ -43,7 +43,7 @@ A parametric L-system rewrites a short string of symbols. A 3D turtle reads the 
 
 [Nano Banana 3](https://deepmind.google/models/model-cards/nano-banana-3/) painted the bare wood from eight directions, 45° apart. As you turn the tree, WebGL2 uses depth and surface normals to blend neighboring views. Each painted leaf and flower has a place on the wood and a cue to open or fall.
 
-These three stills are taken from the viewer with the moving sunlight and the lens switched off, so the paint shows as it was made.
+Every picture on this page is taken from the viewer with the moving sunlight and the lens switched off, or assembled from the painted pictures directly, so the paint shows as it was made.
 
 ## Nine trees
 
