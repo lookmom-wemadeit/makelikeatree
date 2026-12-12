@@ -7,8 +7,8 @@
 html{background:var(--bg);color:var(--body);-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);font:11px/1.5 var(--mono);font-variant-ligatures:none;overflow-x:hidden}
 h1,button,input,code,b,strong{font:inherit}
-/* Reserve the intro, controls and notes, then fit the 92% visible stage and two 1.2% gaps. */
-.wrap{--size:max(240px,(100svh - 153px) / .944);min-height:100svh;display:grid;grid-template-columns:100%;align-content:center;padding:0 10px}
+/* Reserve the intro, controls, notes and bottom gap, then fit the 92% visible stage and two 1.2% gaps. */
+.wrap{--bottom-gap:24px;--size:max(240px,(100svh - 153px - var(--bottom-gap)) / .944);min-height:100svh;display:grid;grid-template-columns:100%;align-content:center;padding:0 10px var(--bottom-gap)}
 .mono{text-transform:uppercase;color:var(--muted)}
 a{color:var(--ink);text-underline-offset:5px}
 a:hover{color:var(--cyan)}
