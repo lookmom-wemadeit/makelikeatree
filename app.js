@@ -1,4 +1,4 @@
-/* HUNDRED-DAY RED · 百日紅 — 2,560-frame loop, 90 BPM, 60 fps.
+/* Make Like a Tree — 2,560-frame loop, 90 BPM, 60 fps.
    True 3-plane parallax architecture (BG / MID / FG):
    - Tree limbs separated across BG / MID / FG native-RGBA bark plates
    - Crisp uniform-width (1.5-unit) vector growth & bloom arrows
@@ -16,15 +16,13 @@ const LW = 1.5;                       // uniform vector stroke width for every g
 // photographic texture begins to appear. A guide that waits for the beat of its texture (the trunk's at 80, the crown's at 320) fades over
 // GUIDE_FADE frames and is gone 2 frames before the beat (GUIDE_PRE ahead of it the fade begins); a site's arrow retracts over ARROW_OUT
 // frames and is gone one frame before its piece shows. At the ending the whole tree (wood, pieces, ground line, caption) dissolves from TREE_OUT
-// while the last piece falls and is gone at TEXTURE_OUT; the piece becomes the seed dot at 2400, which stands alone to the end (no guide returns).
+// while the last piece falls and is gone at TEXTURE_OUT; the piece lands at 2400 and opens into the seed mark across the loop seam.
 const GUIDE_PRE = 10, GUIDE_FADE = 8, ARROW_OUT = 15, TREE_OUT = 2300, TEXTURE_OUT = 2392;
 const beatAlpha = (f, beat) => 1 - sm((f - (beat - GUIDE_PRE)) / GUIDE_FADE);
 // the frame at which the tree's last piece lets go (it lands on the seed dot at 2400): 2280; with ?gust=cam, when the camera's focus is back on the tree (film3d.js)
 const lastRel = () => (typeof F3 !== 'undefined' && F3 && F3.lastRel ? F3.lastRel() : 2280);
 const textureOutAlpha = f => (f < TREE_OUT ? 1 : 1 - sm((f - TREE_OUT) / (TEXTURE_OUT - TREE_OUT)));
 const guideAlphaFlat = (f, trunk) => (f >= TREE_OUT ? 0 : beatAlpha(f, trunk ? 80 : 320));
-// the seed dot: the trunk's guide until its texture, and from the end the last piece landed
-const dotAlpha = f => (f >= TEXTURE_OUT ? sm((f - TEXTURE_OUT) / 8) : beatAlpha(f, 80));
 // the ground line and the caption row come in over the first 30 frames and leave with the tree
 const frameInOut = f => (f < TREE_OUT ? sm(Math.min(1, f / 30)) : 1 - sm(Math.min(1, (f - TREE_OUT) / (TEXTURE_OUT - TREE_OUT))));
 // Fraction of the arrow of a leaf (kind 0) or a flower (kind 1) site that is out at frame f. The arrows go by kind: every arrow of a kind has
@@ -132,6 +130,42 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const hash = (i, k) => { const s = Math.sin(i * 127.1 + k * 311.7 + 17.3) * 43758.5453; return s - Math.floor(s); };
 const $ = id => document.getElementById(id);
 const mk = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+
+// The mark folds into the trunk guide, then opens from the last piece at the same ground point.
+function seedOpen(f) {
+  const u = clamp(f >= TEXTURE_OUT ? (f - 2400) / 20 : (70 - f) / 30);
+  return u * (2 - u * u * (2 - u));
+}
+const seedRadius = open => lerp(5, 12, open);
+
+// Paint the intersection of two equal circles. Coincident centres give a full disc.
+function seedLens(c, left, right, r, fill) {
+  const a = Math.acos((right - left) / (2 * r));
+  c.beginPath();
+  c.arc(left, 0, r, -a, a);
+  c.arc(right, 0, r, Math.PI - a, Math.PI + a);
+  c.fillStyle = fill;
+  c.fill();
+}
+function drawSeed(c, f) {
+  const alpha = f >= TEXTURE_OUT ? sm((f - TEXTURE_OUT) / 8) : beatAlpha(f, 80);
+  if (alpha <= 0) return;
+  const open = seedOpen(f), r = seedRadius(open);
+  // lookmom_mark.svg: outer centres offset 45.8 per 120 radius, with flat, ordered overlaps.
+  const d = r * (45.8 / 120) * open;
+  c.save();
+  c.translate(AX, GY);
+  c.globalAlpha = alpha;
+  if (d > 0) {
+    seedLens(c, -d, -d, r, '#ff2e7f');
+    seedLens(c, d, d, r, '#2e93ff');
+    seedLens(c, 0, 0, r, '#15da8c');
+    seedLens(c, -d, 0, r, '#ffe1c5');
+    seedLens(c, 0, d, r, '#3feeff');
+  }
+  seedLens(c, -d, d, r, '#fef2fe');
+  c.restore();
+}
 
 /* ───────────────────────── state ───────────────────────── */
 const cv = $('cv'), ctx = cv.getContext('2d');
@@ -1989,9 +2023,20 @@ function vampRain(pf, flora, cam, cnt, flowerOverride) {
 }
 
 /* ───────────────────────── master 3-plane render ───────────────────────── */
+let sunFrame = -1;
 function render(f, pf) {
   endFade = textureOutAlpha(f);
-  if (F3) { F3.render(f, pf); if (window.Rules3D) window.Rules3D.draw(f, ctx, W); return; }
+  if (F3) {
+    // Sweep from morning to evening once per loop. The tree is gone at the wrap.
+    if (f !== sunFrame) {
+      const arc = Math.PI * f / FRAMES;
+      F3.setSun(-72 * Math.cos(arc), 18 + 45 * Math.sin(arc), 0.85, 1);
+      sunFrame = f;
+    }
+    F3.render(f, pf);
+    if (window.Rules3D) window.Rules3D.draw(f, ctx, W);
+    return;
+  }
   const sc = cv.width / W;
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.setLineDash([]);
   ctx.fillStyle = C.bg; ctx.fillRect(0, 0, cv.width, cv.height);
@@ -2062,10 +2107,7 @@ function render(f, pf) {
     ctx.setLineDash([7, 9]); ctx.strokeStyle = S.axis === 0.5 ? C.hair : C.cyan; ctx.globalAlpha = axA;
     ctx.beginPath(); ctx.moveTo(ax, GY); ctx.lineTo(ax, GY - (GY - top) * axH); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
   }
-  const dotA = dotAlpha(f);
-  if (dotA > 0.004) {
-    ctx.globalAlpha = dotA; ctx.fillStyle = C.coral; ctx.beginPath(); ctx.arc(AX, GY, 5, 0, 6.2832); ctx.fill(); ctx.globalAlpha = 1;
-  }
+  drawSeed(ctx, f);
   if (hud.brk) bracket(hud.brk);
   ctx.restore();
 
@@ -2192,9 +2234,8 @@ function setChim(arr) {
 function resetChim() { lay.forEach(l => { l.shown = null; l.spin = false; l.dec = null; }); holdUntil = 0; setChim([0, 0, 0, 0]); S.axis = 0.5; S.bv = 0; S.spring = false; S.px = S.py = S.plx = S.ply = 0; }
 
 /* ───────────────────────── UI / clock ───────────────────────── */
-const ui = { play: $('playBtn'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), season: $('seasonName'), label: $('hudLabel'), bin: $('hudBin') };
-const SEASON = ['SEED', 'SEED', 'BRANCH', 'BRANCH', 'LEAF', 'LEAF', 'FLOWER', 'FLOWER', 'FALL I', 'FALL II', 'FALL III', 'FALL IV', 'STRIP', 'TURN & SHED', 'WEATHERED', 'WINTER', 'SEAM'];
-// the species line under the page caption: common name, binomial and height of the tree on show (E2 packs only)
+const ui = { play: $('playBtn'), playhead: $('playhead'), rule: $('rule'), ruleInfo: $('ruleInfo'), ticks: $('ticks').children };
+// Optional botanical details inside Notes & downloads.
 function showSpecies(sp) {
   const el = $('speciesLine');
   if (el) {
@@ -2208,18 +2249,17 @@ function applyPackMeta() {
 }
 // the play and pause control at the head of the timeline: its mark is drawn by the stylesheet from aria-pressed
 function setPlayLabel() { ui.play.setAttribute('aria-pressed', S.playing); ui.play.setAttribute('aria-label', S.playing ? 'Pause the film' : 'Play the film'); }
-let lastHud = '', lastBar = -1;
+let lastBar = -1;
 function updateUI(f) {
   const bar = Math.floor(f / BAR);
   ui.playhead.style.left = (f / FRAMES * 100) + '%'; ui.rule.setAttribute('aria-valuenow', f);
-  if (bar !== lastBar) { lastBar = bar; [...$('ticks').children].forEach((c, i) => c.classList.toggle('on', i === bar)); ui.season.textContent = SEASON[bar]; }
-  const key = hud.label + '|' + hud.bin + '|' + hud.aud;
-  if (key !== lastHud) { lastHud = key; ui.label.textContent = hud.label; ui.bin.innerHTML = hud.bin; ui.bin.classList.toggle('aud', hud.aud); }
-  const hudA = frameInOut(f), hudEl = updateUI.hud || (updateUI.hud = document.querySelector('.hud'));
-  if (hudEl && hudA !== updateUI.hudA) { updateUI.hudA = hudA; hudEl.style.opacity = hudA; }
-  const narrow = F3 && innerWidth < 640;
-  const v = S.vamp ? (narrow ? `VAMP · BAR ${String(S.vampBar + 1).padStart(2, '0')}` : `VAMP · BAR ${String(S.vampBar + 1).padStart(2, '0')} · HOLDING THE SEASON`) : (narrow ? 'DRAG TO SCRUB' : 'DRAG TO SCRUB · HOLD SPACE TO VAMP THE BAR');
-  if (ui.ruleInfo.textContent !== v) { ui.ruleInfo.textContent = v; ui.ruleInfo.classList.toggle('vamp', S.vamp); }
+  if (bar !== lastBar) {
+    if (lastBar >= 0) ui.ticks[lastBar].classList.remove('on');
+    ui.ticks[bar].classList.add('on');
+    lastBar = bar;
+  }
+  const v = S.vamp ? `VAMP · BAR ${String(S.vampBar + 1).padStart(2, '0')}` : '';
+  if (ui.ruleInfo.textContent !== v) ui.ruleInfo.textContent = v;
 }
 
 let lastTs = 0, audioOK = false;
@@ -2308,7 +2348,7 @@ function setSoundLabel() {
 function buildSound() {
   const b = document.createElement('button');
   b.id = 'soundBtn'; b.type = 'button'; b.className = 'rm-b'; b.hidden = true;
-  ui.season.before(b); ui.sound = b; setSoundLabel();
+  ui.ruleInfo.after(b); ui.sound = b; setSoundLabel();
   b.addEventListener('click', () => {
     if (!S.soundOff && !S.blocked) { S.soundOff = true; audio.pause(); setSoundLabel(); return; }
     S.soundOff = false; S.blocked = false; setSoundLabel(); resumeSound();
@@ -2348,7 +2388,10 @@ function syncStart() {
     if (!show) return;
     const b = document.createElement('button');
     b.id = 'startBtn'; b.type = 'button'; b.className = 'start';
-    b.innerHTML = '<span class="start-tri" aria-hidden="true"></span><span class="start-t">PLAY</span><span class="start-s">WITH SOUND · 42.7s</span>';
+    b.appendChild(ui.play.querySelector('.play-icon').cloneNode(true));
+    const hint = document.createElement('span');
+    hint.className = 'start-s'; hint.textContent = 'WITH SOUND · 42.7s';
+    b.appendChild(hint);
     b.addEventListener('click', () => { if (!S.playing) togglePlay(); });
     $('stage').appendChild(b); ui.start = b;
   }
@@ -2395,13 +2438,14 @@ function bindInput() {
   ui.play.addEventListener('click', togglePlay);
   addEventListener('keydown', e => {
     if (e.target.tagName === 'INPUT' || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.code === 'Space' && e.target.closest('button, summary')) return;
     if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) { S.vamp = true; S.vampBar = Math.floor(S.frame / BAR); S.pf = S.frame; } return; }
     if (e.repeat) return;
     if (e.key >= '1' && e.key <= '4') spinStart(+e.key - 1);
     else if (e.key === 'r' || e.key === 'R') { resetChim(); }
   });
   addEventListener('keyup', e => {
-    if (e.code === 'Space') { S.vamp = false; S.pf = S.frame; if (S.playing && audio.readyState >= 2) audio.currentTime = S.clockT; S.dirty = true; }
+    if (e.code === 'Space' && S.vamp) { S.vamp = false; S.pf = S.frame; if (S.playing && audio.readyState >= 2) audio.currentTime = S.clockT; S.dirty = true; }
     else if (e.key >= '1' && e.key <= '4') spinStop(+e.key - 1);
   });
   addEventListener('blur', () => { S.vamp = false; for (let k = 0; k < 4; k++) spinStop(k); });
@@ -2519,7 +2563,7 @@ async function boot3D() {
   const err = await F3.boot({
     cv, ctx, S, C, LW, W, FRAMES, FPS, GY, AX, GROW_EDGES, TRUNK_GROW, RETRACT, PACK, VER, REDUCED, hud,
     BIRDS, clamp, sm, lerp, hash, wenv, windRange, pushIn, hudFor, forceN, resolvePhotoState, collectFlora, activeFlora, chimName,
-    strokeVectorArrow, bracket, bloomColor, arrowFrac, kindOnset, arrowShare, beatAlpha, dotAlpha, frameInOut, textureOutAlpha,
+    strokeVectorArrow, bracket, bloomColor, arrowFrac, kindOnset, arrowShare, beatAlpha, drawSeed, frameInOut, textureOutAlpha,
     SP, KEYS, BINOM, lay, effSp, seg, TR_D, BR_D, hitCycle, GLASS_STEPS, buildFloraNodes: () => buildFloraNodes(), seekFrame, buildYear, setYear(y) { Y = y; }, setSpecies: showSpecies,
     setTree(id) { treeId3 = id; },
     setLists(o) {
@@ -2616,8 +2660,8 @@ window.__HDR = {
   get leafFall() { return activeFlora(chimName(1)).leafNodes.map(n => ({ rel: n.rel, turn: n.turnF, last: !!n.isLast, held: !!n.held, x: n.x0, y: n.y0 })); },
   get ready() { return S.ready && (!F3 || F3.pendingList.length === 0); },
   get error() { return S.error || ''; },
-  // the seed dot in canvas pixels (centre and radius)
-  get dot() { const k = cv.width / W; return { x: AX * k, y: GY * k, r: 5 * k }; },
+  // The seed in canvas pixels (common centre and circle radius).
+  get dot() { const k = cv.width / W; return { x: AX * k, y: GY * k, r: seedRadius(seedOpen(S.frame)) * k }; },
   // setFrame(f, windFrame): an optional second clock drives the wind (leaf sway, gusts) while f drives everything else
   setFrame(f, wf) { S.noAuto = true; S.vis = false; S.playing = false; audio.pause(); setPlayLabel(); seekFrame(f); S.frame = -1; const fr = frameNow(); S.windHold = wf === undefined || wf === null ? null : +wf; S.pf = S.windHold === null ? fr : S.windHold; render(fr, S.pf); updateUI(fr); S.frame = fr; return fr; },
   setCam(px, py) { S.px = S.plx = clamp(px, -1, 1); S.py = S.ply = clamp(py, -1, 1); S.dirty = true; render(S.frame, S.pf); return camState(S.frame, S.pf); },

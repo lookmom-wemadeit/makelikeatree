@@ -71,10 +71,10 @@
 !/birds/score.json
 !/birds3d.js
 !/controls3d.js
+!/docs/film.mp4
 !/docs/poster.jpg
 !/docs/preview.webp
 !/docs/still_bloom.jpg
-!/docs/still_lens.jpg
 !/docs/still_rules.jpg
 !/docs/still_wood.jpg
 !/docs/trees.jpg
@@ -145,7 +145,6 @@
 !/flora/yoshino_leaves_bough.webp
 !/gust3d.js
 !/index.html
-!/light3d.js
 !/ltree/README.md
 !/ltree/__init__.py
 !/ltree/__main__.py

@@ -23,137 +23,88 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="style.css?v=20261211sk2">
+<link rel="stylesheet" href="style.css?v=20261211center13">
 </head>
 <body>
 <div class="wrap">
 
-  <h1 class="vh">Make Like a Tree</h1>
+  <header class="intro">
+    <h1>Make Like a Tree <span class="duration">43 s loop</span></h1>
+    <p>An L-system grows the tree, rule by rule.</p>
+  </header>
 
   <main class="page">
     <div class="viewer" id="viewer">
     <section class="stage" id="stage" aria-label="Make Like a Tree, 2,560-frame loop">
       <canvas id="cv" width="1024" height="1024"></canvas>
-      <div class="hud" aria-live="off">
-        <span class="hud-dot" aria-hidden="true"></span>
-        <span class="hud-idx" id="hudLabel">01 / TRUNK</span>
-        <span class="hud-bin" id="hudBin"></span>
-      </div>
       <div class="loading" id="loading">LOADING PLATES…</div>
     </section>
 
     <section class="rstrip" id="ruleStrip" aria-label="The rule in force" hidden>
-      <div class="rs-h" id="rsHead"></div>
+      <div class="rs-p" id="rsHead"></div>
       <div class="rs-p" id="rsProd"></div>
       <div class="rs-t"><span class="rs-a">-&gt;</span><div class="rs-w"><span class="rs-tape" id="rsTape"><span></span><span class="rs-c"></span><span></span></span><span class="rs-m"></span></div></div>
     </section>
 
-    <section class="rule-wrap" aria-label="Playback: play or pause, and the 16-bar seasonal scrubber">
+    <section class="rule-wrap" aria-label="Tree selection and playback">
       <div class="pb">
-        <button id="playBtn" type="button" class="pb-b" aria-pressed="false" aria-label="Play the film" title="Play or pause the film"><span class="pb-i" aria-hidden="true"></span></button>
+        <button id="dmPrev" type="button" class="pb-b tree-step" aria-label="Previous tree" aria-keyshortcuts="P" title="Previous tree (P)" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M17 10H3m6-6-6 6 6 6"/></svg>
+        </button>
+        <button id="playBtn" type="button" class="pb-b" aria-pressed="false" aria-label="Play the film" title="Play or pause the film">
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="M6 3 21 12 6 21Z"/></svg>
+        </button>
         <div class="rule" id="rule" role="slider" aria-label="Timeline" aria-valuemin="0" aria-valuemax="2559" aria-valuenow="0" tabindex="0">
           <div class="ticks" id="ticks"></div>
           <div class="playhead" id="playhead"></div>
         </div>
-      </div>
-      <div class="rule-meta mono">
-        <span id="ruleInfo">DRAG TO SCRUB · HOLD SPACE TO VAMP THE BAR</span>
-        <span id="seasonName">SEED</span>
+        <button id="dmNext" type="button" class="pb-b tree-step" aria-label="Next tree" aria-keyshortcuts="N" title="Next tree (N)" hidden>
+          <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h14m-6-6 6 6-6 6"/></svg>
+        </button>
       </div>
     </section>
-
-    <section id="treeRules" class="tg-rules" aria-label="Tree grammar" hidden></section>
+    <div class="extras">
+      <span id="treeName" aria-live="polite" aria-atomic="true"></span>
+      <div class="rule-meta mono"><span id="ruleInfo"></span></div>
+      <details class="help">
+        <summary class="mono" aria-label="Notes &amp; downloads">Notes<span> &amp; downloads</span></summary>
+        <div class="mono">P previous tree · N next tree · Drag to scrub · Hold space to vamp the bar</div>
+        <div class="hint mono">DRAG THE TREE TO TURN IT · DOUBLE-CLICK OR R RESETS</div>
+        <p class="mono" id="speciesLine" hidden></p>
+        <p>Each generation rewrites the previous one, starting from a single axiom. Nano Banana 3 painted eight views of the tree. WebGL blends them on the branches using depth and surface normals.</p>
+        <p>Nano Banana 3 also drew the birds’ animation frames and the spectrograms used to synthesize their calls.</p>
+        <section id="treeRules" class="tg-rules" aria-label="Tree grammar" hidden></section>
+        <div class="take" role="group" aria-label="Downloads">
+          <button id="filmBtn" type="button" class="btn" title="Download the film with sound" hidden>FILM</button>
+          <a id="glbBtn" class="btn" role="button" title="Download the tree as a GLB" hidden>GLB</a>
+        </div>
+        <div class="xstatus mono" id="xStatus" role="status" aria-live="polite"></div>
+      </details>
+    </div>
     </div>
 
-    <div class="side">
-
+    <nav class="packs" id="packs" aria-label="Tree" hidden></nav>
+    <div class="note mono" id="packNote" hidden></div>
     <section class="score-wrap" id="scoreStrip" aria-label="The music along the film" hidden>
       <div class="score-view"></div>
       <div class="score-meta mono"><span id="scoreInfo">THE SOUNDTRACK · CORAL LINES ARE THE BIRDS · TICKS ARE STEPS OF THE PICTURE</span><span>SCORE</span></div>
     </section>
-
-    <section class="director" aria-label="Director controls">
-      <nav class="packs" id="packs" aria-label="Tree" hidden></nav>
-      <div class="note mono" id="packNote" hidden></div>
-      <section class="demo" id="demo" aria-label="Viewer controls" hidden>
-        <div class="dm dm-tree">
-          <span class="dm-l mono">TREE</span>
-          <div class="dm-r">
-            <button type="button" class="btn" id="dmPrev" title="The previous tree (P)">PREVIOUS</button>
-            <button type="button" class="btn" id="dmNext" title="The next tree (N)">NEXT</button>
-          </div>
-        </div>
-        <div class="dm dm-rules" id="dmRulesCell" hidden>
-          <span class="dm-l mono">RULES</span>
-          <div class="dm-r"><button type="button" class="btn" id="dmRules" aria-pressed="false" title="The rule of each step, under the stage (G)">RULES OFF</button></div>
-        </div>
-        <div class="dm dm-light">
-          <span class="dm-l mono">LIGHT</span>
-          <div class="dm-r">
-            <div class="dm-c">
-              <button type="button" class="btn" id="dmLight" aria-pressed="false" title="Place the sun by hand (S)">LIGHT OFF</button>
-              <span class="dm-n mono">ACROSS THE PAD IS THE SUN’S AZIMUTH, UP IS ITS ELEVATION</span>
-            </div>
-            <div class="dm-pad" id="dmPad" tabindex="0" role="group" aria-label="Sun position: drag, or use the arrow keys">
-              <span class="dm-pf" id="dmPadFilm" title="The film’s own light"></span>
-              <span class="dm-pd" id="dmPadDot" hidden></span>
-              <span class="dm-po" id="dmPadOut">FILM LIGHT</span>
-            </div>
-          </div>
-        </div>
-        <div class="dm dm-lens">
-          <span class="dm-l mono">LENS</span>
-          <div class="dm-r dm-g">
-            <button type="button" class="btn" id="dmLens" aria-pressed="false" title="Take the picture through a lens (L)">LENS OFF</button>
-            <button type="button" class="btn" id="dmFocus" aria-disabled="true" title="Give the focus back to the film’s own rule (F)">FOCUS: FILM</button>
-            <div class="dm-ap">
-              <button type="button" class="btn" id="dmApMinus" aria-disabled="true" aria-label="A wider aperture" title="A wider aperture, a lower f-number ([)">−</button>
-              <span class="dm-av off" id="dmApVal" aria-live="off">F/4</span>
-              <button type="button" class="btn" id="dmApPlus" aria-disabled="true" aria-label="A narrower aperture" title="A narrower aperture, a higher f-number (])">+</button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <div class="dm-hint mono" id="dmHint" hidden></div>
-      <div class="hint mono">DRAG THE TREE TO TURN IT · DOUBLE-CLICK OR R RESETS</div>
-    </section>
-
-  <section class="below">
-    <article class="caption">
-      <p class="eyebrow"><span class="dot" aria-hidden="true"></span>CAPTION</p>
-      <p class="mono" id="speciesLine" hidden></p>
-      <p>Every tree here is a real L-system: an axiom and a set of rules, run for a number of generations. Open the rules below the timeline to see how this tree grows. The drawing that grows on screen is that grammar’s output, and the photographic wood was generated from the same drawing, so every line lands on a branch. Drag the tree to turn it.</p>
-    </article>
-
     <article class="cast">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span>SPECIMEN CAST · 15 LAYERS &amp; ATLASES · NATIVE RGBA ON #101112</p>
       <div class="cast-grid" id="cast"></div>
     </article>
-  </section>
-
-  <section class="take" aria-label="Downloads">
-    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>DOWNLOAD</p>
-    <div class="take-r">
-      <button id="filmBtn" type="button" class="btn" title="The whole film with sound" hidden>FILM</button>
-      <a id="glbBtn" class="btn" role="button" title="The tree’s GLB" hidden>GLB</a>
-    </div>
-    <div class="xstatus mono" id="xStatus" role="status" aria-live="polite"></div>
-  </section>
-    </div>
   </main>
 
-  <footer class="foot mono"><span>MAKE LIKE A TREE</span><span>DRAWING SET 01 · 2026</span></footer>
 </div>
 <script src="tree3d.js?v=20261210gc4rv1bg1fp1"></script>
 <script src="gust3d.js?v=20261210gc6"></script>
 <script src="birds3d.js?v=20261211ip1"></script>
-<script src="film3d.js?v=20261211rs1ip1sk2"></script>
-<script src="app.js?v=20261211pb1rs1sk2"></script>
+<script src="film3d.js?v=20261211center6"></script>
+<script src="app.js?v=20261211center9"></script>
 <script src="rules3d.js?v=20261211ip1sk1"></script>
-<script src="picker3d.js?v=20261211cr1sk2"></script>
+<script src="picker3d.js?v=20261211center1"></script>
 <script src="export3d.js?v=20261211au3sq1sk2"></script>
 <script src="scoreview.js?v=20261209sv5"></script>
-<script src="light3d.js?v=20261210lt2ct1"></script>
-<script src="controls3d.js?v=20261211ap1"></script>
+<script src="controls3d.js?v=20261211center5"></script>
 </body>
 </html>

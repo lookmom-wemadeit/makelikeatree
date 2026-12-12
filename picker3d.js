@@ -1,4 +1,4 @@
-/* picker3d.js: the rules of the tree on show, folded into the static #treeRules section, and the tree's name in the tab's title (document.title).
+/* picker3d.js: the current tree's name below the timeline and in the tab, and its folded rules in #treeRules.
    Needs window.__HDR (trees(), getState().tree, the 'hdr:tree' event).
    Reads, per pack, packs/<id>/tree_data.json: meta.lsystem (else the top-level lsystem) = {preset, seed, generations, axiom, productions[], params{}, counts{segments, tips}}. */
 (() => {
@@ -85,6 +85,8 @@
     const e = (H().trees() || []).find(x => x.id === t.id) || { title: t.id };
     const title = e.title || t.id;
     document.title = `Make Like a Tree · ${title}`;
+    const name = document.getElementById('treeName');
+    if (name && name.textContent !== title) name.textContent = title;
     host.textContent = '';
     host.hidden = true;
     const ls = await loadPack(t.id);

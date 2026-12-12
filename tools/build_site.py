@@ -43,8 +43,8 @@ ENGINE_FILES = ['requirements.txt', 'tools/rule_trace.py'] + ['ltree/%s.py' % m 
     'render', 'surface', 'turtle', 'views', 'views3d', 'wood_mesh', 'test_engine')] + ['ltree/README.md'] + [
     'ltree/fixtures/%s.json' % f for f in ('identity_baseline', 'fx_age', 'fx_decussate', 'fx_envelope', 'fx_spur_fruit', 'fx_weeping_load', 'fx_whorl_tier')]
 ROOT_DOCS = ['README.md', 'REFERENCES.md', 'CITATION.cff', 'LICENSE']
-# pictures of the README, by name like every other file
-DOC_PICTURES = ['docs/%s' % f for f in ('preview.webp', 'poster.jpg', 'trees.jpg', 'still_rules.jpg', 'still_wood.jpg', 'still_bloom.jpg', 'still_lens.jpg')]
+# README media are tracked but never copied to the live viewer.
+DOC_MEDIA = ['docs/%s' % f for f in ('preview.webp', 'poster.jpg', 'film.mp4', 'trees.jpg', 'still_rules.jpg', 'still_wood.jpg', 'still_bloom.jpg')]
 
 # A file over 25 MiB fails the build unless it is named here, with what the page does without it. Empty: none needed.
 EXCLUDE_LARGE = {
@@ -154,7 +154,7 @@ def runtime_set():
 
 def tracked_list():
     paths, _ = runtime_set()
-    publish = ENGINE_FILES + engine_presets() + ROOT_DOCS + DOC_PICTURES
+    publish = ENGINE_FILES + engine_presets() + ROOT_DOCS + DOC_MEDIA
     allp = paths + [t for t in TOOL_FILES + publish if t not in paths]
     for t in TOOL_FILES + publish:
         if not os.path.isfile(os.path.join(ROOT, t)):

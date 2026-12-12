@@ -1364,17 +1364,14 @@ window.Film3D = (() => {
     c2.save(); c2.scale(sc, sc);
     c2.lineWidth = E.LW; c2.lineCap = 'round'; c2.lineJoin = 'round';
     c2.strokeStyle = C.hair; c2.globalAlpha = (st.mode === 'skeleton' ? 1 : Math.max(E.frameInOut(f), rA)) * treeSharp(f); c2.beginPath(); c2.moveTo(0.06 * W, E.GY); c2.lineTo(0.94 * W, E.GY); c2.stroke(); c2.globalAlpha = 1;
-    // the dashed centre axis and the seed dot are part of the drawing: they go before the trunk's texture comes in and return after it has left
+    // The axis fades with the guide; the seed returns on its own at the landing.
     const axA = st.mode === 'skeleton' ? 1 : markAlphas(f).axis;
     const axH = f < 10 ? f / 10 : f >= 2540 ? 1 - (f - 2540) / 20 : 1, top = 0.06 * W;
     if (axH > 0 && axA > 0.004) {
       c2.setLineDash([7, 9]); c2.strokeStyle = C.hair; c2.globalAlpha = axA;
       c2.beginPath(); c2.moveTo(E.AX, E.GY); c2.lineTo(E.AX, E.GY - (E.GY - top) * axH); c2.stroke(); c2.setLineDash([]); c2.globalAlpha = 1;
     }
-    if (st.marks && st.mode !== 'skeleton') {
-      const dA = E.dotAlpha(f);
-      if (dA > 0.004) { c2.globalAlpha = dA; c2.fillStyle = C.coral; c2.beginPath(); c2.arc(E.AX, E.GY, 5, 0, 6.2832); c2.fill(); c2.globalAlpha = 1; }
-    }
+    if (st.marks && st.mode !== 'skeleton') E.drawSeed(c2, f);
     if (E.hud.brk && st.marks) E.bracket(E.hud.brk);
     c2.restore();
     for (const q of BD.lp) drawLoupe(q, sc);

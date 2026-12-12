@@ -156,7 +156,7 @@ The code cites no published method for the year and its stages, for the leaves a
 
 - Potmesil, M., & Chakravarty, I. (1981). A lens and aperture camera model for synthetic image generation. *ACM SIGGRAPH Computer Graphics*, 15(3), 297–305 (*Proceedings of SIGGRAPH '81*).
   - Link: <https://doi.org/10.1145/965161.806818> (proceedings DOI: <https://doi.org/10.1145/800224.806818>)
-  - Used by: The LENS control in `film3d.js` blurs each drawn piece by the thin-lens circle of confusion of its depth.
+  - Used by: The camera in `film3d.js` computes a thin-lens circle of confusion for each piece from its depth.
 
 ## Export format
 
