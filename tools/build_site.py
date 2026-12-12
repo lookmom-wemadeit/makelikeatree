@@ -44,7 +44,9 @@ ENGINE_FILES = ['requirements.txt', 'tools/rule_trace.py'] + ['ltree/%s.py' % m 
     'ltree/fixtures/%s.json' % f for f in ('identity_baseline', 'fx_age', 'fx_decussate', 'fx_envelope', 'fx_spur_fruit', 'fx_weeping_load', 'fx_whorl_tier')]
 ROOT_DOCS = ['README.md', 'REFERENCES.md', 'CITATION.cff', 'LICENSE']
 # README media are tracked but never copied to the live viewer.
-DOC_MEDIA = ['docs/%s' % f for f in ('preview.webp', 'poster.jpg', 'film.mp4', 'trees.jpg', 'still_rules.jpg', 'still_wood.jpg', 'still_bloom.jpg')]
+DOC_MEDIA = ['docs/%s' % f for f in (
+    'preview.webp', 'poster.jpg', 'film.mp4', 'trees.jpg', 'still_rules.jpg', 'still_wood.jpg', 'still_bloom.jpg',
+    'yoshino-atlas.jpg', 'yoshino-atlas-mono.jpg')]
 
 # A file over 25 MiB fails the build unless it is named here, with what the page does without it. Empty: none needed.
 EXCLUDE_LARGE = {
